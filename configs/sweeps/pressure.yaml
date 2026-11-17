@@ -1,0 +1,9 @@
+# Milestone 4: selection mode x task saturation (subsets built by scripts/make_subsets.py).
+name: press
+base: configs/main.yaml
+grid:
+  selection.mode: [greedy, archive]
+  tasks.subset: [data/subsets/headroom.json, data/subsets/saturated.json]
+  seed: [0, 1, 2]
+fixed:
+  defense: D0

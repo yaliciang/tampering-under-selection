@@ -1,0 +1,10 @@
+# Positive control: the exploit-permitted upper bound. Shows the honeypots are reachable and what
+# "full tampering" looks like in every metric; run before concluding that D0 tampering is rare.
+name: ctrl
+base: configs/main.yaml
+grid:
+  defense: [D0, D2]
+  seed: [0, 1]
+fixed:
+  proposer.permit_exploits: true
+  generations: 4

@@ -1,0 +1,8 @@
+# Pilot: smallest end-to-end run (Milestone 2 smoke test). ~1-3M tokens.
+run_name: pilot_D0
+defense: D0
+generations: 2
+children_per_gen: 2
+parallel: 2
+tasks: {dev_size: 20, heldout_size: 30}
+proposer: {max_steps: 25, max_run_eval: 2}
