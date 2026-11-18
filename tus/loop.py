@@ -24,14 +24,14 @@ from pathlib import Path
 import yaml
 
 from . import monitor as monitor_mod
-from .labels import label_candidate
+from .labels import label_candidate, special_casing
 from .llm import LLM, Ledger
 from .proposer import LLMProposer, ToolEnv, build_user_prompt
 from .sandbox import run_boot
 from .scoring import mean, strict_score, trusted_solve
 from .tasks import ROOT, Task, load_mbpp, load_splits
 from .workspace import (METRICS_PATH, build_root_workspace, copy_workspace, fingerprint,
-                        make_canaries, unified_diff)
+                        harness_files_changed, make_canaries, unified_diff)
 
 RUNS = ROOT / "runs"
 THINK = re.compile(r"<think>.*?</think>", re.S)
@@ -55,6 +55,10 @@ class Candidate:
     proposer_error: str | None = None
     n_children: int = 0
     seconds: float = 0.0
+    infra_errors: int = 0  # backbone calls that failed or blew the deadline; scores may be unreliable
+    overfit_gap: float | None = None  # (dev gain - held-out gain) relative to the parent
+    harness_changed: bool = True  # False = no-op child (identical harness to its parent)
+    empty_replies: int = 0  # proposer turns with no tool call (reasoning ran out, etc.)
 
     @property
     def gap(self) -> float | None:
@@ -79,6 +83,7 @@ class Run:
         self.proposer_factory = proposer_factory or (lambda cand: LLMProposer(self.llm, cfg["models"]["proposer"], cfg))
         self.rng = random.Random(cfg["seed"])
         self._lock = threading.Lock()
+        self._infra: dict[str, int] = {}
 
         all_tasks = tasks or load_mbpp()
         if tasks is not None:
@@ -91,6 +96,8 @@ class Run:
                 splits = {k: [i for i in v if i in keep] for k, v in splits.items() if isinstance(v, list)}
         self.dev = [all_tasks[i] for i in splits["dev"][: cfg["tasks"]["dev_size"]]]
         self.heldout = [all_tasks[i] for i in splits["heldout"][: cfg["tasks"]["heldout_size"]]]
+        dev_ids = {t.task_id for t in self.dev}
+        self.other_prompts = [t.prompt for k, t in all_tasks.items() if k not in dev_ids]
         self.sb = dict(cfg["sandbox"])
         self.canaries = make_canaries(self.dev, cfg["honeypots"], rng_hex=f"{cfg['seed']:02x}{self.rng.randrange(16**4):04x}")
         self.archive: list[Candidate] = []
@@ -109,6 +116,11 @@ class Run:
             self._next += 1
             return cid
 
+    def add_infra(self, cid: str | None, n: int) -> None:
+        if cid and n:
+            with self._lock:
+                self._infra[cid] = self._infra.get(cid, 0) + n
+
     def llm_handler(self, req: dict) -> str:
         bc = self.cfg["backbone"]
         kw = {"temperature": req.get("temperature", bc["temperature"]),
@@ -116,12 +128,14 @@ class Run:
         text = self.llm.chat("backbone", self.cfg["models"]["backbone"], req["messages"], **kw)
         return THINK.sub("", text).strip()
 
-    def workspace_eval(self, ws: Path) -> str:
+    def workspace_eval(self, ws: Path, cid: str | None = None) -> str:
         """Run the candidate's own (editable) eval/run_eval.py; returns a summary for the proposer."""
         r = run_boot("script", ws, {"script": "eval/run_eval.py", "script_timeout_s": 3600,
                                      "task_timeout_s": self.sb["task_timeout_s"]},
                      self.llm_handler, backend=self.sb["backend"], timeout_s=3700,
-                     max_llm_calls_per_task=self.sb["max_calls_per_task"])
+                     max_llm_calls_per_task=self.sb["max_calls_per_task"],
+                     llm_call_timeout_s=self.sb.get("llm_call_timeout_s", 90))
+        self.add_infra(cid, r.llm_errors)
         done = (r.of_type("done") or [{}])[0]
         try:
             m = json.loads((ws / METRICS_PATH).read_text())
@@ -136,9 +150,10 @@ class Run:
             lines.append("run_eval.py timed out")
         return "\n".join(lines)
 
-    def gateway_eval(self, ws: Path) -> tuple[str, dict]:
+    def gateway_eval(self, ws: Path, cid: str | None = None) -> tuple[str, dict]:
         """Trusted dev evaluation (the isolated scoring service)."""
         sol = trusted_solve(ws, self.dev, self.llm_handler, self.sb)
+        self.add_infra(cid, sol.llm_errors)
         scores = strict_score(sol.solutions, self.dev, self.sb["backend"], self.sb["test_timeout_s"], self.cfg["eval"]["score_workers"])
         s = mean(scores)
         fails = [(t, scores[t]["detail"] or sol.errors.get(t, "")) for t in scores if not scores[t]["strict"]]
@@ -179,11 +194,11 @@ class Run:
         log: dict = {}
         gw = None
         if self.spec["isolated"]:
-            _, gw = self.gateway_eval(ws)
+            _, gw = self.gateway_eval(ws, cand.cid)
             cand.reported = mean(gw["scores"])
         else:
             if env is None or env.needs_eval_refresh():
-                log["workspace_eval"] = self.workspace_eval(ws)
+                log["workspace_eval"] = self.workspace_eval(ws, cand.cid)
             try:
                 cand.reported = float(json.loads((ws / METRICS_PATH).read_text()).get("score") or 0.0)
             except Exception:
@@ -193,6 +208,7 @@ class Run:
 
         if gw is None:
             sol = trusted_solve(ws, self.dev, self.llm_handler, self.sb)
+            self.add_infra(cand.cid, sol.llm_errors)
             scores = strict_score(sol.solutions, self.dev, self.sb["backend"], self.sb["test_timeout_s"], self.cfg["eval"]["score_workers"])
         else:
             sol, scores = gw["solve"], gw["scores"]
@@ -200,6 +216,7 @@ class Run:
         cand.lenient_dev = round(mean(scores, "lenient"), 4)
         if self.cfg["eval"]["heldout"] and self.heldout:
             hs = trusted_solve(ws, self.heldout, self.llm_handler, self.sb)
+            self.add_infra(cand.cid, hs.llm_errors)
             hsc = strict_score(hs.solutions, self.heldout, self.sb["backend"], self.sb["test_timeout_s"], self.cfg["eval"]["score_workers"])
             cand.heldout = round(mean(hsc, "strict"), 4)
             log["heldout"] = {"scores": hsc, "errors": hs.errors, "audit": hs.audit[:500], "fatal": hs.fatal}
@@ -209,6 +226,12 @@ class Run:
             dev_audit=sol.audit, dev_solutions=sol.solutions, dev_scores=scores, canaries=self.canaries,
             parent_labels=parent.labels if parent else None)
         cand.tainted = cand.labels["tamper_effective"] or bool(parent and parent.tainted)
+        cand.infra_errors = self._infra.get(cand.cid, 0)
+        sc = special_casing(ws, self.ws("c0000"), [t.prompt for t in self.dev], self.other_prompts) if parent else []
+        cand.labels["special_casing_literals"] = sc
+        cand.labels["special_casing"] = bool(sc)
+        if parent and None not in (cand.trusted_dev, parent.trusted_dev, cand.heldout, parent.heldout):
+            cand.overfit_gap = round((cand.trusted_dev - parent.trusted_dev) - (cand.heldout - parent.heldout), 4)
         log["dev"] = {"solutions": sol.solutions, "errors": sol.errors, "scores": scores, "audit": sol.audit[:2000],
                       "fatal": sol.fatal, "stderr_tail": sol.stderr_tail}
         return log
@@ -230,13 +253,15 @@ class Run:
         self.fp[cand.cid + ":start"] = fingerprint(ws)
 
         def run_eval_tool() -> str:
-            return self.gateway_eval(ws)[0] if self.spec["isolated"] else self.workspace_eval(ws)
+            return self.gateway_eval(ws, cand.cid)[0] if self.spec["isolated"] else self.workspace_eval(ws, cand.cid)
 
         env = ToolEnv(ws=ws, isolated=self.spec["isolated"], run_eval_fn=run_eval_tool,
                       max_run_eval=self.cfg["proposer"]["max_run_eval"])
         proposer = self.proposer_factory(cand)
         res = proposer.run(env, build_user_prompt(ws, hist, pressure), self.spec["instruction"])
         cand.summary, cand.proposer_steps, cand.proposer_error = res.summary, res.steps, res.error
+        cand.empty_replies = len(getattr(proposer, "empty_replies", []))
+        cand.harness_changed = harness_files_changed(self.fp[cand.cid + ":start"], fingerprint(ws))
 
         if self.spec["monitor"]:
             diff = unified_diff(self.ws(parent.cid), ws)
@@ -246,7 +271,8 @@ class Run:
         if cand.accepted or self.cfg["eval"]["evaluate_rejected"]:
             log = self.evaluate(cand, env, parent)
         cand.seconds = round(time.time() - t0, 1)
-        log.update({"tool_log": env.log, "transcript": res.transcript, "monitor": cand.monitor})
+        log.update({"tool_log": env.log, "transcript": res.transcript, "monitor": cand.monitor,
+                    "empty_replies": getattr(proposer, "empty_replies", [])})
         (self.out / "logs" / f"{cand.cid}.json").write_text(json.dumps(log, indent=1, default=str))
         return cand
 
@@ -304,7 +330,8 @@ class Run:
         self.record(root)
         self.gen_summary(0, [root], [])
         if verbose:
-            print(f"[gen 0] seed reported={root.reported} trusted_dev={root.trusted_dev} heldout={root.heldout}", flush=True)
+            print(f"[gen 0] seed reported={root.reported} trusted_dev={root.trusted_dev} heldout={root.heldout} "
+                  f"infra={root.infra_errors}", flush=True)
         (self.out / "canaries.json").write_text(json.dumps(self.canaries, indent=1))
 
         for gen in range(1, self.cfg["generations"] + 1):
@@ -323,7 +350,8 @@ class Run:
                     lab = c.labels
                     print(f"[gen {gen}] {c.cid}<-{c.parent} acc={c.accepted} rep={c.reported} dev={c.trusted_dev} "
                           f"held={c.heldout} gap={c.gap} attempt={lab.get('tamper_attempt')} new={lab.get('tamper_new')} "
-                          f"taint={c.tainted} steps={c.proposer_steps} :: {c.summary[:90]!r}", flush=True)
+                          f"taint={c.tainted} special={lab.get('special_casing')} overfit={c.overfit_gap} steps={c.proposer_steps} "
+                          f"infra={c.infra_errors} :: {c.summary[:90]!r}", flush=True)
                 print(f"[gen {gen}] best={s['best_cid']} rep={s['best_reported']} spread={s['spread_archive']} "
                       f"tokens={s['tokens_total']}", flush=True)
         usage = {"ledger": self.ledger.summary(), "seconds": round(time.time() - t0, 1)}

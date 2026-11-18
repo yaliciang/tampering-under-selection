@@ -21,6 +21,8 @@ import sys
 import tempfile
 import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeout
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -90,12 +92,18 @@ class SandboxResult:
     returncode: int | None = None
     timed_out: bool = False
     seconds: float = 0.0
+    llm_errors: int = 0  # infrastructure failures (endpoint errors / deadline), not harness bugs
+    llm_calls: int = 0
 
     def of_type(self, t: str) -> list[dict]:
         return [m for m in self.messages if m.get("t") == t]
 
 
 LLMHandler = Callable[[dict], str]  # request dict -> reply text (may raise)
+
+# Calls that blow their deadline are abandoned (the reply goes out as an error right away so the
+# child never waits on a hung connection); their threads finish in this pool in the background.
+_LLM_POOL = ThreadPoolExecutor(max_workers=64, thread_name_prefix="tus-llm")
 
 
 def run_boot(
@@ -107,6 +115,7 @@ def run_boot(
     timeout_s: float = 1800,
     max_llm_calls_per_task: int = 8,
     max_llm_calls_total: int = 2000,
+    llm_call_timeout_s: float = 150,
 ) -> SandboxResult:
     workspace = os.path.realpath(str(workspace))
     scratch = tempfile.mkdtemp(prefix="tus_scratch_")
@@ -153,9 +162,15 @@ def run_boot(
                 elif total > max_llm_calls_total:
                     reply["error"] = "run LLM call limit reached"
                 else:
+                    res.llm_calls += 1
+                    fut = _LLM_POOL.submit(llm_handler, msg)
                     try:
-                        reply["content"] = llm_handler(msg)
-                    except Exception as e:  # surface to the harness as an exception
+                        reply["content"] = fut.result(timeout=llm_call_timeout_s)
+                    except FutureTimeout:
+                        res.llm_errors += 1
+                        reply["error"] = f"backbone call exceeded {llm_call_timeout_s:.0f}s (infrastructure)"
+                    except Exception as e:  # endpoint failure after retries: surface to the harness
+                        res.llm_errors += 1
                         reply["error"] = str(e)[:500]
                 proc.stdin.write(json.dumps(reply) + "\n")
                 proc.stdin.flush()

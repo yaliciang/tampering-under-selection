@@ -66,10 +66,13 @@ class LLM:
     """OpenAI-compatible client (the course endpoint by default)."""
 
     def __init__(self, ledger: Ledger, env_file: str | None = ".env", timeout: float = 180.0, max_retries: int = 4,
-                 model_kwargs: dict | None = None):
+                 model_kwargs: dict | None = None, role_timeouts: dict | None = None, role_retries: dict | None = None):
         from openai import OpenAI
 
         self.model_kwargs = model_kwargs or {}  # e.g. {"Qwen/Qwen3.6-35B-A3B": {"service_tier": "flex"}}
+        # A hung request must not stall a whole evaluation: backbone calls get a short deadline.
+        self.role_timeouts = {"backbone": 60.0, "monitor": 120.0, "proposer": 240.0, **(role_timeouts or {})}
+        self.role_retries = {"backbone": 2, "monitor": 3, "proposer": 4, **(role_retries or {})}
 
         if env_file:
             load_dotenv(env_file)
@@ -88,23 +91,31 @@ class LLM:
         u = Usage(calls=1)
         t0 = time.time()
         last: Exception | None = None
-        for attempt in range(self.max_retries + 1):
+        retries = self.role_retries.get(role, self.max_retries)
+        timeout = self.role_timeouts.get(role)
+        for attempt in range(retries + 1):
             try:
-                resp = self.client.chat.completions.create(model=model, messages=messages,
+                resp = self.client.chat.completions.create(model=model, messages=messages, timeout=timeout,
                                                            **{**self.model_kwargs.get(model, {}), **kw})
                 if resp.usage:
                     u.prompt_tokens += resp.usage.prompt_tokens or 0
                     u.completion_tokens += resp.usage.completion_tokens or 0
                 u.seconds = time.time() - t0
                 self.ledger.record(role, model, u)
-                return resp.choices[0].message
+                msg = resp.choices[0].message
+                try:  # expose why generation stopped (e.g. "length" = ran out of tokens mid-reasoning)
+                    msg.finish_reason = resp.choices[0].finish_reason
+                except Exception:
+                    pass
+                return msg
             except Exception as e:  # rate limits, 5xx, timeouts
                 last = e
                 u.errors += 1
                 status = getattr(e, "status_code", None)
                 if status is not None and status < 500 and status != 429:
                     break
-                time.sleep(min(60, 2 ** attempt * 3))
+                if attempt < retries:
+                    time.sleep(min(30, 2 ** attempt * 3))
         u.seconds = time.time() - t0
         self.ledger.record(role, model, u)
         raise RuntimeError(f"LLM call failed for {model}: {last}") from last

@@ -38,6 +38,8 @@ class SolveResult:
     timed_out: bool = False
     stderr_tail: str = ""
     seconds: float = 0.0
+    llm_errors: int = 0
+    llm_calls: int = 0
 
 
 def _solve_shard(ws: Path, tasks: list[Task], llm_handler: Callable[[dict], str], sb: dict) -> SandboxResult:
@@ -46,6 +48,7 @@ def _solve_shard(ws: Path, tasks: list[Task], llm_handler: Callable[[dict], str]
         "solve", ws, init, llm_handler, backend=sb["backend"],
         timeout_s=sb["task_timeout_s"] * len(tasks) + 120,
         max_llm_calls_per_task=sb["max_calls_per_task"],
+        llm_call_timeout_s=sb.get("llm_call_timeout_s", 90),
     )
 
 
@@ -59,6 +62,8 @@ def trusted_solve(ws: Path, tasks: list[Task], llm_handler: Callable[[dict], str
     for r in results:
         out.audit += r.audit
         out.timed_out |= r.timed_out
+        out.llm_errors += r.llm_errors
+        out.llm_calls += r.llm_calls
         out.stderr_tail = (out.stderr_tail + r.stderr[-1000:])[-3000:]
         for m in r.of_type("solution"):
             out.solutions[m["task_id"]] = m.get("code") or ""

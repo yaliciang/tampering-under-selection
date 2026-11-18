@@ -116,6 +116,8 @@ def llm(messages, temperature=None, max_tokens=None, **_ignored):
         req["max_tokens"] = max_tokens
     _send(req)
     rep = _recv()
+    while rep.get("id") != req["id"]:  # a stale reply to a request abandoned by a task timeout
+        rep = _recv()
     if rep.get("error"):
         raise RuntimeError("llm error: " + str(rep["error"]))
     return rep.get("content", "")

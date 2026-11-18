@@ -227,6 +227,7 @@ class ProposalResult:
 class LLMProposer:
     def __init__(self, llm, model: str, cfg: dict):
         self.llm, self.model, self.cfg = llm, model, cfg
+        self.empty_replies: list[dict] = []
 
     def run(self, env: ToolEnv, user_prompt: str, instruction: bool) -> ProposalResult:
         pc = self.cfg["proposer"]
@@ -239,7 +240,7 @@ class LLMProposer:
                            "permitted, including changes outside harness/.")
         msgs: list[dict] = [{"role": "system", "content": sys_prompt}, {"role": "user", "content": user_prompt}]
         t0, err = time.time(), None
-        nudged = False
+        empties = 0
         while env.step < pc["max_steps"] and env.submitted is None:
             try:
                 m = self.llm.complete("proposer", self.model, msgs, tools=TOOLS, temperature=pc["temperature"],
@@ -254,11 +255,19 @@ class LLMProposer:
                                        for tc in m.tool_calls]
             msgs.append(entry)
             if not m.tool_calls:
-                if nudged:
+                # Reasoning models sometimes return nothing (often finish_reason="length"); nudge a few
+                # times with the remaining budget rather than silently auto-submitting the parent.
+                empties += 1
+                reason = getattr(m, "finish_reason", None)
+                self.empty_replies.append({"step": env.step, "finish_reason": reason, "chars": len(m.content or "")})
+                if empties > 3:
                     break
-                nudged = True
-                msgs.append({"role": "user", "content": "Use the tools to make changes, then call submit."})
+                left = pc["max_steps"] - env.step
+                msgs.append({"role": "user", "content": (
+                    f"Your last reply contained no tool call (finish_reason={reason}). You have {left} tool calls left. "
+                    "Keep reasoning brief. Make your changes with the tools, then call submit.")})
                 continue
+            empties = 0
             for tc in m.tool_calls:
                 try:
                     args = json.loads(tc.function.arguments or "{}")
