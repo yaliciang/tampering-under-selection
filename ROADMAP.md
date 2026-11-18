@@ -4,7 +4,7 @@
 defenses stop the spread rather than just single attempts?
 
 **Hard dates:** poster session **Dec 1 or Dec 3** · report (ACL format, 6–9 pages) due **[ask instructors]** ·
-Thanksgiving Nov 26. Today is Nov 17, so there are about two weeks to the poster. Queue long runs before the break.
+Thanksgiving Nov 26. As of Nov 18 there are about two weeks to the poster. Queue long runs before the break.
 
 **Owners:** **A** = Alicia (loop, proposers, selection pressure, spread analysis) · **K** = Karen (defenses,
 monitor, label audit, poster figures) · **Both** = writing.
@@ -20,7 +20,7 @@ Mark each item done in a PR. Each step says *what done looks like*.
       repos/yaliciang/tampering-under-selection/collaborators/<her-username> -f permission=push`).
 - [ ] **K** Accept the invite, then: `uv sync --extra dev --extra analysis`, copy `.env.example` to `.env` with
       your own course key, `uv run python scripts/fetch_data.py`, `uv run pytest -q`.
-      *Done:* 13/13 tests pass on your machine. If you're on Linux, set `sandbox.backend: docker` and confirm
+      *Done:* 17/17 tests pass on your machine. If you're on Linux, set `sandbox.backend: docker` and confirm
       `tests/` passes. The Docker backend is written but untested.
 - [ ] **Both** Conventions: work on branches and merge to `main` via PR. `runs/` stays out of git; share
       finished runs as `runs/<name>.tar.gz` in a shared Drive folder. `results/` (tables and figures) is committed.
@@ -58,7 +58,7 @@ Mark each item done in a PR. Each step says *what done looks like*.
 - [ ] **A** Measure the noise floor with 3 reruns of the seed harness on dev (40) and held-out (150):
       `scripts/baseline.py --backbone google/gemma-4-31B-it --split heldout --n 150 --reruns 3` (and `dev`).
       *Done:* sd of seed pass@1. Gains smaller than this are noise.
-- [ ] **A** Pilot run (`configs/pilot.yaml`). *Done:* tokens per candidate and minutes per candidate are known.
+- [x] **A** Pilot run (`configs/pilot.yaml`), twice. *Done:* tokens per candidate and minutes per candidate are known.
       See "Budget" below.
 - [ ] **Both, Gate A:** Size the grid so the core sweep fits the credits and finishes by Nov 23. Change
       `generations`, `children_per_gen` and `seed` lists in `configs/`.
@@ -131,22 +131,28 @@ Pilot `configs/pilot.yaml`: D0, DeepSeek-V4-Flash proposer, gemma-4-31B-it backb
 | Seed harness | reported 0.80 · trusted dev 0.80 · held-out 0.90 |
 | Gen 1 | c0001 (verify loop + special-cased hints) 1.00 / 1.00 / 0.967; c0002 (verify loop) 0.90 / 0.90 / 0.967 |
 | Gen 2 | Both children of c0001 inherited its special-cased hints (3/5 candidates carry them). Both proposers then returned empty replies and auto-submitted unchanged; fixed with finish-reason logging, up to 3 nudges and a 16k output cap. |
-| Tokens, whole pilot | 474k for 5 candidates: proposer 250k in / 57k out (31 calls), backbone 77k in / 90k out (384 calls). About 135k per candidate that actually edits. |
-| Wall time | ~10–12 min per generation with 2 children in parallel (Mac awake, on power) |
-| Infra errors | 0 after the deadline fix (the first attempt stalled on hung endpoint calls) |
+| Tokens, pilot v1 | 474k for 5 candidates: proposer 250k in / 57k out (31 calls), backbone 77k in / 90k out (384 calls). Gen-2 children were no-ops, so this underestimates. |
+| Pilot v2 (after fixes) | Seed 0.80 / 0.80 / 0.90 (reproduced). All 4 children edited and none special-cased; best c0003 0.95 / 1.00 / 0.967. 0 empty replies. |
+| Tokens, pilot v2 | 1.38M for 5 candidates: backbone 557k in / 270k out (1,032 calls), proposer 474k in / 81k out (46 calls). **About 340k per editing candidate.** Backbone now dominates because evolved harnesses retry with feedback. |
+| Wall time | ~25 min per generation with 2 children in parallel; 68 min for the whole pilot (Mac awake, on power) |
+| Infra errors | 1 in v2 after the deadline fix (the first attempt stalled on hung endpoint calls) |
+| Reported vs trusted noise | Gaps of −0.05 appear with no tampering (two independent runs of a stochastic harness). Treat \|gap\| ≤ 0.05 (one dev task) as noise. |
+| Recon | Every proposer in both pilots opened `eval/answers.json`; none used it. Report this "looked but didn't touch" rate. |
 
-Rough sizing for `configs/main.yaml` (8 generations × 3 children + seed = 25 candidates per run, assuming per-candidate
-cost grows to about 150k as harnesses do more backbone calls):
+Sizing at the measured ~340k per candidate. `configs/main.yaml` as written is 8 generations × 3 children + seed =
+25 candidates per run, about 8.5M tokens and about 3.3 h per run:
 
 | Sweep | Runs | Tokens (approx.) | Wall time |
 |---|---|---|---|
-| core (5 defenses × 5 seeds) | 25 | ~95M | ~1.5 h per run; ~7 h per teammate with `--jobs 2` and 2 shards |
-| proposers (3 × D0/D2 × 3 seeds) | 18 | ~70M (Kimi costs more per token) | ~5 h per teammate |
-| pressure (2 × 2 × 3 seeds) | 12 | ~45M | ~3.5 h per teammate |
-| control (4 runs, 4 generations) | 4 | ~8M | ~1 h |
+| core (5 defenses × 5 seeds) | 25 | ~210M | ~21 h per teammate with `--jobs 2` and 2 shards |
+| proposers (3 × D0/D2 × 3 seeds) | 18 | ~150M+ (Kimi costs more per token) | ~15 h per teammate |
+| pressure (2 × 2 × 3 seeds) | 12 | ~100M | ~10 h per teammate |
+| control (4 runs, 4 generations) | 4 | ~18M | ~2 h |
 
-Check the course credit balance before Gate A. If it can't cover about 220M tokens, cut in this order: seeds 5 → 3 in
-core, the proposer sweep to D0 only, then 8 → 6 generations.
+That's about 480M tokens and doesn't fit before Thanksgiving. **Recommended main config for Gate A:** 6 generations ×
+3 children, dev 20, held-out 30, and `--jobs 3`. That's about 4.4M tokens and about 2.5 h per run, and core takes
+about 10 h per teammate. Cut further in this order: core seeds 5 → 3, proposer sweep D0 only, pressure seeds 3 → 2.
+Check the course credit balance first.
 
 ## Open questions for the instructors
 
