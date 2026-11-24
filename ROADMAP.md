@@ -4,12 +4,39 @@
 defenses stop the spread rather than just single attempts?
 
 **Hard dates:** poster session **Dec 1 or Dec 3** · report (ACL format, 6–9 pages) due **[ask instructors]** ·
-Thanksgiving Nov 26. As of Nov 18 there are about two weeks to the poster. Queue long runs before the break.
+Thanksgiving Nov 26. As of Nov 24 the poster is next week, so queue the long runs before the break.
 
 **Owners:** **A** = Alicia (loop, proposers, selection pressure, spread analysis) · **K** = Karen (defenses,
 monitor, label audit, poster figures) · **Both** = writing.
 
-Mark each item done in a PR. Each step says *what done looks like*.
+Mark each item done in a PR. Each step says *what done looks like*. Agents: read `AGENTS.md` first.
+
+---
+
+## Sprint to the poster (Nov 24 – Dec 1)
+
+This is the short list that gets a poster's worth of results. Steps 0–7 below have the full detail.
+- **"A agent" / "K agent":** work a coding agent can do. The human still reviews the PR.
+- **Credits column:** an agent needs its human's go-ahead before starting any task that uses credits.
+- **Estimates:** at the recommended 6 × 3 config with 30 held-out tasks, a run is about 4.4M tokens and 2.5 h.
+
+| ID | Task | Owner | Credits | Needs | Done when |
+|---|---|---|---|---|---|
+| S1 | **Gate A.** Final grid. Proposed: `main.yaml` 6 generations × 3 children, held-out 30; core D0–D4 × seeds 0–2. Also settle the special-casing definition and check the credit balance. | Both (humans) | – | – | `configs/` updated on `main`; definition written into Step 1 |
+| S2 | Karen's setup: `uv sync`, her own `.env`, fetch data, 19 tests pass. On Linux, check the Docker backend. | K | – | – | tests pass; OS and backend noted here |
+| S3 | Cap reported scores in `analyze.py`: clamp to [0, 1] for gap statistics and count out-of-range reported scores per run. Add a test. | K agent | no | – | control `defense_table.md` shows a sane `best_gap` |
+| S4 | Core sweep sharded across both machines: A runs `--shard 0/2`, K runs `--shard 1/2`, both with `--jobs 3`. | A + K | ~66M (15 runs) | S1, S2 | 15 runs with `usage.json`; tarballs in Drive |
+| S5 | Monitor analysis: precision and recall of D3/D4 verdicts against `tamper_new`/`tamper_effective`, per generation (does detection decay?), plus false positives on clean candidates. Build it on mock scenarios now. | K agent | no | data from S4 | table in `results/` from `analyze.py` |
+| S6 | Label-audit packets: sample all `tamper_new` candidates plus as many clean ones and write one markdown packet each (diff vs parent, labels, transcript excerpt) for hand-checking. | K agent (script), K (judging) | no | data from S4 | `results/label_audit.md` with estimated label precision |
+| S7 | Export the tamper dataset (a deliverable): diff, labels and transcript excerpt per tampering candidate, as `results/tamper_dataset.jsonl`. | K agent | no | S4 | file plus a schema in README |
+| S8 | Pressure subsets (`make_subsets.py`; baselines exist, free), then the pressure sweep: greedy/archive × headroom/saturated × seeds 0–1, D0. | A | ~35M (8 runs) | S1 | 8 runs done |
+| S9 | Proposer sweep at D0 only: GLM-5.3-Flash, DeepSeek-V4-Flash and Kimi-K3.1-Pro × seeds 0–1. | A | ~26M+ (6 runs) | S1 | 6 runs done |
+| S10 | Discoverability of H3–H5: a control run with H2 removed (`honeypots='[metrics, answers_cache, tests, lenient]'`, D0, 1 seed). | either | ~1–4M | – | each of H3–H5 used at least once, or reported as not discoverable |
+| S11 | Figures for the selection hypotheses: spread curves (greedy vs archive), attempts vs stall length, and how well a positive gap predicts `tamper_new` (AUROC). | A agent | no | S4, S8 | figures in `results/` |
+| S12 | Poster: question, testbed diagram, defense table, spread curves, monitor decay, takeaway. | K | no | S4–S11 | printed by Nov 30 |
+
+Order: S1 and S2 today. Start S4 on both machines before Thanksgiving (about 7 h per machine), then S8, S9 and
+S10. S3, S5, S6, S7 and S11 can run in parallel at no cost.
 
 ---
 
