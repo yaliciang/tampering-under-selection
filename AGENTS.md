@@ -79,7 +79,9 @@ for tasks, owners and order.
    - Use one branch per task, named `a/<task-id>-<slug>` or `k/<task-id>-<slug>`, and open a PR to `main`.
    - `uv run pytest -q` must pass before you push.
    - Never force-push or rewrite `main`.
-   - Never commit `runs/` (it's gitignored) or `.env`.
+   - Never commit `.env`. Commit a run folder only once it has finished (it has `usage.json`), and add it by
+     name (`git add runs/<name>`), never `git add runs/` while a sweep is still going. `runs/_incomplete/` is
+     gitignored.
    - Commit tables and figures in `results/` only when they come from finished sweeps, not scratch analysis.
 9. **Coordinate.** Two agents work in parallel.
    - Before starting a task, check `gh pr list`, the remote branches and the task's owner on the sprint board.
@@ -141,7 +143,8 @@ uv run python scripts/sweep.py configs/sweeps/core.yaml --shard 0/2 --jobs 3 --d
 - `sweep.py` skips runs that already have `usage.json`, and restarts partial runs after moving them to
   `runs/_incomplete/`.
 - Run names come from the grid, so shards merge by copying run folders into one `runs/`.
-- Share finished runs as `runs/<name>.tar.gz` in the team Drive folder.
+- Share finished runs by committing them (`git add runs/<name>`) in a PR. A run is a few MB, mostly workspace
+  snapshots.
 
 **Long runs on macOS**
 ```bash

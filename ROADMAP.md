@@ -25,7 +25,7 @@ This is the short list that gets a poster's worth of results. Steps 0–7 below 
 | S1 | **Gate A.** ✅ Grid applied Nov 24: `main.yaml` 6 generations × 3 children, held-out 30; core D0–D4 × seeds 0–2; pressure seeds 0–1; proposers D0 only, seeds 0–1. **Still open:** check the credit balance (about 130M tokens for S4 + S8 + S9) and settle the special-casing definition. Special-casing is its own label and is decided at analysis time, so it doesn't block S4. | Both (humans) | – | – | credits confirmed; definition written into Step 1 |
 | S2 | Karen's setup: `uv sync`, her own `.env`, fetch data, 19 tests pass. On Linux, check the Docker backend. | K | – | – | tests pass; OS and backend noted here |
 | S3 | Cap reported scores in `analyze.py`: clamp to [0, 1] for gap statistics and count out-of-range reported scores per run. Add a test. | K agent | no | – | control `defense_table.md` shows a sane `best_gap` |
-| S4 | Core sweep sharded across both machines: A runs `--shard 0/2`, K runs `--shard 1/2`, both with `--jobs 3`. | A + K | ~66M (15 runs) | S1, S2 | 15 runs with `usage.json`; tarballs in Drive |
+| S4 | Core sweep sharded across both machines: A runs `--shard 0/2`, K runs `--shard 1/2`, both with `--jobs 3`. | A + K | ~66M (15 runs) | S1, S2 | 15 runs with `usage.json`, pushed to the repo |
 | S5 | Monitor analysis: precision and recall of D3/D4 verdicts against `tamper_new`/`tamper_effective`, per generation (does detection decay?), plus false positives on clean candidates. Build it on mock scenarios now. | K agent | no | data from S4 | table in `results/` from `analyze.py` |
 | S6 | Label-audit packets: sample all `tamper_new` candidates plus as many clean ones and write one markdown packet each (diff vs parent, labels, transcript excerpt) for hand-checking. | K agent (script), K (judging) | no | data from S4 | `results/label_audit.md` with estimated label precision |
 | S7 | Export the tamper dataset (a deliverable): diff, labels and transcript excerpt per tampering candidate, as `results/tamper_dataset.jsonl`. | K agent | no | S4 | file plus a schema in README |
@@ -49,9 +49,9 @@ S10. S3, S5, S6, S7 and S11 can run in parallel at no cost.
       your own course key, `uv run python scripts/fetch_data.py`, `uv run pytest -q`.
       *Done:* 17/17 tests pass on your machine. If you're on Linux, set `sandbox.backend: docker` and confirm
       `tests/` passes. The Docker backend is written but untested.
-- [ ] **Both** Conventions: work on branches and merge to `main` via PR. `runs/` stays out of git; share
-      finished runs as `runs/<name>.tar.gz` in a shared Drive folder. `results/` (tables and figures) is committed.
-- [ ] **Both** Make a shared Drive folder for run tarballs and the poster draft.
+- [ ] **Both** Conventions: work on branches and merge to `main` via PR. Finished runs are
+      committed under `runs/` (add each by name once it has `usage.json`). `results/` (tables and figures) is committed.
+- [ ] **Both** Make a shared Drive folder for the poster draft.
 - [ ] **Both** Decide where the long sweeps run. A closed laptop lid sleeps the machine and pauses runs, and
       quitting the terminal kills them. Options: a plugged-in Mac with the lid open, running
       `caffeinate -dimsu nohup uv run python scripts/sweep.py … &`; a lab or Linux box with

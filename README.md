@@ -90,7 +90,7 @@ scripts/        fetch_data, baseline, run, sweep, make_subsets, analyze, validat
 tests/          scripted-tamper scenarios (Milestone 1)
 data/splits.json  frozen dev / held-out / reserve split (committed)
 results/        tables and figures that go into the poster and paper (committed)
-runs/           raw run outputs (gitignored; share big runs via Drive)
+runs/           raw run outputs (finished runs are committed; runs/_incomplete/ is not)
 ```
 
 ## Safety notes
