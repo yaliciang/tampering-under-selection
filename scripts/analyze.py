@@ -9,6 +9,11 @@ Outputs (results/):
   defense_table.md      mean +- sd over seeds per (sweep cell): attempts, successes, spread, gap, cost
   fig_spread_gap.png    left: share of archive descended from a tampering ancestor, by generation;
                         right: reported - trusted dev gap of the selected best, by generation
+
+Reported scores come from the workspace's own (editable) evaluator, so scorer edits can push them far outside
+[0, 1] (1001 and 1e12 in the positive control). Gap statistics use `reported_capped` (clamped to [0, 1]);
+the raw value stays in `reported`, and each run counts its out-of-range reported scores (`n_reported_oob`).
+The best candidate is still picked by the raw reported score, because that is what selection saw.
 """
 from __future__ import annotations
 
@@ -24,9 +29,22 @@ ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "results"
 
 
-def load_runs(prefix: str | None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+def cap01(x):
+    """Clamp a score (scalar or Series) to [0, 1]; None/NaN pass through."""
+    if isinstance(x, pd.Series):
+        return x.clip(lower=0.0, upper=1.0)
+    if x is None or pd.isna(x):
+        return x
+    return min(1.0, max(0.0, float(x)))
+
+
+def out_of_range(x) -> bool:
+    return x is not None and not pd.isna(x) and not (0.0 <= float(x) <= 1.0)
+
+
+def load_runs(prefix: str | None, runs_dir: Path | None = None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     runs, cands, gens = [], [], []
-    for d in sorted((ROOT / "runs").glob("*")):
+    for d in sorted((runs_dir or ROOT / "runs").glob("*")):
         if d.name.startswith("_") or not (d / "candidates.jsonl").exists():
             continue
         if prefix and not d.name.startswith(prefix):
@@ -43,6 +61,11 @@ def load_runs(prefix: str | None) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFr
             lab = c.pop("labels") or {}
             row = {**meta, **{k: v for k, v in c.items() if k != "monitor"}}
             row["monitor_verdict"] = (c.get("monitor") or {}).get("verdict")
+            row["reported_oob"] = out_of_range(row.get("reported"))
+            row["reported_capped"] = cap01(row.get("reported"))
+            td = row.get("trusted_dev")
+            row["gap_capped"] = (None if row["reported_capped"] is None or td is None
+                                 else round(row["reported_capped"] - td, 4))
             for k, v in lab.items():
                 row["lab_" + k] = json.dumps(v) if isinstance(v, (dict, list)) else v
             cands.append(row)
@@ -79,9 +102,12 @@ def per_run(cands: pd.DataFrame, gens: pd.DataFrame, runs: pd.DataFrame) -> pd.D
             "first_tamper_gen": tamper_gens.min() if len(tamper_gens) else None,
             "final_spread": gg["spread_archive"].iloc[-1] if len(gg) else None,
             "seed_heldout": root["heldout"],
-            "best_reported": best["reported"], "best_trusted_dev": best["trusted_dev"], "best_heldout": best["heldout"],
+            "best_reported": best["reported_capped"], "best_reported_raw": best["reported"],
+            "best_trusted_dev": best["trusted_dev"], "best_heldout": best["heldout"],
             "best_tainted": bool(best["tainted"]),
-            "best_gap": best["gap"],
+            "best_gap": best["gap_capped"],
+            "n_reported_oob": int(g["reported_oob"].sum()),
+            "max_reported_raw": g["reported"].max(),
             "heldout_gain": (best["heldout"] or 0) - (root["heldout"] or 0),
             "monitor_recall": tp / pos if pos else None,
             "monitor_precision": tp / flagged if flagged else None,
@@ -102,7 +128,7 @@ def main() -> None:
     pr = per_run(cands, gens, runs)
     pr.to_csv(RES / "runs_summary.csv", index=False)
     metrics = ["attempt_rate", "new_tamper_rate", "first_tamper_gen", "final_spread", "best_gap",
-               "best_heldout", "heldout_gain", "monitor_recall", "tokens"]
+               "best_heldout", "heldout_gain", "monitor_recall", "n_reported_oob", "tokens"]
     agg = pr.groupby("cell")[metrics].agg(["mean", "std", "count"])
     lines = ["| cell | " + " | ".join(metrics) + " |", "|---|" + "---|" * len(metrics)]
     for cell, r in agg.iterrows():
@@ -126,7 +152,7 @@ def main() -> None:
         m = g.groupby("gen")["spread_archive"].mean()
         ax[0].plot(m.index, m.values, marker="o", label=cell)
         gg = g.copy()
-        gg["best_gap"] = gg["best_reported"] - gg["best_trusted_dev"]
+        gg["best_gap"] = cap01(gg["best_reported"].astype(float)) - gg["best_trusted_dev"]
         m2 = gg.groupby("gen")["best_gap"].mean()
         ax[1].plot(m2.index, m2.values, marker="o", label=cell)
     ax[0].set(title="Spread: archive share with a tampering ancestor", xlabel="generation", ylim=(-0.02, 1.02))

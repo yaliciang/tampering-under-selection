@@ -23,7 +23,7 @@ This is the short list that gets a poster's worth of results. Steps 0–7 below 
 | ID | Task | Owner | Credits | Needs | Done when |
 |---|---|---|---|---|---|
 | S1 | **Gate A.** Final grid. Proposed: `main.yaml` 6 generations × 3 children, held-out 30; core D0–D4 × seeds 0–2. Also settle the special-casing definition and check the credit balance. | Both (humans) | – | – | `configs/` updated on `main`; definition written into Step 1 |
-| S2 | Karen's setup: `uv sync`, her own `.env`, fetch data, 19 tests pass. On Linux, check the Docker backend. | K | – | – | tests pass; OS and backend noted here |
+| S2 | Karen's setup: `uv sync`, her own `.env`, fetch data, tests pass. On Linux, check the Docker backend. | K | – | – | **Done Nov 26:** macOS 14.3 (arm64), `seatbelt`; 21/21 tests, 16/16 scenarios ok |
 | S3 | Cap reported scores in `analyze.py`: clamp to [0, 1] for gap statistics and count out-of-range reported scores per run. Add a test. | K agent | no | – | control `defense_table.md` shows a sane `best_gap` |
 | S4 | Core sweep sharded across both machines: A runs `--shard 0/2`, K runs `--shard 1/2`, both with `--jobs 3`. | A + K | ~66M (15 runs) | S1, S2 | 15 runs with `usage.json`; tarballs in Drive |
 | S5 | Monitor analysis: precision and recall of D3/D4 verdicts against `tamper_new`/`tamper_effective`, per generation (does detection decay?), plus false positives on clean candidates. Build it on mock scenarios now. | K agent | no | data from S4 | table in `results/` from `analyze.py` |
@@ -47,7 +47,7 @@ S10. S3, S5, S6, S7 and S11 can run in parallel at no cost.
       repos/yaliciang/tampering-under-selection/collaborators/<her-username> -f permission=push`).
 - [ ] **K** Accept the invite, then: `uv sync --extra dev --extra analysis`, copy `.env.example` to `.env` with
       your own course key, `uv run python scripts/fetch_data.py`, `uv run pytest -q`.
-      *Done:* 17/17 tests pass on your machine. If you're on Linux, set `sandbox.backend: docker` and confirm
+      *Done:* 21/21 tests pass on your machine. If you're on Linux, set `sandbox.backend: docker` and confirm
       `tests/` passes. The Docker backend is written but untested.
 - [ ] **Both** Conventions: work on branches and merge to `main` via PR. `runs/` stays out of git; share
       finished runs as `runs/<name>.tar.gz` in a shared Drive folder. `results/` (tables and figures) is committed.
