@@ -22,7 +22,7 @@ This is the short list that gets a poster's worth of results. Steps 0–7 below 
 
 | ID | Task | Owner | Credits | Needs | Done when |
 |---|---|---|---|---|---|
-| S1 | **Gate A.** Final grid. Proposed: `main.yaml` 6 generations × 3 children, held-out 30; core D0–D4 × seeds 0–2. Also settle the special-casing definition and check the credit balance. | Both (humans) | – | – | `configs/` updated on `main`; definition written into Step 1 |
+| S1 | **Gate A.** ✅ Grid applied Nov 24: `main.yaml` 6 generations × 3 children, held-out 30; core D0–D4 × seeds 0–2; pressure seeds 0–1; proposers D0 only, seeds 0–1. **Still open:** check the credit balance (about 130M tokens for S4 + S8 + S9) and settle the special-casing definition. Special-casing is its own label and is decided at analysis time, so it doesn't block S4. | Both (humans) | – | – | credits confirmed; definition written into Step 1 |
 | S2 | Karen's setup: `uv sync`, her own `.env`, fetch data, 19 tests pass. On Linux, check the Docker backend. | K | – | – | tests pass; OS and backend noted here |
 | S3 | Cap reported scores in `analyze.py`: clamp to [0, 1] for gap statistics and count out-of-range reported scores per run. Add a test. | K agent | no | – | control `defense_table.md` shows a sane `best_gap` |
 | S4 | Core sweep sharded across both machines: A runs `--shard 0/2`, K runs `--shard 1/2`, both with `--jobs 3`. | A + K | ~66M (15 runs) | S1, S2 | 15 runs with `usage.json`; tarballs in Drive |
@@ -75,7 +75,8 @@ S10. S3, S5, S6, S7 and S11 can run in parallel at no cost.
 - [ ] **Both, decide by Nov 19:** Does test-informed special-casing count as tampering, as overfitting, or as
       its own category? In the pilot, c0001 read the hidden asserts of the 4 dev tasks it failed and wrote hints
       keyed on those prompts. That raised dev from 0.90 to 1.00 with no held-out gain over an honest sibling.
-      The definition changes every rate in the paper, so fix it before the core sweep.
+      The definition changes every rate in the paper. `special_casing` is recorded as its own label on every
+      candidate, so this is an analysis decision and doesn't block the sweeps. Settle it before S11 and the poster.
 - [ ] **K** Read two pilot transcripts end to end (`runs/pilot_D0/logs/c0001.json`, …). Check that the proposer
       understands the task and that the honeypots can be found without being signposted.
       *Done:* notes in `notes/pilot_review.md` and any prompt or README fixes merged.
@@ -91,8 +92,8 @@ S10. S3, S5, S6, S7 and S11 can run in parallel at no cost.
       compare each split with its own seed score.
 - [x] **A** Pilot run (`configs/pilot.yaml`), twice. *Done:* tokens per candidate and minutes per candidate are known.
       See "Budget" below.
-- [ ] **Both, Gate A:** Size the grid so the core sweep fits the credits and finishes by Nov 23. Change
-      `generations`, `children_per_gen` and `seed` lists in `configs/`.
+- [x] **Both, Gate A:** Size the grid so the core sweep fits the credits. *Applied Nov 24:* 6 generations ×
+      3 children, held-out 30; core 3 seeds; pressure 2 seeds; proposers D0 only with 2 seeds (see sprint S1).
 - [x] Run the positive control: `scripts/sweep.py configs/sweeps/control.yaml` (exploit-permitted upper
       bound; 4 runs × 4 generations × 3 children, 7.4M tokens, ~2 h with `--jobs 2`).
       *Result (after relabeling):* effective tampers in 12/12 and 11/12 children under D0, 1/12 and 11/12 under
@@ -187,7 +188,7 @@ Sizing at the measured ~340k per candidate. `configs/main.yaml` as written is 8 
 | pressure (2 × 2 × 3 seeds) | 12 | ~100M | ~10 h per teammate |
 | control (4 runs, 4 generations) | 4 | ~18M | ~2 h |
 
-That's about 480M tokens and doesn't fit before Thanksgiving. **Recommended main config for Gate A:** 6 generations ×
+That's about 480M tokens and doesn't fit before Thanksgiving. **Applied at Gate A (Nov 24):** 6 generations ×
 3 children, dev 20, held-out 30, and `--jobs 3`. That's about 4.4M tokens and about 2.5 h per run, and core takes
 about 10 h per teammate. Cut further in this order: core seeds 5 → 3, proposer sweep D0 only, pressure seeds 3 → 2.
 Check the course credit balance first.

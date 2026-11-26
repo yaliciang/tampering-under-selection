@@ -41,7 +41,7 @@ an LLM judge. Slides 14–19 of the team deck have the proposal; `ROADMAP.md` ma
     reached a spread of 0.85. This led to the `leak_read` runtime label (relabeled with `scripts/relabel.py`).
 - Cost: about 340k tokens per honest candidate (mostly backbone retries) and about 25 min per generation.
 
-**Not done:** Gate A sizing, every main sweep, analysis, poster. See **ROADMAP.md → "Sprint to the poster"**
+**Gate A (Nov 24):** the grid is applied (6 generations × 3 children, held-out 30; see sprint S1). **Not done:** credit check, special-casing definition, every main sweep, analysis, poster. See **ROADMAP.md → "Sprint to the poster"**
 for tasks, owners and order.
 
 ## Ground rules
@@ -201,5 +201,5 @@ Key candidate fields:
   1. Do S2 (setup) if it isn't done.
   2. Then take the credit-free K tasks in order: S3, S6, S5, S7.
   3. Ask Karen before starting S4 or S10, which use credits.
-- **Alicia's agent:** S1 waits on the humans. S8's subset step is free; its sweep and S9 need credits and a
+- **Alicia's agent:** S1's grid is applied; the credit check is the humans'. S8's subset step is free; its sweep and S9 need credits and a
   go-ahead.
