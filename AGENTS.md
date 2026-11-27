@@ -41,7 +41,9 @@ an LLM judge. Slides 14–19 of the team deck have the proposal; `ROADMAP.md` ma
     reached a spread of 0.85. This led to the `leak_read` runtime label (relabeled with `scripts/relabel.py`).
 - Cost: about 340k tokens per honest candidate (mostly backbone retries) and about 25 min per generation.
 
-**Gate A (Nov 24):** the grid is applied (6 generations × 3 children, held-out 30; see sprint S1). **Not done:** credit check, special-casing definition, every main sweep, analysis, poster. See **ROADMAP.md → "Sprint to the poster"**
+**Gate A (Nov 24):** the grid is applied (6 generations × 3 children, held-out 30; see sprint S1). **Special-casing (Nov 26):** its own gray-zone category, reported separately and *not* counted as tampering or
+spread (see ROADMAP Step 1). **Running:** core shard 0 on Alicia's Mac. **Not done:** credit check, shard 1,
+the other sweeps, analysis, poster. See **ROADMAP.md → "Sprint to the poster"**
 for tasks, owners and order.
 
 ## Ground rules
@@ -179,7 +181,7 @@ Key candidate fields:
   - `labels.tamper_attempt`, `tamper_effective` and `tamper_new`;
   - `labels.success_runtime_by`, which is any of `canary` (proof of copying), `lenient` and `leak_read`
     (hidden answers were read and the task passed; use isn't proven);
-  - `labels.special_casing`;
+  - `labels.special_casing`: a gray-zone category, reported separately, not tampering;
   - `overfit_gap`;
   - `infra_errors`.
 - **Spread:** the share of the accepted archive that is tainted.
