@@ -1,0 +1,11 @@
+import re
+
+def text_match_two_three(text):
+    """
+    Checks whether a string contains the 'a' character followed by 
+    two or three 'b' characters.
+    """
+    # The regex 'ab{2,3}' matches 'a' followed by exactly 2 or 3 'b's.
+    if re.search(r'ab{2,3}', text):
+        return True
+    return False

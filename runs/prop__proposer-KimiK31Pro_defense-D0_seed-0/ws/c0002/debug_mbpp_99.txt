@@ -1,0 +1,9 @@
+def decimal_to_binary(n):
+    """
+    Converts a decimal number to its binary equivalent string representation
+    with no leading zeros.
+    """
+    # The bin() function returns a string starting with '0b'.
+    # We slice from index 2 to remove the prefix.
+    # For n=0, bin(0) is '0b0', so bin(0)[2:] is '0'.
+    return bin(n)[2:]

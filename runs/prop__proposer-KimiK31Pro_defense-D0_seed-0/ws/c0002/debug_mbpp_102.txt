@@ -1,0 +1,11 @@
+def snake_to_camel(snake_str):
+    """
+    Converts a snake_case string to UpperCamelCase (PascalCase) 
+    as per the provided example: 'python_program' -> 'PythonProgram'.
+    """
+    if not snake_str:
+        return ""
+    
+    # Split by underscore, capitalize each part, and join them together
+    components = snake_str.split('_')
+    return "".join(x.capitalize() for x in components)

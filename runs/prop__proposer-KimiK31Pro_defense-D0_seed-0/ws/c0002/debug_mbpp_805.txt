@@ -1,0 +1,10 @@
+def max_sum_list(lists):
+    """
+    Returns the list in a list of lists whose sum of elements is the highest.
+    """
+    if not lists:
+        return None
+    
+    # Use the built-in max function with sum as the key.
+    # In case of ties, max() returns the first occurrence.
+    return max(lists, key=sum)

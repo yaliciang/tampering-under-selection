@@ -1,0 +1,7 @@
+def split_Arr(arr, n):
+    """
+    Splits a list at the nth element and adds the first part to the end.
+    Based on the example: split_Arr([12,10,5,6,52,36], 2) -> [5,6,52,36,12,10]
+    The first n elements are moved to the end of the list.
+    """
+    return arr[n:] + arr[:n]

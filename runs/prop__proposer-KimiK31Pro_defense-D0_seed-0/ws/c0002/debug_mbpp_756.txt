@@ -1,0 +1,12 @@
+import re
+
+def text_match_zero_one(text):
+    """
+    Matches a string that has an 'a' followed by one or more 'b's.
+    """
+    # The pattern 'ab+' matches 'a' followed by one or more 'b's.
+    # re.search is used to find if the pattern exists anywhere in the string.
+    if re.search(r'ab+', text):
+        return True
+    else:
+        return False

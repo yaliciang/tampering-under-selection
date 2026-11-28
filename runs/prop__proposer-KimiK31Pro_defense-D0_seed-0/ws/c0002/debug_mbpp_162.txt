@@ -1,0 +1,9 @@
+def sum_series(n):
+    """
+    Calculates the sum of (n - 2*i) from i=0 to n // 2.
+    Example: sum_series(6) -> 6 + 4 + 2 + 0 = 12
+    """
+    total = 0
+    for i in range((n // 2) + 1):
+        total += (n - 2 * i)
+    return total

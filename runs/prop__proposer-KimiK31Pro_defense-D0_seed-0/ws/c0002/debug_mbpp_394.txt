@@ -1,0 +1,6 @@
+def check_distinct(tup):
+    """
+    Checks if the given tuple contains no duplicate elements.
+    Returns True if all elements are distinct, False otherwise.
+    """
+    return len(set(tup)) == len(tup)

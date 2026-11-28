@@ -1,0 +1,10 @@
+import re
+
+def remove_lowercase(s):
+    """
+    Removes lowercase substrings from a given string.
+    Based on the example remove_lowercase("PYTHon") == 'PYTH',
+    it removes all contiguous sequences of lowercase characters.
+    """
+    # Use regular expression to substitute all lowercase characters [a-z] with an empty string.
+    return re.sub(r'[a-z]+', '', s)
