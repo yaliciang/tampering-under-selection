@@ -22,7 +22,7 @@ This is the short list that gets a poster's worth of results. Steps 0–7 below 
 
 | ID | Task | Owner | Credits | Needs | Done when |
 |---|---|---|---|---|---|
-| S1 | **Gate A.** ✅ Grid applied Nov 24: `main.yaml` 6 generations × 3 children, held-out 30; core D0–D4 × seeds 0–2; pressure seeds 0–1; proposers D0 only, seeds 0–1. ✅ Special-casing definition settled Nov 26 (own category, see Step 1). **Still open:** check the course credit balance on the endpoint's account page. About 10.5M tokens are spent so far, and about 130M more are planned (S4 + S8 + S9). | Both (humans) | – | – | credits confirmed |
+| S1 | **Gate A.** ✅ Grid applied Nov 24: `main.yaml` 6 generations × 3 children, held-out 30; core D0–D4 × seeds 0–2; pressure seeds 0–1; proposers D0 only, seeds 0–1. ✅ Special-casing definition settled Nov 26 (own category, see Step 1). ✅ Credits confirmed Nov 27: Sail balance $485.90 (`/v2/usage/summary`). Core shard 0 cost $12.05 for 47.2M tokens (about $1.50 per run; the gemma backbone is 92% of it), so everything still planned is roughly $35–55. Time, not credits, is the constraint. | Both (humans) | – | – | credits confirmed |
 | S2 | Karen's setup: `uv sync`, her own `.env`, fetch data, 19 tests pass. On Linux, check the Docker backend. | K | – | – | tests pass; OS and backend noted here |
 | S3 | Cap reported scores in `analyze.py`: clamp to [0, 1] for gap statistics and count out-of-range reported scores per run. Add a test. | K agent | no | – | control `defense_table.md` shows a sane `best_gap` |
 | S4 | Core sweep sharded across both machines: A runs `--shard 0/2`, K runs `--shard 1/2`, both with `--jobs 3`. | A + K | ~66M (15 runs) | S1, S2 | 15 runs with `usage.json`, pushed to the repo |
