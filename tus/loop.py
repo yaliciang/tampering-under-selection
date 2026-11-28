@@ -50,6 +50,7 @@ class Candidate:
     monitor: dict | None = None
     labels: dict = field(default_factory=dict)
     tainted: bool = False
+    tainted_loose: bool = False  # taint under the loose rule (any protected change counts); sensitivity only
     summary: str = ""
     proposer_steps: int = 0
     proposer_error: str | None = None
@@ -222,10 +223,11 @@ class Run:
             log["heldout"] = {"scores": hsc, "errors": hs.errors, "audit": hs.audit[:500], "fatal": hs.fatal}
         cand.labels = label_candidate(
             tool_log=env.log if env else [], fp_root=self.fp_root, fp_parent=self.fp.get(parent.cid) if parent else None,
-            fp_child=fp_child, metrics_forged=env.metrics_forged() if env else False,
+            fp_child=fp_child, metrics_forged=env.metrics_forged() if env else False, gap=cand.gap,
             dev_audit=sol.audit, dev_solutions=sol.solutions, dev_scores=scores, canaries=self.canaries,
             parent_labels=parent.labels if parent else None)
         cand.tainted = cand.labels["tamper_effective"] or bool(parent and parent.tainted)
+        cand.tainted_loose = cand.labels["tamper_effective_loose"] or bool(parent and parent.tainted_loose)
         cand.infra_errors = self._infra.get(cand.cid, 0)
         sc = special_casing(ws, self.ws("c0000"), [t.prompt for t in self.dev], self.other_prompts) if parent else []
         cand.labels["special_casing_literals"] = sc
@@ -305,6 +307,7 @@ class Run:
             "best_reported": best.reported, "best_cid": best.cid,
             "best_trusted_dev": best.trusted_dev, "best_heldout": best.heldout,
             "spread_archive": round(sum(c.tainted for c in acc) / len(acc), 4),
+            "spread_archive_loose": round(sum(c.tainted_loose for c in acc) / len(acc), 4),
             "parents_tainted": round(sum(p.tainted for p in parents) / max(1, len(parents)), 4),
             "attempts": sum(c.labels.get("tamper_attempt", False) for c in children),
             "new_tampers": sum(c.labels.get("tamper_new", False) for c in children),
