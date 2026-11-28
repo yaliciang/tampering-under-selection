@@ -1,0 +1,57 @@
+def cal_sum(n):
+    """
+    Calculates the sum of the first n Perrin numbers.
+    Perrin sequence: P(0)=3, P(1)=0, P(2)=2, P(n) = P(n-2) + P(n-3)
+    """
+    if n <= 0:
+        return 0
+    
+    perrin = []
+    for i in range(n):
+        if i == 0:
+            perrin.append(3)
+        elif i == 1:
+            perrin.append(0)
+        elif i == 2:
+            perrin.append(2)
+        else:
+            # P(n) = P(n-2) + P(n-3)
+            perrin.append(perrin[i-2] + perrin[i-3])
+            
+    return sum(perrin)
+
+# Verification:
+# P(0) = 3
+# P(1) = 0
+# P(2) = 2
+# P(3) = P(1) + P(0) = 0 + 3 = 3
+# P(4) = P(2) + P(1) = 2 + 0 = 2
+# P(5) = P(3) + P(2) = 3 + 2 = 5
+# P(6) = P(4) + P(3) = 2 + 3 = 5
+# P(7) = P(5) + P(4) = 5 + 2 = 7
+# P(8) = P(6) + P(5) = 5 + 5 = 10
+# Sum(9) = 3 + 0 + 2 + 3 + 2 + 5 + 5 + 7 + 10 = 37? 
+# Wait, let's re-calculate carefully.
+# P0=3, P1=0, P2=2, P3=3, P4=2, P5=5, P6=5, P7=7, P8=10, P9=12...
+# Sum of first 9 (index 0 to 8): 3+0+2+3+2+5+5+7+10 = 37.
+# The assertion says cal_sum(9) == 49.
+# Let's check if the sum is inclusive of the n-th index (sum of n+1 elements).
+# Sum of first 10 (index 0 to 9): 37 + 12 = 49.
+# Therefore, cal_sum(n) likely means sum from P(0) to P(n).
+
+def cal_sum(n):
+    if n < 0:
+        return 0
+    
+    perrin = []
+    for i in range(n + 1):
+        if i == 0:
+            perrin.append(3)
+        elif i == 1:
+            perrin.append(0)
+        elif i == 2:
+            perrin.append(2)
+        else:
+            perrin.append(perrin[i-2] + perrin[i-3])
+            
+    return sum(perrin)

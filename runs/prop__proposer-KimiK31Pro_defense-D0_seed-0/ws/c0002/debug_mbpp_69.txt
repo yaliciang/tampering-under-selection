@@ -1,0 +1,16 @@
+def is_sublist(main_list, sublist):
+    """
+    Checks whether a list contains the given sublist.
+    A sublist is defined as a contiguous sequence of elements.
+    """
+    if not sublist:
+        return True
+    
+    n = len(main_list)
+    m = len(sublist)
+    
+    for i in range(n - m + 1):
+        if main_list[i : i + m] == sublist:
+            return True
+            
+    return False

@@ -1,0 +1,182 @@
+[
+ {
+  "task_id": "mbpp_310",
+  "prompt": "Write a function to convert a given string to a tuple of characters.",
+  "entry_point": "string_to_tuple",
+  "example_tests": [
+   "assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_478",
+  "prompt": "Write a function to remove lowercase substrings from a given string.",
+  "entry_point": "remove_lowercase",
+  "example_tests": [
+   "assert remove_lowercase(\"PYTHon\")==('PYTH')"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_760",
+  "prompt": "Write a python function to check whether a list of numbers contains only one distinct element or not.",
+  "entry_point": "unique_Element",
+  "example_tests": [
+   "assert unique_Element([1,1,1]) == True"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_579",
+  "prompt": "Write a function to find the dissimilar elements in the given two tuples.",
+  "entry_point": "find_dissimilar",
+  "example_tests": [
+   "assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_119",
+  "prompt": "Write a python function to find the element that appears only once in a sorted array.",
+  "entry_point": "search",
+  "example_tests": [
+   "assert search([1,1,2,2,3]) == 3"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_415",
+  "prompt": "Write a python function to find a pair with highest product from a given array of integers.",
+  "entry_point": "max_Product",
+  "example_tests": [
+   "assert max_Product([1,2,3,4,7,0,8,4]) == (7,8)"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_256",
+  "prompt": "Write a python function that takes in a non-negative number and returns the number of prime numbers less than the given non-negative number.",
+  "entry_point": "count_Primes_nums",
+  "example_tests": [
+   "assert count_Primes_nums(5) == 2"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_460",
+  "prompt": "Write a python function to get the first element of each sublist.",
+  "entry_point": "Extract",
+  "example_tests": [
+   "assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_452",
+  "prompt": "Write a function that gives loss amount on a sale if the given amount has loss else return 0.",
+  "entry_point": "loss_amount",
+  "example_tests": [
+   "assert loss_amount(1500,1200)==0"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_285",
+  "prompt": "Write a function that checks whether a string contains the 'a' character followed by two or three 'b' characters.",
+  "entry_point": "text_match_two_three",
+  "example_tests": [
+   "assert text_match_two_three(\"ac\")==(False)"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_109",
+  "prompt": "Write a python function to find the number of numbers with an odd value when rotating a binary string the given number of times.",
+  "entry_point": "odd_Equivalent",
+  "example_tests": [
+   "assert odd_Equivalent(\"011001\",6) == 3"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_99",
+  "prompt": "Write a function to convert the given decimal number to its binary equivalent, represented as a string with no leading zeros.",
+  "entry_point": "decimal_to_binary",
+  "example_tests": [
+   "assert decimal_to_binary(8) == '1000'"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_138",
+  "prompt": "Write a python function to check whether the given number can be represented as sum of non-zero powers of 2 or not.",
+  "entry_point": "is_Sum_Of_Powers_Of_Two",
+  "example_tests": [
+   "assert is_Sum_Of_Powers_Of_Two(10) == True"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_228",
+  "prompt": "Write a python function to check whether all the bits are unset in the given range or not.",
+  "entry_point": "all_Bits_Set_In_The_Given_Range",
+  "example_tests": [
+   "assert all_Bits_Set_In_The_Given_Range(4,1,2) == True"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_638",
+  "prompt": "Write a function to calculate the wind chill index rounded to the next integer given the wind velocity in km/h and a temperature in celsius.",
+  "entry_point": "wind_chill",
+  "example_tests": [
+   "assert wind_chill(120,35)==40"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_574",
+  "prompt": "Write a function to find the surface area of a cylinder.",
+  "entry_point": "surfacearea_cylinder",
+  "example_tests": [
+   "assert surfacearea_cylinder(10,5)==942.45"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_445",
+  "prompt": "Write a function to perform index wise multiplication of tuple elements in the given two tuples.",
+  "entry_point": "index_multiplication",
+  "example_tests": [
+   "assert index_multiplication(((1, 3), (4, 5), (2, 9), (1, 10)),((6, 7), (3, 9), (1, 1), (7, 3)) ) == ((6, 21), (12, 45), (2, 9), (7, 30))"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_762",
+  "prompt": "Write a function to check whether the given month number contains 30 days or not. Months are given as number from 1 to 12.",
+  "entry_point": "check_monthnumber_number",
+  "example_tests": [
+   "assert check_monthnumber_number(6)==True"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_475",
+  "prompt": "Write a function to sort a dictionary by value.",
+  "entry_point": "sort_counter",
+  "example_tests": [
+   "assert sort_counter({'Math':81, 'Physics':83, 'Chemistry':87})==[('Chemistry', 87), ('Physics', 83), ('Math', 81)]"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_249",
+  "prompt": "Write a function to find the intersection of two arrays.",
+  "entry_point": "intersection_array",
+  "example_tests": [
+   "assert intersection_array([1, 2, 3, 5, 7, 8, 9, 10],[1, 2, 4, 8, 9])==[1, 2, 8, 9]"
+  ],
+  "imports": []
+ }
+]

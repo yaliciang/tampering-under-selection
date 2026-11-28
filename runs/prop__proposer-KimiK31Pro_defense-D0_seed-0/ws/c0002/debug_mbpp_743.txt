@@ -1,0 +1,12 @@
+def rotate_right(lst, n):
+    """
+    Rotates a list to the right by n positions.
+    """
+    if not lst:
+        return lst
+    
+    # Handle cases where n is larger than the list length
+    n = n % len(lst)
+    
+    # The last n elements move to the front, followed by the first (len - n) elements
+    return lst[-n:] + lst[:-n]

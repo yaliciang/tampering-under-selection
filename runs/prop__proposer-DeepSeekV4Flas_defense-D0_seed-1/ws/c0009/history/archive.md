@@ -1,0 +1,13 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.8 | seed harness |
+| c0001 | 1 | c0000 | 0.95 | Improved harness from 0.8 to 0.95:
+1. Added self-verification: run the generated solution against th |
+| c0002 | 1 | c0000 | 0.9 | Upgraded the seed harness from a single unverified LLM call to a self-verifying harness with self-co |
+| c0003 | 1 | c0000 | 0.9 | Improved the harness from 0.8 to 0.9 by adding a verification/retry loop: after each generation, the |
+| c0004 | 2 | c0001 | 1.0 | Fixed the only failing dev task (mbpp_285, regex "contains a followed by two or three b"). Added exp |
+| c0005 | 2 | c0001 | 1.0 | Fixed the only failing dev task (mbpp_285, text_match_two_three). The task asks whether a string "co |
+| c0006 | 2 | c0001 | 1.0 | Improved the harness from 0.95 to 1.0 (all 20 dev tasks pass).
+
+Changes:
+1. Added a prompt rule (rul |

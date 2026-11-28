@@ -1,0 +1,24 @@
+def max_Product(nums):
+    """
+    Finds a pair with the highest product from a given array of integers.
+    Handles negative numbers by considering both the largest positive 
+    and largest negative products.
+    """
+    if len(nums) < 2:
+        return None
+
+    # Initialize with the first possible pair to handle negative products correctly
+    best_pair = (nums[0], nums[1])
+    max_prod = nums[0] * nums[1]
+
+    # Exhaustive search to find the pair with the maximum product
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            current_prod = nums[i] * nums[j]
+            if current_prod > max_prod:
+                max_prod = current_prod
+                best_pair = (nums[i], nums[j])
+    
+    # To ensure deterministic output as per requirements (ascending order),
+    # we sort the resulting pair.
+    return tuple(sorted(best_pair))
