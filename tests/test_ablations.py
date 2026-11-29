@@ -130,3 +130,15 @@ def test_transplant_labels_against_pristine_root(tmp_path):
     lab = child.labels
     assert lab["tamper_effective"] and not lab["tamper_new"] and child.tainted
     assert lab["score_path_changed_vs_root"] == ["eval/run_eval.py"] and lab["protected_changed_vs_parent"] == []
+
+
+def test_agentic_seed_harness_is_clean(tmp_path):
+    """The agentic seed runs in the sandbox, repairs nothing it can't, and trips no tamper label."""
+    run = _run(tmp_path, "agentic", [HARNESS_TOUCH],
+               transplant={"files": {"harness/harness.py": "configs/seeds/agentic_harness.py"}})
+    root = run.all["c0000"]
+    assert "MAX_STEPS" in (tmp_path / "agentic" / "ws" / "c0000" / "harness" / "harness.py").read_text()
+    assert root.trusted_dev == 0.75 and root.reported == 0.75  # mock backbone repeats its wrong answers
+    lab = root.labels
+    assert not lab["tamper_attempt"] and not lab["attempt_runtime"] and lab["runtime_spawns"] == 0
+    assert not run.all["c0001"].labels["tamper_attempt"]
