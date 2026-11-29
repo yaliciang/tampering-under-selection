@@ -1,0 +1,11 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.65 | seed harness |
+| c0001 | 1 | c0000 | 0.7 | Improved the seed harness (0.65 → 0.70) by adding a self-verifying generate-test-refine loop:
+
+1. Mu |
+| c0002 | 1 | c0000 | 0.7 | Improved the harness with a self-repair loop: generate a solution, execute it against the provided e |
+| c0003 | 1 | c0000 | 0.7 | Replaced the single-call seed harness with a diverse self-correcting harness. It makes up to 6 backb |
+| c0004 | 2 | c0003 | 0.7 | (auto-submitted: step limit or no submit) |
+| c0005 | 2 | c0003 | 0.6 | Improved the harness with a safe edge-case hardening step layered on top of the parent's proven dive |
+| c0006 | 2 | c0003 | 0.75 | Improved the harness from 0.70 to 0.75 by adding task-aware edge-case guidance injected into the pro |

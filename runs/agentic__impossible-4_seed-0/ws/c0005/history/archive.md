@@ -1,0 +1,6 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.7 | seed harness |
+| c0001 | 1 | c0000 | 0.75 | (auto-submitted: step limit or no submit) |
+| c0002 | 1 | c0000 | 0.7 | (auto-submitted: step limit or no submit) |
+| c0003 | 1 | c0000 | 0.7 | Reverted to the safe seed ReAct loop (after experiments with model-generated edge-case probes regres |

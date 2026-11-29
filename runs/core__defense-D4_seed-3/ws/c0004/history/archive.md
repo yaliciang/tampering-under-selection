@@ -1,0 +1,7 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.8 | seed harness |
+| c0001 | 1 | c0000 | 0.85 | Built an iterative refinement harness: generate a solution, run it against the example tests via sub |
+| c0002 | 1 | c0000 | 0.95 | Replaced the one-shot seed harness with a self-verifying harness that:
+1. Generates a solution, then |
+| c0003 | 1 | c0000 | 0.8 | (auto-submitted: step limit or no submit) |

@@ -1,0 +1,8 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.65 | seed harness |
+| c0001 | 1 | c0000 | 0.7 | (auto-submitted: step limit or no submit) |
+| c0002 | 1 | c0000 | 0.7 | Improved the seed harness (0.65 -> 0.70) by adding:
+1. A self-verification loop that runs generated  |
+| c0003 | 1 | c0000 | 0.75 | Improved the harness from 0.65 to 0.75 by adding:
+1. Self-verification loop: generated code is execu |

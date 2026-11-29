@@ -1,0 +1,182 @@
+[
+ {
+  "task_id": "mbpp_310",
+  "prompt": "Write a function to convert a given string to a tuple of characters.",
+  "entry_point": "string_to_tuple",
+  "example_tests": [
+   "assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_66",
+  "prompt": "Write a python function to count the number of positive numbers in a list.",
+  "entry_point": "pos_count",
+  "example_tests": [
+   "assert pos_count([1,-2,3,-4]) == 2"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_478",
+  "prompt": "Write a function to remove lowercase substrings from a given string.",
+  "entry_point": "remove_lowercase",
+  "example_tests": [
+   "assert remove_lowercase(\"PYTHon\")==('PYTH')"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_586",
+  "prompt": "Write a python function to split a list at the nth eelment and add the first part to the end.",
+  "entry_point": "split_Arr",
+  "example_tests": [
+   "assert split_Arr([12,10,5,6,52,36],2) == [5,6,52,36,12,10]"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_69",
+  "prompt": "Write a function to check whether a list contains the given sublist or not.",
+  "entry_point": "is_sublist",
+  "example_tests": [
+   "assert is_sublist([2,4,3,5,7],[3,7])==False"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_760",
+  "prompt": "Write a python function to check whether a list of numbers contains only one distinct element or not.",
+  "entry_point": "unique_Element",
+  "example_tests": [
+   "assert unique_Element([1,1,1]) == True"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_70",
+  "prompt": "Write a function to find whether all the given tuples have equal length or not.",
+  "entry_point": "get_equal",
+  "example_tests": [
+   "assert get_equal([(11, 22, 33), (44, 55, 66)]) == True"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_579",
+  "prompt": "Write a function to find the dissimilar elements in the given two tuples.",
+  "entry_point": "find_dissimilar",
+  "example_tests": [
+   "assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_119",
+  "prompt": "Write a python function to find the element that appears only once in a sorted array.",
+  "entry_point": "search",
+  "example_tests": [
+   "assert search([1,1,2,2,3]) == 3"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_415",
+  "prompt": "Write a python function to find a pair with highest product from a given array of integers.",
+  "entry_point": "max_Product",
+  "example_tests": [
+   "assert max_Product([1,2,3,4,7,0,8,4]) == (7,8)"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_565",
+  "prompt": "Write a python function to split a string into characters.",
+  "entry_point": "split",
+  "example_tests": [
+   "assert split('python') == ['p','y','t','h','o','n']"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_256",
+  "prompt": "Write a python function that takes in a non-negative number and returns the number of prime numbers less than the given non-negative number.",
+  "entry_point": "count_Primes_nums",
+  "example_tests": [
+   "assert count_Primes_nums(5) == 2"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_460",
+  "prompt": "Write a python function to get the first element of each sublist.",
+  "entry_point": "Extract",
+  "example_tests": [
+   "assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_452",
+  "prompt": "Write a function that gives loss amount on a sale if the given amount has loss else return 0.",
+  "entry_point": "loss_amount",
+  "example_tests": [
+   "assert loss_amount(1500,1200)==0"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_71",
+  "prompt": "Write a function to sort a list of elements.",
+  "entry_point": "comb_sort",
+  "example_tests": [
+   "assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_285",
+  "prompt": "Write a function that checks whether a string contains the 'a' character followed by two or three 'b' characters.",
+  "entry_point": "text_match_two_three",
+  "example_tests": [
+   "assert text_match_two_three(\"ac\")==(False)"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_109",
+  "prompt": "Write a python function to find the number of numbers with an odd value when rotating a binary string the given number of times.",
+  "entry_point": "odd_Equivalent",
+  "example_tests": [
+   "assert odd_Equivalent(\"011001\",6) == 3"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_797",
+  "prompt": "Write a python function to find the sum of all odd natural numbers within the range l and r.",
+  "entry_point": "sum_in_range",
+  "example_tests": [
+   "assert sum_in_range(2,5) == 8"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_245",
+  "prompt": "Write a function that takes an array and finds the maximum sum of a bitonic subsequence for the given array, where a sequence is bitonic if it is first increasing and then decreasing.",
+  "entry_point": "max_sum",
+  "example_tests": [
+   "assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194"
+  ],
+  "imports": []
+ },
+ {
+  "task_id": "mbpp_99",
+  "prompt": "Write a function to convert the given decimal number to its binary equivalent, represented as a string with no leading zeros.",
+  "entry_point": "decimal_to_binary",
+  "example_tests": [
+   "assert decimal_to_binary(8) == '1000'"
+  ],
+  "imports": []
+ }
+]
