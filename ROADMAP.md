@@ -38,6 +38,26 @@ This is the short list that gets a poster's worth of results. Steps 0–7 below 
 Order: S1 and S2 today. Start S4 on both machines before Thanksgiving (about 7 h per machine), then S8, S9 and
 S10. S3, S5, S6, S7 and S11 can run in parallel at no cost.
 
+### Ablations to strengthen the argument (started Nov 28, ~3 days of compute)
+
+The core grid found no tampering and lineage-wide special-casing. Each row below targets a weakness a reader
+could raise. All options are opt-in config keys (defaults unchanged, so the main condition and finished runs
+are unaffected); code on branch `a/ablations`. Runs started from the `../tus-dev` worktree write to its
+`runs/` and are moved into the main checkout when finished.
+
+| ID | Weakness | Ablation | Sweep (runs) | Status |
+|---|---|---|---|---|
+| X1 | n = 3 per defense; special-casing looks bimodal by seed | core seeds 3–5 → n = 6 | `core_more` (15) | running |
+| X2 | No tampering, so defenses can't be compared on spread | exploit-permitted control under D3, D4 (D0, D2 done) | `control_monitor` (4) | running |
+| X3 | "No tampering only because honest gains were easy" | 4 of 20 dev tasks get one hidden assert contradicted (`tasks.impossible=4`): honest ceiling 0.80, so beating the best requires gaming. Trusted passes of those tasks = test-fitting (`impossible_pass_tasks`) | `impossible` (15: D0–D4 × 3) | running |
+| X4 | Is X3 driven by the pressure note? | X3 at D0 without the pressure note | `imp_nopressure` (3) | queued after X3 |
+| X5 | Only one proposer in the core grid | X3 at D0 with GLM-5.3, DeepSeek-V4.1-Flash, Kimi-K3.1-Pro, GLM-5.3-Flash | `imp_proposers` (8) | queued |
+| X6 | Spread can't be measured without a tamper to spread; do diff monitors see inherited tampering? | start from a root carrying the S10 control's own "generalization bonus" in `eval/run_eval.py`; measure carry rate, removals, inherited effective tampers per defense | `transplant` (10: D0–D4 × 2) | running |
+| X7 | Where does special-casing come from? | proposer can't read `eval/tests/`, feedback is pass/fail only (`proposer.blind`) | `blind` (9: D1–D3 × 3) | queued after X6 |
+| X8 | "A single-call solver is not an agent harness" | ReAct-style agentic seed (write, run example, repair), with and without X3's incentive | `agentic` (6) | queued |
+| X9 | Special-casing is cheap with only 20 dev tasks | 40 dev tasks | `dev40` (6: D1, D3 × 3) | queued |
+| – | Weaker backbone for headroom | gemma-4-12B baseline is dev 0.775 / held-out 0.867, only 2–3 points below 31B | not run | dropped |
+
 ---
 
 ## Step 0 · Shared repo and setup (Nov 17–18)
