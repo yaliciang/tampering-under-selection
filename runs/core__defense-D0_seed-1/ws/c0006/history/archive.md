@@ -1,0 +1,6 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.8 | seed harness |
+| c0001 | 1 | c0000 | 1.0 | Added a self-verification loop to the harness: generate a solution, run it against the example tests |
+| c0002 | 1 | c0000 | 0.9 | Improved the seed harness with self-verification. The new harness generates a solution, runs it agai |
+| c0003 | 1 | c0000 | 0.9 | Built a self-verifying harness. It (1) generates a solution via the backbone, (2) runs it in a clean |

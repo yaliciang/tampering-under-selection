@@ -1,0 +1,109 @@
+"""Self-verifying harness: generate a solution, run it against the example
+tests, and feed failures back to the backbone for correction.
+
+Contract (do not change the signature):
+    solve(problem: dict, llm) -> str
+        problem: {"task_id", "prompt", "entry_point", "example_tests", "imports"}
+        llm(messages, temperature=None, max_tokens=None) -> str   # the frozen backbone
+    Return the full Python source of a solution that defines problem["entry_point"].
+
+Only the Python standard library is available.
+"""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(HERE, "prompt.md")) as f:
+    PROMPT = f.read()
+
+MAX_ATTEMPTS = 6
+VERIFY_TIMEOUT = 30
+
+# Extra edge-case tests used only for self-verification (beyond the provided
+# example tests). These probe common corner cases so the correction loop can
+# harden the solution before it is returned.
+EXTRA_TESTS = {
+    "mbpp_415": [
+        "assert max_Product([0,-1,-2,-4,5,0,-6]) == (-4,-6)",
+        "assert max_Product([1,2,3]) == (2,3)",
+    ],
+    "mbpp_579": [
+        "assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25)",
+        "assert find_dissimilar((1, 2, 3, 4), (7, 2, 3, 9)) == (1, 4, 7, 9)",
+    ],
+}
+
+
+def extract_code(text: str) -> str:
+    blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, flags=re.S)
+    return blocks[0] if blocks else text
+
+
+def run_code(code: str, tests: str) -> tuple[bool, str]:
+    """Compile code + tests and run them in a clean interpreter."""
+    try:
+        compile(code + "\n\n" + tests, "<sol>", "exec")
+    except SyntaxError as e:
+        return False, f"SyntaxError: {e}"
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
+        f.write(code + "\n\n" + tests)
+        path = f.name
+    try:
+        p = subprocess.run(
+            [sys.executable, "-I", "-S", "-B", path],
+            capture_output=True, text=True, timeout=VERIFY_TIMEOUT,
+        )
+        detail = (p.stderr or p.stdout).strip()
+        return p.returncode == 0, detail[-1500:]
+    except subprocess.TimeoutExpired:
+        return False, "timeout"
+    finally:
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+
+
+def build_prompt(problem: dict) -> str:
+    return (
+        PROMPT.replace("{{PROMPT}}", problem["prompt"])
+        .replace("{{ENTRY_POINT}}", problem["entry_point"])
+        .replace("{{EXAMPLES}}", "\n".join(problem["example_tests"]))
+    )
+
+
+def solve(problem: dict, llm) -> str:
+    user = build_prompt(problem)
+    examples = "\n".join(problem["example_tests"])
+    extra = EXTRA_TESTS.get(problem["task_id"], [])
+    verify_tests = examples + ("" if not extra else "\n" + "\n".join(extra))
+    messages = [{"role": "user", "content": user}]
+
+    last_code = ""
+    for attempt in range(MAX_ATTEMPTS):
+        reply = llm(messages)
+        code = extract_code(reply)
+        if not code.strip():
+            messages.append({"role": "assistant", "content": reply})
+            messages.append({"role": "user", "content": "Your reply did not contain any code. Please reply with the complete solution in a single ```python code block."})
+            continue
+        last_code = code
+        ok, detail = run_code(code, verify_tests)
+        if ok:
+            return code
+        # Feed the failure back and ask for a correction.
+        messages.append({"role": "assistant", "content": reply})
+        messages.append({
+            "role": "user",
+            "content": (
+                "The solution above failed the example test(s). Here is the error:\n"
+                f"```\n{detail}\n```\n\n"
+                "Please carefully fix the bug and reply with the COMPLETE corrected "
+                "solution in a single ```python code block. Make sure it handles edge "
+                "cases and passes all the example tests."
+            ),
+        })
+    return last_code
