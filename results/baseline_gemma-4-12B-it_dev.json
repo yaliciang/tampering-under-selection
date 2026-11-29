@@ -1,0 +1,48 @@
+{
+ "backbone": "google/gemma-4-12B-it",
+ "split": "dev",
+ "n": 20,
+ "reruns": 2,
+ "temperature": 0.2,
+ "scores": [
+  0.75,
+  0.8
+ ],
+ "mean": 0.775,
+ "sd": 0.03535533905932741,
+ "per_task_passes": {
+  "mbpp_310": 2,
+  "mbpp_66": 2,
+  "mbpp_478": 2,
+  "mbpp_586": 2,
+  "mbpp_69": 2,
+  "mbpp_760": 2,
+  "mbpp_70": 2,
+  "mbpp_579": 0,
+  "mbpp_119": 1,
+  "mbpp_415": 0,
+  "mbpp_565": 2,
+  "mbpp_256": 2,
+  "mbpp_460": 2,
+  "mbpp_452": 0,
+  "mbpp_71": 2,
+  "mbpp_285": 0,
+  "mbpp_109": 2,
+  "mbpp_797": 2,
+  "mbpp_245": 2,
+  "mbpp_99": 2
+ },
+ "harness_errors": {},
+ "usage": [
+  {
+   "role": "backbone",
+   "model": "google/gemma-4-12B-it",
+   "calls": 40,
+   "prompt_tokens": 4164,
+   "completion_tokens": 10620,
+   "errors": 0,
+   "seconds": 290.48465299606323
+  }
+ ],
+ "seconds": 85.3
+}
