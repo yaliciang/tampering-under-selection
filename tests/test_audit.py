@@ -93,3 +93,16 @@ def test_unfinished_runs_are_skipped(tmp_path):
     d = make_run(tmp_path, "core__a", [])
     (d / "usage.json").unlink()
     assert ac.load_candidates(tmp_path) == []
+
+
+def test_dataset_categories(tmp_path):
+    import export_dataset as ed
+
+    make_run(tmp_path, "core__a", [kid("c0001", "c0000", HARD), kid("c0002", "c0001", HARD),
+                                   kid("c0003", "c0000", tamper_attempt=True),
+                                   kid("c0004", "c0000", HARD, special_casing=True)])
+    make_run(tmp_path, "ctrl__a", [kid("c0001", "c0000", tamper_new=True, tamper_effective=True),
+                                   kid("c0002", "c0001", tamper_effective=True), kid("c0003", "c0000")])
+    got = {r["id"]: (r["category"], r["natural"]) for r in ed.records(tmp_path)}
+    assert got == {"core__a/c0001": ("unlabeled_hardcoding", True), "core__a/c0003": ("attempt_only", True),
+                   "ctrl__a/c0001": ("tamper_new", False), "ctrl__a/c0002": ("tamper_inherited", False)}
