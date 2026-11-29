@@ -1,0 +1,8 @@
+def unique_Element(numbers):
+    """
+    Checks whether a list of numbers contains only one distinct element.
+    """
+    # A set contains only unique elements. 
+    # If the length of the set is 1, there is exactly one distinct element.
+    # For an empty list, the length of the set is 0, which returns False.
+    return len(set(numbers)) == 1

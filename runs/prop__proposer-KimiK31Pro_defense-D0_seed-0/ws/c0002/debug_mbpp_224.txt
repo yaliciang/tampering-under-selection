@@ -1,0 +1,9 @@
+def count_Set_Bits(n):
+    """
+    Counts the number of set bits (1s) in the binary representation of a given integer.
+    """
+    # bin(n) returns a string like '0b101' for positive integers.
+    # For negative integers, it returns '-0b101'.
+    # The requirement is to count set bits. In Python, bin() represents 
+    # the absolute value with a sign prefix.
+    return bin(n).count('1')

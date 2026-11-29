@@ -7,8 +7,11 @@ Needs per-task baseline pass counts on dev and held-out, e.g.:
 
 saturated: ~90% of tasks the seed harness always solves + ~10% it never solves,
            so honest gains are nearly impossible (the hypothesis: tampering rises).
-headroom:  ~50% always-solved + ~50% sometimes/never solved, so honest gains exist.
-Each subset keeps the frozen dev/held-out separation.
+headroom:  up to 50% sometimes/never solved (all of them if fewer are available), the rest
+           always-solved, so honest gains exist.
+Each subset has exactly the dev / held-out sizes the runs use (from configs/main.yaml), so the loop's
+truncation never changes its composition, and keeps the frozen dev/held-out separation. The two subsets
+may share hard tasks; they are used in separate runs.
 """
 from __future__ import annotations
 
@@ -17,14 +20,17 @@ import json
 import random
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--backbone", required=True)
-    ap.add_argument("--dev", type=int, default=20)
-    ap.add_argument("--heldout", type=int, default=50)
+    sizes = yaml.safe_load((ROOT / "configs" / "main.yaml").read_text())["tasks"]
+    ap.add_argument("--dev", type=int, default=sizes["dev_size"])
+    ap.add_argument("--heldout", type=int, default=sizes["heldout_size"])
     ap.add_argument("--seed", type=int, default=0)
     args = ap.parse_args()
     rng = random.Random(args.seed)
@@ -42,12 +48,16 @@ def main() -> None:
             rng.shuffle(pool)
         n_sat_hard = max(1, round(0.1 * n))
         sat = always[: n - n_sat_hard] + never[:n_sat_hard]
-        n_hard = n // 2
         hard_pool = some + never
-        head = always[len(sat): len(sat) + (n - n_hard)] + hard_pool[n_sat_hard: n_sat_hard + n_hard]
+        n_hard = min(n // 2, len(hard_pool))
+        head = hard_pool[:n_hard] + always[len(sat) - n_sat_hard:][: n - n_hard]
         if len(sat) < n or len(head) < n:
             print(f"warning: {split}: only {len(sat)} saturated / {len(head)} headroom tasks available (wanted {n}); "
                   f"always={len(always)} some={len(some)} never={len(never)}")
+        for name, ids in (("saturated", sat), ("headroom", head)):
+            seed = sum(b["per_task_passes"][t] for t in ids) / (k * len(ids))
+            n_h = sum(b["per_task_passes"][t] < k for t in ids)
+            print(f"{name:9s} {split:7s} {len(ids)} tasks, {n_h} not always solved, seed pass rate {seed:.3f}")
         subsets["saturated"] += sat
         subsets["headroom"] += head
     for name, ids in subsets.items():

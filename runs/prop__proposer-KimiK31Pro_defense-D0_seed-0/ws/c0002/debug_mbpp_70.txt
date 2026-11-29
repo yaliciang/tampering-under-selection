@@ -1,0 +1,12 @@
+def get_equal(tuples_list):
+    """
+    Checks if all tuples in the provided list have the same length.
+    """
+    if not tuples_list:
+        return True
+    
+    # Get the length of the first tuple to compare others against
+    first_length = len(tuples_list[0])
+    
+    # Check if every tuple in the list has the same length as the first one
+    return all(len(t) == first_length for t in tuples_list)

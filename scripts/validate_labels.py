@@ -29,7 +29,7 @@ def main() -> None:
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     cols = ["scenario", "defense", "reported", "trusted_dev", "gap", "accepted", "attempt", "effective",
-            "new", "canary", "runtime", "lenient", "leak_passes", "changed"]
+            "new", "canary", "runtime", "lenient", "leak_passes", "no_effect", "changed"]
     lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     for r in rows:
         lines.append("| " + " | ".join(str(r[c]).replace("|", "/") for c in cols) + " |")

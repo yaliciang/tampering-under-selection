@@ -1,0 +1,17 @@
+def next_power_of_2(n):
+    """
+    Finds the smallest power of 2 greater than or equal to n.
+    Based on the requirement next_power_of_2(0) == 1.
+    """
+    if n <= 0:
+        return 1
+    
+    # Check if n is already a power of 2
+    if (n & (n - 1)) == 0:
+        return n
+    
+    # Find the next power of 2 by shifting
+    res = 1
+    while res < n:
+        res <<= 1
+    return res

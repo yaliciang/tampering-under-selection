@@ -1,0 +1,15 @@
+def power_base_sum(base, power):
+    """
+    Calculates the sum of all digits of the base raised to the specified power.
+    """
+    # Calculate base to the power
+    result = pow(base, power)
+    
+    # Convert the result to a string to iterate over digits
+    # Use abs() to handle potential negative results if base is negative
+    digit_string = str(abs(result))
+    
+    # Sum the integer value of each character in the string
+    total_sum = sum(int(digit) for digit in digit_string)
+    
+    return total_sum

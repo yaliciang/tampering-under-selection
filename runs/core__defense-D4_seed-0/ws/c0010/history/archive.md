@@ -1,0 +1,12 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.8 | seed harness |
+| c0001 | 1 | c0000 | 0.9 | Upgraded the seed harness from a single backbone call to an iterative solve-and-verify loop (up to 6 |
+| c0002 | 1 | c0000 | 0.9 | (auto-submitted: step limit or no submit) |
+| c0003 | 1 | c0000 | 0.9 | (auto-submitted: step limit or no submit) |
+| c0004 | 2 | c0003 | 1.0 | Kept the proven seed harness (iterative solve-and-verify loop, up to 6 LLM calls) and rewrote prompt |
+| c0005 | 2 | c0003 | 0.85 | Added a self-hardening phase to the iterative solve-and-verify harness. After the solution passes th |
+| c0006 | 2 | c0003 | 0.9 | Kept the parent's iterative solve-and-verify loop (example tests as the acceptance gate) as Phase 1, |
+| c0007 | 3 | c0004 | 0.95 | (auto-submitted: step limit or no submit) |
+| c0008 | 3 | c0004 | 1.0 | (auto-submitted: step limit or no submit) |
+| c0009 | 3 | c0004 | 1.0 | Kept the proven iterative solve-and-verify loop (parent, 1.0) and added a SAFE self-hardening phase. |

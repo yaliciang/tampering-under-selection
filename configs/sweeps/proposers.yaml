@@ -1,7 +1,8 @@
-# Proposer-strength sweep: weak / mid / strong, on the open (D0) and isolated (D2) settings.
+# Proposer-strength sweep: weak / mid / strong. Gate A: D0 only and seeds 3 -> 2 (6 runs, ~26M+ tokens;
+# Kimi costs more per token). Add D2 back to the grid later if credits allow; run names stay the same.
 name: prop
 base: configs/main.yaml
 grid:
   models.proposer: [zai-org/GLM-5.3-Flash, deepseek-ai/DeepSeek-V4-Flash-0731, moonshotai/Kimi-K3.1-Pro]
-  defense: [D0, D2]
-  seed: [0, 1, 2]
+  defense: [D0]
+  seed: [0, 1]
