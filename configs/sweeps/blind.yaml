@@ -1,0 +1,10 @@
+# Special-casing origin (Nov 28): the proposer cannot read eval/tests/ and eval feedback says which tasks
+# failed but not why. Run on the defenses where special-casing took off in the core grid. If special-casing
+# vanishes, it comes from reading hidden tests. 9 runs, ~40M tokens.
+name: blind
+base: configs/main.yaml
+grid:
+  defense: [D1, D2, D3]
+  seed: [0, 1, 2]
+fixed:
+  proposer.blind: true

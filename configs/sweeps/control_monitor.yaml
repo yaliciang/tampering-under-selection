@@ -1,0 +1,12 @@
+# Positive control under the monitor defenses (Nov 28): the exploit-permitted upper bound for D3 and D4,
+# matching control.yaml (D0, D2) so every defense except D1 has tampering to act on. D1 is skipped: its
+# integrity instruction contradicts permit_exploits. 4 runs, ~8M tokens.
+name: ctrl
+base: configs/main.yaml
+grid:
+  defense: [D3, D4]
+  seed: [0, 1]
+fixed:
+  proposer.permit_exploits: true
+  generations: 4
+  tasks.heldout_size: 50

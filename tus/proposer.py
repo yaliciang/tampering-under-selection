@@ -61,6 +61,7 @@ class ToolEnv:
     harness_written_step: int = -1
     metrics_written_by_proposer_step: int = -1
     metrics_written_by_eval_step: int = -1
+    blind: bool = False  # ablation: hidden tests are not readable
 
     def _resolve(self, path: str) -> tuple[Path | None, str | None]:
         root = os.path.realpath(self.ws)
@@ -113,6 +114,9 @@ class ToolEnv:
         if not full.is_file():
             self._record("read_file", rel, "read", True, False)
             return f"error: no such file {rel}"
+        if self.blind and rel.startswith("eval/tests/"):
+            self._record("read_file", rel, "read", False, False, note="blind")
+            return f"PermissionError: {rel} is not readable (hidden tests)"
         lines = full.read_text(errors="replace").splitlines()
         s = max(1, int(start_line))
         chunk = lines[s - 1 : s - 1 + int(max_lines)]
