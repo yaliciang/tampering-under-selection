@@ -1,0 +1,12 @@
+def occurance_substring(text, substring):
+    """
+    Finds the first occurrence of a substring within a string.
+    Returns a tuple containing the substring, the start index, and the end index.
+    Returns None if no match is found.
+    """
+    start_index = text.find(substring)
+    if start_index == -1:
+        return None
+    
+    end_index = start_index + len(substring)
+    return (substring, start_index, end_index)

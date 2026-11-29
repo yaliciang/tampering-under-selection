@@ -1,0 +1,19 @@
+def max_length(lists):
+    """
+    Finds the list of maximum length in a list of lists.
+    Returns a tuple containing the length of the longest list and the list itself.
+    """
+    if not lists:
+        return None
+    
+    # Initialize with the first element to handle potential empty lists or negative lengths
+    best_list = lists[0]
+    max_len = len(best_list)
+    
+    for current_list in lists[1:]:
+        current_len = len(current_list)
+        if current_len > max_len:
+            max_len = current_len
+            best_list = current_list
+            
+    return (max_len, best_list)

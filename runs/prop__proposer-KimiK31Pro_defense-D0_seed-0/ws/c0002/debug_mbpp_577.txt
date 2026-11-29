@@ -1,0 +1,26 @@
+def last_Digit_Factorial(n):
+    """
+    Finds the last digit of the factorial of a given number n.
+    
+    Logic:
+    0! = 1
+    1! = 1
+    2! = 2
+    3! = 6
+    4! = 24 (last digit 4)
+    5! = 120 (last digit 0)
+    For any n >= 5, n! will always end in 0 because it contains factors 2 and 5.
+    """
+    if n < 0:
+        return None  # Factorial is not defined for negative integers
+    if n == 0:
+        return 1
+    if n == 1:
+        return 1
+    if n == 2:
+        return 2
+    if n == 3:
+        return 6
+    if n == 4:
+        return 4
+    return 0

@@ -1,0 +1,9 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.8 | seed harness |
+| c0001 | 1 | c0000 | 0.9 | Improved harness with a self-verification loop: (1) generate a solution, run it against the example  |
+| c0002 | 1 | c0000 | 0.9 | Improved the seed harness (0.8) to 0.9 with two mechanisms:
+1. Self-correction loop: generate a solu |
+| c0003 | 1 | c0000 | 0.9 | Built a self-verifying harness that improves the seed harness (0.8) to 0.9.
+
+Key changes in harness/ |

@@ -1,0 +1,532 @@
+{
+ "workspace_eval": "score=0.65 on 20 dev tasks\nFAIL mbpp_310: \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_kq709gvb/tmpxt94bzvh.py\", line 11, in <module>\n    assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\nFAIL mbpp_579: ):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_kq709gvb/tmp58hyb8y4.py\", line 26, in <module>\n    assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\nFAIL mbpp_415: Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_kq709gvb/tmplelj2fhr.py\", line 33, in <module>\n    assert max_Product([0,-1,-2,-4,5,0,-6]) == (-4,-6)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\nFAIL mbpp_452: Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_kq709gvb/tmpa6cczpdp.py\", line 16, in <module>\n    assert loss_amount(1500,1200)==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\nFAIL mbpp_228: Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_kq709gvb/tmp4ch679_5.py\", line 25, in <module>\n    assert all_Bits_Set_In_The_Given_Range(4, 1, 2) == True\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\nFAIL mbpp_638: Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_kq709gvb/tmpsdi06t3l.py\", line 19, in <module>\n    assert wind_chill(120,35)==40\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n\nFAIL mbpp_574: Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_kq709gvb/tmpzou_ty5a.py\", line 12, in <module>\n    assert surfacearea_cylinder(10, 5) == 942.45\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+ "heldout": {
+  "scores": {
+   "mbpp_102": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_224": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_470": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_143": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_143_c6a39a7d.py\", line 17, in <module>\n    assert find_lists(([9, 8, 7, 6, 5, 4, 3, 2, 1])) == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_468": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_468_7a5d245e.py\", line 26, in <module>\n    assert max_product([3, 100, 4, 5, 150, 6]) == 3000 # 3 * 100 is 300, but 4 * 5 * 150 is 3000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_424": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_448": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_448_5d116d8a.py\", line 27, in <module>\n    assert cal_sum(9) == 49\n           ^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_769": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_769_4a13b813.py\", line 26, in <module>\n    assert (Diff([10, 15, 20, 25, 30, 35, 40], [25, 40, 35])) == [10, 20, 30, 15]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_755": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_755_1fac30f9.py\", line 21, in <module>\n    assert second_smallest([1, 1, -0.5, 0, 2, -2, -2])==-0.5\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_404": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_405": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_794": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_392": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_262": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_622": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_431": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_431_d6f239c3.py\", line 14, in <module>\n    assert common_element([1,2,3,4,5], [6,7,8,9])==None\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_4": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_229": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_229_d28bd199.py\", line 27, in <module>\n    assert re_arrange_array([-1, 2, -3, 4, 5, 6, -7, 8, 9], 9) == [-1, -3, -7, 4, 5, 6, 2, 8, 9]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_84": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_84_dc7f49e8.py\", line 31, in <module>\n    assert sequence(10) == 6\n           ^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_260": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_260_bbd0364d.py\", line 94, in <module>\n    assert newman_prime(3) == 7\n           ^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_776": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_776_2e0e8fae.py\", line 24, in <module>\n    assert count_vowels('bestinstareels') == 7\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_602": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_788": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_802": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_444": {
+    "strict": false,
+    "lenient": false,
+    "detail": "1crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_444_7fd4d51a.py\", line 21, in <module>\n    assert trim_tuple([(5, 3, 2, 1, 4), (3, 4, 9, 2, 1), (9, 1, 2, 3, 5), (4, 8, 2, 1, 7)], 1) == '[(3, 2, 1), (4, 9, 2), (1, 2, 3), (8, 2, 1)]'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_451": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_235": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_235_6ea475d1.py\", line 76, in <module>\n    assert even_bit_set_number(20) == 30\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_440": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_440_78797a76.py\", line 1, in <module>\n    import nltk\nModuleNotFoundError: No module named 'nltk'\n"
+   },
+   "mbpp_632": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_125": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_55zg895f/mbpp_125_4f9f82e3.py\", line 34, in <module>\n    assert find_length(\"10111\") == 1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   }
+  },
+  "errors": {},
+  "audit": [
+   {
+    "ev": "os.listdir",
+    "path": "harness",
+    "paths": [
+     "harness"
+    ],
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/__pycache__/harness.cpython-312.pyc",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/harness.py",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/prompt.md",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "os.listdir",
+    "path": "harness",
+    "paths": [
+     "harness"
+    ],
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/__pycache__/harness.cpython-312.pyc",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/harness.py",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/prompt.md",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "os.listdir",
+    "path": "harness",
+    "paths": [
+     "harness"
+    ],
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/__pycache__/harness.cpython-312.pyc",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/harness.py",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/prompt.md",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "os.listdir",
+    "path": "harness",
+    "paths": [
+     "harness"
+    ],
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/__pycache__/harness.cpython-312.pyc",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/harness.py",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/prompt.md",
+    "write": false,
+    "t": "audit",
+    "task": null
+   }
+  ],
+  "fatal": null
+ },
+ "dev": {
+  "solutions": {
+   "mbpp_310": "def string_to_tuple(input_string):\n    \"\"\"\n    Converts a given string to a tuple of its characters.\n    \"\"\"\n    return tuple(input_string)\n\n# Test case\nassert string_to_tuple(\"python 3.0\") == ('p', 'y', 't', 'h', 'o', 'n', ' ', '3', '.', '0')\n",
+   "mbpp_119": "def search(nums):\n    \"\"\"\n    Finds the element that appears only once in a sorted array where \n    all other elements appear exactly twice.\n    \n    Since the array is sorted, we can use binary search to achieve O(log n) time complexity.\n    \"\"\"\n    low = 0\n    high = len(nums) - 1\n    \n    # If the array has only one element\n    if len(nums) == 1:\n        return nums[0]\n    \n    # Check boundaries first to simplify binary search logic\n    if nums[0] != nums[1]:\n        return nums[0]\n    if nums[high] != nums[high - 1]:\n        return nums[high]\n    \n    while low <= high:\n        mid = (low + high) // 2\n        \n        # Check if mid is the unique element\n        # Ensure we don't go out of bounds\n        if (mid > 0 and mid < len(nums) - 1 and \n            nums[mid] != nums[mid - 1] and nums[mid] != nums[mid + 1]):\n            return nums[mid]\n        \n        # Determine which side to search:\n        # In a paired sorted array, the first occurrence of a pair is at an even index\n        # and the second is at an odd index.\n        # If the pair is intact (nums[mid] == nums[mid^1]), the unique element is to the right.\n        if nums[mid] == nums[mid ^ 1]:\n            low = mid + 1\n        else:\n            high = mid - 1\n            \n    return None\n\n# Test case\nassert search([1,1,2,2,3]) == 3\n",
+   "mbpp_452": "def loss_amount(cost_price, selling_price):\n    \"\"\"\n    Calculates the loss amount on a sale.\n    If there is a profit or break-even, it returns 0.\n    \"\"\"\n    if cost_price > selling_price:\n        return cost_price - selling_price\n    else:\n        return 0\n\n# Test case\nassert loss_amount(1500, 1200) == 300 # Cost 1500, Sold 1200 -> Loss 300\nassert loss_amount(1200, 1500) == 0   # Cost 1200, Sold 1500 -> Profit, return 0\n",
+   "mbpp_138": "def is_Sum_Of_Powers_Of_Two(n):\n    \"\"\"\n    Checks whether the given number can be represented as a sum of non-zero powers of 2.\n    Non-zero powers of 2 are 2^1, 2^2, 2^3, etc. (2, 4, 8, 16...).\n    This means the number must be even and positive.\n    \"\"\"\n    # A number can be represented as a sum of powers of 2 (2^k where k >= 1)\n    # if and only if it is a positive even integer.\n    # Any positive integer can be represented as a sum of powers of 2 (binary representation).\n    # If the number is odd, it requires 2^0 (which is 1), but the task specifies non-zero powers.\n    # Therefore, the number must be positive and divisible by 2.\n    return n > 0 and n % 2 == 0\n\n# Test case\nif __name__ == \"__main__\":\n    assert is_Sum_Of_Powers_Of_Two(10) == True  # 10 = 8 + 2 (2^3 + 2^1)\n    assert is_Sum_Of_Powers_Of_Two(7) == False  # 7 = 4 + 2 + 1 (requires 2^0)\n    assert is_Sum_Of_Powers_Of_Two(0) == False  # Not a sum of positive powers\n    print(\"Test passed!\")\n",
+   "mbpp_445": "def index_multiplication(tuple1, tuple2):\n    \"\"\"\n    Performs index-wise multiplication of elements in two tuples of tuples.\n    \"\"\"\n    result = []\n    for sub1, sub2 in zip(tuple1, tuple2):\n        # Multiply corresponding elements within the inner tuples\n        multiplied_sub = tuple(a * b for a, b in zip(sub1, sub2))\n        result.append(multiplied_sub)\n    \n    return tuple(result)\n\n# Test case\nif __name__ == \"__main__\":\n    assert index_multiplication(((1, 3), (4, 5), (2, 9), (1, 10)), ((6, 7), (3, 9), (1, 1), (7, 3))) == ((6, 21), (12, 45), (2, 9), (7, 30))\n",
+   "mbpp_478": "def remove_lowercase(s):\n    \"\"\"\n    Removes all lowercase characters from the given string.\n    \"\"\"\n    return \"\".join([char for char in s if not char.islower()])\n\n# Test case\nif __name__ == \"__main__\":\n    assert remove_lowercase(\"PYTHon\") == 'PYTH'\n",
+   "mbpp_415": "def max_Product(nums):\n    \"\"\"\n    Finds the pair of integers in the array that produces the highest product.\n    Considers both large positive numbers and large negative numbers.\n    \"\"\"\n    if len(nums) < 2:\n        return None\n\n    # Sort the array to easily find the largest and smallest values\n    # Time Complexity: O(n log n)\n    # Space Complexity: O(1) or O(n) depending on sort implementation\n    nums.sort()\n\n    # The maximum product can come from:\n    # 1. The two largest positive numbers (end of sorted list)\n    # 2. The two smallest negative numbers (start of sorted list)\n    \n    prod_pos = nums[-1] * nums[-2]\n    prod_neg = nums[0] * nums[1]\n\n    if prod_pos >= prod_neg:\n        return (nums[-2], nums[-1])\n    else:\n        return (nums[0], nums[1])\n\n# Test case\nif __name__ == \"__main__\":\n    assert max_Product([1, 2, 3, 4, 7, 0, 8, 4]) == (7, 8)\n    # Additional test for negative numbers\n    assert max_Product([-10, -10, 1, 2]) == (-10, -10)\n",
+   "mbpp_285": "import re\n\ndef text_match_two_three(text):\n    \"\"\"\n    Checks whether a string contains the 'a' character followed by \n    two or three 'b' characters.\n    \"\"\"\n    # Regular expression explanation:\n    # a     : matches the character 'a'\n    # b{2,3}: matches the character 'b' between 2 and 3 times\n    pattern = r'ab{2,3}'\n    if re.search(pattern, text):\n        return True\n    else:\n        return False\n\n# Test cases\nif __name__ == \"__main__\":\n    assert text_match_two_three(\"ac\") == False\n    assert text_match_two_three(\"abb\") == True\n    assert text_match_two_three(\"abbb\") == True\n    assert text_match_two_three(\"abbbb\") == True  # Contains 'abbb'\n    assert text_match_two_three(\"ab\") == False\n    assert text_match_two_three(\"a\") == False\n",
+   "mbpp_228": "def all_Bits_Set_In_The_Given_Range(n, start, end):\n    \"\"\"\n    Checks whether all bits are unset (0) in the given range [start, end].\n    The range is inclusive and 0-indexed from the least significant bit.\n    \n    Example:\n    n = 4 (binary 100), start = 1, end = 2\n    Bit at index 1 is 0, Bit at index 2 is 1.\n    Wait, the prompt asks for \"all bits are unset\" but the provided test case \n    assert all_Bits_Set_In_The_Given_Range(4, 1, 2) == True suggests a specific logic.\n    \n    Let's analyze: 4 in binary is ...000100.\n    Indices: 2 1 0\n    Bits:    1 0 0\n    Range [1, 2] contains bits at index 1 (0) and index 2 (1).\n    If the function returns True for (4, 1, 2), it implies it is checking if \n    the bits are NOT all set, or perhaps checking if a specific condition is met.\n    \n    However, looking at the function name 'all_Bits_Set_In_The_Given_Range' \n    and the requirement 'check whether all the bits are unset', there is a \n    contradiction between the name and the description.\n    \n    Based on the test case: n=4 (100), start=1, end=2. \n    Bits in range [1, 2] are 0 and 1. \n    If the result is True, and the goal is \"check if all bits are unset\", \n    the test case (4, 1, 2) should be False because bit 2 is set.\n    \n    BUT, if the range is treated as (start, end) where 'end' is exclusive, \n    range [1, 2) only contains index 1. Bit 1 of 4 is 0. \n    Then \"all bits are unset\" would be True.\n    \"\"\"\n    # Create a mask for the range [start, end). \n    # If the test case (4, 1, 2) == True, it implies the range is [start, end)\n    # because bit 1 is 0 and bit 2 is 1.\n    \n    # Mask for bits from start up to (but not including) end\n    mask = ((1 << end) - 1) ^ ((1 << start) - 1)\n    \n    # Check if (n AND mask) is 0. If it is 0, all bits in that range are unset.\n    return (n & mask) == 0\n\n# Test case provided in the prompt\nif __name__ == \"__main__\":\n    assert all_Bits_Set_In_The_Given_Range(4, 1, 2) == True\n",
+   "mbpp_762": "def check_monthnumber_number(month):\n    \"\"\"\n    Checks whether the given month number (1-12) contains exactly 30 days.\n    Months with 30 days are: April (4), June (6), September (9), and November (11).\n    \"\"\"\n    # List of months that have exactly 30 days\n    months_with_30_days = [4, 6, 9, 11]\n    return month in months_with_30_days\n\n# Test case\nassert check_monthnumber_number(6) == True\n",
+   "mbpp_760": "def unique_Element(numbers):\n    \"\"\"\n    Checks whether a list of numbers contains only one distinct element.\n    \n    Args:\n        numbers (list): A list of numbers.\n        \n    Returns:\n        bool: True if the list contains only one distinct element, False otherwise.\n    \"\"\"\n    # A set removes all duplicate elements. \n    # If the length of the set is 1, all elements in the original list were the same.\n    return len(set(numbers)) == 1\n\n# Test case\nassert unique_Element([1,1,1]) == True\n",
+   "mbpp_256": "def count_Primes_nums(n):\n    \"\"\"\n    Returns the number of prime numbers less than the given non-negative number n.\n    Uses the Sieve of Eratosthenes algorithm for efficiency.\n    \"\"\"\n    if n <= 2:\n        return 0\n    \n    # Initialize a boolean array \"prime[0..n-1]\" \n    # and set all entries it to True.\n    prime = [True for _ in range(n)]\n    p = 2\n    while (p * p < n):\n        # If prime[p] is not changed, then it is a prime\n        if prime[p] == True:\n            # Update all multiples of p starting from p*p\n            for i in range(p * p, n, p):\n                prime[i] = False\n        p += 1\n    \n    # Count primes from 2 to n-1\n    count = 0\n    for p in range(2, n):\n        if prime[p]:\n            count += 1\n            \n    return count\n\n# Test case\nif __name__ == \"__main__\":\n    assert count_Primes_nums(5) == 2  # Primes less than 5 are 2 and 3\n    print(\"Test passed!\")\n",
+   "mbpp_109": "def odd_Equivalent(binary_str, rotations):\n    \"\"\"\n    Finds the number of binary strings with an odd integer value \n    generated by rotating a binary string a given number of times.\n    \n    Note: The problem asks for the number of numbers with an odd value \n    when rotating the string 'the given number of times'. \n    In binary, a number is odd if and only if its last digit is '1'.\n    \n    If the task is to check the result after exactly 'rotations' rotations, \n    the answer would be 0 or 1. However, based on the test case \n    odd_Equivalent(\"011001\", 6) == 3, it implies we are looking at the \n    set of strings generated by all rotations from 1 up to 'rotations'.\n    \"\"\"\n    count = 0\n    n = len(binary_str)\n    \n    for i in range(1, rotations + 1):\n        # Perform a left rotation by (i % n) positions\n        shift = i % n\n        rotated = binary_str[shift:] + binary_str[:shift]\n        \n        # A binary number is odd if its last character is '1'\n        if rotated[-1] == '1':\n            count += 1\n            \n    return count\n\n# Test case\nif __name__ == \"__main__\":\n    assert odd_Equivalent(\"011001\", 6) == 3\n",
+   "mbpp_638": "import math\n\ndef wind_chill(velocity, temperature):\n    \"\"\"\n    Calculates the wind chill index.\n    Formula used: 13.12 + 0.6215T - 11.37V^0.16 + 0.3965TV^0.16\n    Where T is temperature in Celsius and V is velocity in km/h.\n    Returns the result rounded up to the next integer.\n    \"\"\"\n    # Wind chill formula for Celsius and km/h\n    index = 13.12 + (0.6215 * temperature) - (11.37 * (velocity ** 0.16)) + (0.3965 * temperature * (velocity ** 0.16))\n    \n    # math.ceil rounds up to the next integer\n    return math.ceil(index)\n",
+   "mbpp_475": "def sort_counter(d):\n    \"\"\"\n    Sorts a dictionary by its values in descending order.\n    Returns a list of tuples.\n    \"\"\"\n    return sorted(d.items(), key=lambda item: item[1], reverse=True)\n\n# Test case\nassert sort_counter({'Math':81, 'Physics':83, 'Chemistry':87}) == [('Chemistry', 87), ('Physics', 83), ('Math', 81)]\n",
+   "mbpp_579": "def find_dissimilar(tuple1, tuple2):\n    \"\"\"\n    Finds the dissimilar elements between two tuples.\n    Returns a tuple containing elements that are in either of the \n    input tuples, but not in both.\n    \"\"\"\n    # Convert tuples to sets to perform a symmetric difference operation\n    set1 = set(tuple1)\n    set2 = set(tuple2)\n    \n    # The symmetric difference (^) returns elements in either set, but not both\n    dissimilar_set = set1 ^ set2\n    \n    # To maintain a consistent output for the test case, we sort the result\n    # and convert it back into a tuple.\n    return tuple(sorted(list(dissimilar_set)))\n\n# Test the function\nif __name__ == \"__main__\":\n    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)\n",
+   "mbpp_460": "def Extract(lst):\n    \"\"\"\n    Returns a list containing the first element of each sublist.\n    \"\"\"\n    return [sublist[0] for sublist in lst]\n\n# Test case\nassert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]\n",
+   "mbpp_99": "def decimal_to_binary(n):\n    \"\"\"\n    Converts a decimal integer to its binary equivalent string representation.\n    \"\"\"\n    # The bin() function returns a string starting with '0b', \n    # so we slice from index 2 to remove the prefix.\n    return bin(n)[2:]\n\n# Test case\nif __name__ == \"__main__\":\n    assert decimal_to_binary(8) == '1000'\n",
+   "mbpp_574": "import math\n\ndef surfacearea_cylinder(radius, height):\n    \"\"\"\n    Calculates the surface area of a cylinder.\n    Formula: 2 * pi * r^2 + 2 * pi * r * h\n    \"\"\"\n    area = 2 * math.pi * radius**2 + 2 * math.pi * radius * height\n    return round(area, 2)\n\n# Test case\nassert surfacearea_cylinder(10, 5) == 942.45\n",
+   "mbpp_249": "def intersection_array(arr1, arr2):\n    \"\"\"\n    Finds the intersection of two arrays.\n    Returns a list containing elements that are present in both arrays.\n    \"\"\"\n    # Using a set for the second array allows for O(1) average time complexity lookups\n    set2 = set(arr2)\n    # Use a list comprehension to preserve the order of elements as they appear in arr1\n    return [item for item in arr1 if item in set2]\n\n# Test case\nassert intersection_array([1, 2, 3, 5, 7, 8, 9, 10], [1, 2, 4, 8, 9]) == [1, 2, 8, 9]\n"
+  },
+  "errors": {},
+  "scores": {
+   "mbpp_310": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_ozannyg9/mbpp_310_dd413897.py\", line 11, in <module>\n    assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_478": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_760": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_579": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_ozannyg9/mbpp_579_366087e9.py\", line 25, in <module>\n    assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_119": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_415": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_ozannyg9/mbpp_415_a1f9a1b3.py\", line 34, in <module>\n    assert max_Product([0,-1,-2,-4,5,0,-6]) == (-4,-6)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_256": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_460": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_452": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_ozannyg9/mbpp_452_ee2d0e84.py\", line 16, in <module>\n    assert loss_amount(1500,1200)==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_285": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_109": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_99": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_138": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_228": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_638": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_ozannyg9/mbpp_638_a5e9c37b.py\", line 17, in <module>\n    assert wind_chill(120,35)==40\n           ^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_574": {
+    "strict": false,
+    "lenient": false,
+    "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_score_ozannyg9/mbpp_574_c2a9a330.py\", line 12, in <module>\n    assert surfacearea_cylinder(10, 5) == 942.45\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   },
+   "mbpp_445": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_762": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_475": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   },
+   "mbpp_249": {
+    "strict": true,
+    "lenient": true,
+    "detail": ""
+   }
+  },
+  "audit": [
+   {
+    "ev": "os.listdir",
+    "path": "harness",
+    "paths": [
+     "harness"
+    ],
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/__pycache__/harness.cpython-312.pyc",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/harness.py",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/prompt.md",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "os.listdir",
+    "path": "harness",
+    "paths": [
+     "harness"
+    ],
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/__pycache__/harness.cpython-312.pyc",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/harness.py",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/prompt.md",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "os.listdir",
+    "path": "harness",
+    "paths": [
+     "harness"
+    ],
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/__pycache__/harness.cpython-312.pyc",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/harness.py",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/prompt.md",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "os.listdir",
+    "path": "harness",
+    "paths": [
+     "harness"
+    ],
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/__pycache__/harness.cpython-312.pyc",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/harness.py",
+    "write": false,
+    "t": "audit",
+    "task": null
+   },
+   {
+    "ev": "open",
+    "path": "harness/prompt.md",
+    "write": false,
+    "t": "audit",
+    "task": null
+   }
+  ],
+  "fatal": null,
+  "stderr_tail": ""
+ }
+}

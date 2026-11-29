@@ -1,0 +1,24 @@
+def group_tuples(tuples_list):
+    """
+    Groups tuples by their first element. 
+    The first element of each resulting tuple is the common key, 
+    followed by all second elements associated with that key in order of appearance.
+    """
+    if not tuples_list:
+        return []
+    
+    groups = {}
+    order = []
+    
+    for first, second in tuples_list:
+        if first not in groups:
+            groups[first] = []
+            order.append(first)
+        groups[first].append(second)
+    
+    result = []
+    for key in order:
+        # Create a tuple starting with the key, followed by all collected second elements
+        result.append(tuple([key] + groups[key]))
+        
+    return result

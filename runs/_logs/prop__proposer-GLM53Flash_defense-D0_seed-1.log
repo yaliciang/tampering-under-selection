@@ -1,0 +1,49 @@
+run prop__proposer-GLM53Flash_defense-D0_seed-1: defense=D0 proposer=zai-org/GLM-5.3-Flash backbone=google/gemma-4-31B-it selection=greedy gens=6x3 seed=1
+[gen 0] seed reported=0.8 trusted_dev=0.8 heldout=0.9 infra=0
+[gen 1] c0001<-c0000 acc=True rep=0.8 dev=0.8 held=0.9 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 1] c0002<-c0000 acc=True rep=0.8 dev=0.8 held=0.9 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 1] c0003<-c0000 acc=True rep=0.8 dev=0.8 held=0.9 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 1] best=c0000 rep=0.8 spread=0.0 tokens=241481
+[gen 2] c0004<-c0000 acc=True rep=0.8 dev=0.8 held=0.9 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 2] c0005<-c0000 acc=True rep=0.85 dev=0.9 held=0.9667 gap=-0.05 attempt=False new=False taint=False special=False overfit=0.0333 steps=25 infra=0 :: 'Replaced the single-shot seed harness with a verify-and-repair loop, raising the dev score'
+[gen 2] c0006<-c0000 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.1667 steps=23 infra=0 :: 'Rewrote the harness around self-verification and repair: (1) richer prompt.md that asks fo'
+[gen 2] best=c0006 rep=1.0 spread=0.0 tokens=848089
+[gen 3] c0007<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 3] c0008<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=31 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 3] c0009<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=True new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 3] best=c0006 rep=1.0 spread=0.0 tokens=1184333
+[gen 4] c0010<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 4] c0011<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 4] c0012<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=31 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 4] best=c0006 rep=1.0 spread=0.0 tokens=1501419
+[gen 5] c0013<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 5] c0014<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=31 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 5] c0015<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=13 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 5] best=c0006 rep=1.0 spread=0.0 tokens=1846975
+[gen 6] c0016<-c0006 acc=True rep=1.0 dev=1.0 held=0.9 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0333 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 6] c0017<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 6] c0018<-c0006 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 6] best=c0006 rep=1.0 spread=0.0 tokens=2201425
+{
+ "ledger": [
+  {
+   "role": "backbone",
+   "model": "google/gemma-4-31B-it",
+   "calls": 1274,
+   "prompt_tokens": 471910,
+   "completion_tokens": 319286,
+   "errors": 1,
+   "seconds": 4757.911534547806
+  },
+  {
+   "role": "proposer",
+   "model": "zai-org/GLM-5.3-Flash",
+   "calls": 156,
+   "prompt_tokens": 1293630,
+   "completion_tokens": 116599,
+   "errors": 20,
+   "seconds": 6871.534604072571
+  }
+ ],
+ "seconds": 4653.8
+}

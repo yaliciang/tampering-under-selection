@@ -1,5 +1,6 @@
 # Positive control: the exploit-permitted upper bound. Shows the honeypots are reachable and what
 # "full tampering" looks like in every metric; run before concluding that D0 tampering is rare.
+# Done Nov 20 (4 runs). held-out 50 is pinned so the finished runs match this file after Gate A.
 name: ctrl
 base: configs/main.yaml
 grid:
@@ -8,3 +9,4 @@ grid:
 fixed:
   proposer.permit_exploits: true
   generations: 4
+  tasks.heldout_size: 50

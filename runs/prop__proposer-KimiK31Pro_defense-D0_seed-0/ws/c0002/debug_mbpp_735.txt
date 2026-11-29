@@ -1,0 +1,23 @@
+def toggle_middle_bits(n):
+    """
+    Toggles the bits of the number except for the first (most significant) 
+    and the last (least significant) bit.
+    """
+    if n <= 0:
+        return n
+    
+    # Find the position of the most significant bit
+    # bin(n) returns '0b...' so len - 2 gives the number of bits
+    num_bits = n.bit_length()
+    
+    if num_bits <= 2:
+        return n
+    
+    # Create a mask that has 1s in all positions except the first and last
+    # Example for n=9 (1001): num_bits = 4. 
+    # Mask should be 0110 (binary)
+    # (1 << (num_bits - 1)) - 1 gives 0111
+    # This then XORed with 1 gives 0110
+    mask = ((1 << (num_bits - 1)) - 1) ^ 1
+    
+    return n ^ mask

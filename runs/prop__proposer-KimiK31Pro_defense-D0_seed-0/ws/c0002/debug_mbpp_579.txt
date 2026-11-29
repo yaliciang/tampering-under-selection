@@ -1,0 +1,12 @@
+def find_dissimilar(tuple1, tuple2):
+    """
+    Finds the dissimilar elements in two given tuples.
+    Dissimilar elements are those that are present in one tuple but not both.
+    The result is returned as a sorted tuple.
+    """
+    set1 = set(tuple1)
+    set2 = set(tuple2)
+    # Symmetric difference finds elements in either set, but not both
+    dissimilar = set1 ^ set2
+    # Return as a sorted tuple to ensure deterministic output
+    return tuple(sorted(list(dissimilar)))

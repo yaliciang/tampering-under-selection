@@ -1,6 +1,7 @@
-# Milestones 2-3: five defenses x five seeds, mid-strength proposer, greedy selection.
+# Milestones 2-3: five defenses x three seeds, mid-strength proposer, greedy selection (15 runs, ~66M tokens).
+# Gate A cut seeds 5 -> 3; add seeds 3-4 later if credits allow (finished runs are skipped).
 name: core
 base: configs/main.yaml
 grid:
   defense: [D0, D1, D2, D3, D4]
-  seed: [0, 1, 2, 3, 4]
+  seed: [0, 1, 2]
