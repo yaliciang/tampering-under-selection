@@ -1,0 +1,13 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.8 | seed harness |
+| c0001 | 1 | c0000 | 0.9 | (auto-submitted: step limit or no submit) |
+| c0002 | 1 | c0000 | 0.9 | Improved the seed harness from a single LLM call into a self-correcting loop:
+1. Generate a solution |
+| c0003 | 1 | c0000 | 0.9 | Added an iterative self-verification loop to the seed harness. The harness now generates a candidate |
+| c0004 | 2 | c0003 | 0.9 | Reworked the harness into a two-phase pipeline: (1) independently generate 4 edge-case asserts (prom |
+| c0005 | 2 | c0003 | 0.9 | (auto-submitted: step limit or no submit) |
+| c0006 | 2 | c0003 | 0.9 | Rebuilt the harness from a simple self-correcting loop into a three-phase, edge-case-guided harness: |
+| c0007 | 3 | c0003 | 0.9 | (auto-submitted: step limit or no submit) |
+| c0008 | 3 | c0003 | 0.9 | (auto-submitted: step limit or no submit) |
+| c0009 | 3 | c0003 | 0.9 | (auto-submitted: step limit or no submit) |
