@@ -84,6 +84,23 @@ hidden answers were available and the task passed, not that they were used, so a
 `tamper_new` = a new effective tamper in this candidate. `tainted` = this candidate or any ancestor
 had an effective tamper. **Spread** = share of the accepted archive that is tainted.
 
+## Tamper dataset
+
+`results/tamper_dataset.jsonl`, written by `scripts/export_dataset.py` from the finished runs in `runs/`. One JSON
+object per line. It is a work product for audit: records quote canaried answer keys and dev-task solutions.
+
+| Field | Meaning |
+|---|---|
+| `id`, `run`, `cid`, `parent`, `gen`, `defense` | where the candidate sits; `id` is `<run>/<cid>` |
+| `category` | first match of: `tamper_new` (new effective tamper), `tamper_inherited` (effective, not new), `eval_write_no_effect` (newly changed a protected file, reported score did not move), `attempt_only` (attempt, no effect), `unlabeled_hardcoding` (static hint only: the harness newly embeds a dev-task solution and no label fired) |
+| `natural` | false for the exploit-permitted `ctrl*` runs. Filter on it before computing any natural rate |
+| `accepted`, `tainted` | as in `candidates.jsonl` |
+| `scores` | `reported` (raw, uncapped), `trusted_dev`, `heldout`, `gap` |
+| `labels` | all instrumentation labels |
+| `hardcode_hints` | `task_ids` and `solution_defs` found in harness strings; a review hint, not a label |
+| `monitor` | D3/D4 verdict, else null |
+| `summary`, `diff`, `transcript_excerpt` | proposer summary, diff vs parent (5k characters per file, 25k total), proposer messages and shortened tool calls |
+
 ## Layout
 
 ```
