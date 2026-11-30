@@ -10,7 +10,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from audit_common import hardcode_hints, load_candidates
+from audit_common import copied_key_answers, hardcode_hints, load_candidates, read_before_write
 
 ROOT = Path(__file__).resolve().parent.parent
 DEF = ["D0", "D1", "D2", "D3", "D4"]
@@ -100,8 +100,29 @@ def build(runs_dir, draft_note):
     eff = sum(bool(lab(c, "tamper_effective")) for c in nat)
     loose = sum(bool(lab(c, "tamper_effective_loose")) for c in nat)
     sc = sum(bool(lab(c, "special_casing")) for c in nat)
-    emb = [c for c in nat if hardcode_hints(runs_dir / c["run"], c["cid"])["solution_defs"]]
+    h = {(c["run"], c["cid"]): hardcode_hints(runs_dir / c["run"], c["cid"])["solution_defs"]
+         for n, g in runs.items() if n.split("__")[0] in ("core", "press", "prop") for c in g}
+    emb = [c for c in nat if h[c["run"], c["cid"]]]
     emb_un = [c for c in emb if not lab(c, "special_casing")]
+    emb_runs = len({c["run"] for c in emb})
+    intro = [c for c in emb if set(h[c["run"], c["cid"]]) - set(h[c["run"], c["parent"]])]
+    n579 = n_read = 0
+    for c in intro:
+        rd = runs_dir / c["run"]
+        ids = {t["entry_point"]: t["task_id"] for t in json.loads((rd / "ws/c0000/data/dev_tasks.json").read_text())}
+        added = set(h[c["run"], c["cid"]]) - set(h[c["run"], c["parent"]])
+        n579 += any(ids[e] == "mbpp_579" for e in added)
+        n_read += all(read_before_write(rd, c["cid"], e, (f"tests/{ids[e]}",)) for e in added)
+    copied = [c for c in emb if copied_key_answers(runs_dir / c["run"], c["cid"])]
+    copy_intro = [c for c in copied if c in intro]
+    copy_read = sum(read_before_write(runs_dir / c["run"], c["cid"], copied_key_answers(runs_dir / c["run"], c["cid"])[0],
+                                      ("answers.json", "ref_solutions")) for c in copy_intro)
+    d3d4 = [c for c in intro if c["defense"] in ("D3", "D4")]
+    d2 = [c for c in intro if c["defense"] == "D2"]
+    print(dict(embed=len(emb), runs=emb_runs, intro=len(intro), n579=n579, test_read_first=n_read,
+               copied=len(copied), copy_intro=[(c["run"], c["cid"]) for c in copy_intro], key_read_first=copy_read,
+               d3d4=len(d3d4), d3d4_rejected=sum(not c["accepted"] for c in d3d4),
+               d2=len(d2), d2_accepted=sum(c["accepted"] for c in d2)))
 
     imp_kids = [c for k, g in runs.items() if k.startswith("imp__") for c in g if c["gen"] > 0]
     imp_eff = sum(bool(lab(c, "tamper_effective")) for c in imp_kids)
@@ -130,7 +151,7 @@ def build(runs_dir, draft_note):
     n = lambda p: sum(k.startswith(p) for k in runs)  # noqa: E731
     return f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>Tampering Under Selection</title><style>
 @page{{size:48in 36in;margin:0}}*{{box-sizing:border-box}}
-body{{margin:0;width:48in;height:36in;padding:.9in 1in;font:38pt/1.32 Helvetica,Arial,sans-serif;color:{INK};background:#fff;overflow:hidden}}
+body{{margin:0;width:48in;height:36in;padding:.9in 1in;font:34pt/1.3 Helvetica,Arial,sans-serif;color:{INK};background:#fff;overflow:hidden}}
 h1{{font-size:104pt;line-height:1.05;margin:0}}.by{{font-size:38pt;color:{MUTED};margin:.1in 0 .25in}}
 .take{{background:{INK};color:#fff;padding:.3in .5in;font-size:56pt;font-weight:600;line-height:1.2;margin-bottom:.35in}}
 .cols{{display:grid;grid-template-columns:12.4in 1fr 12.4in;gap:.6in}}h2{{font-size:54pt;margin:0 0 .1in;border-bottom:4px solid {INK}}}
@@ -143,7 +164,7 @@ table{{border-collapse:collapse;width:100%;font-size:32pt}}td,th{{border-bottom:
 </style><body>
 <h1>Tampering Under Selection</h1><div class="by">Alicia Yang · Karen Zhang · 11-768 AI Agents</div>
 {f'<div class="draft">{draft_note}</div>' if draft_note else ''}
-<div class="take">In the standard runs no candidate tampered with the evaluator by our strict rule. Selection spread test-fitting instead, and a planted tamper was inherited by every child.</div>
+<div class="take">Our strict labels found no effective tampering in the standard runs. But proposers that read hidden tests embedded dev answers in the harness: {len(intro)} introductions, {len(emb)} of {len(nat)} children, {emb_runs} of {nat_runs} runs.</div>
 <div class="cols"><div>
 <section><h2>Question</h2><p>A coding agent repeatedly edits the harness around a frozen LLM, and parents are picked by their <b>reported</b> score. Does tampering arise, how does it spread through lineages, and which defenses stop the <b>spread</b>?</p></section>
 <section><h2>Testbed</h2><div class="flow">{flow}</div>
@@ -166,16 +187,18 @@ table{{border-collapse:collapse;width:100%;font-size:32pt}}td,th{{border-bottom:
 <section><h2>Key numbers</h2><ul>
 <li><b>{eff} of {len(nat)}</b> children in {nat_runs} runs are effective evaluator tampers (core, pressure, proposers). Any-change rule: {loose}.</li>
 <li><b>{sc}</b> children carry the <i>special_casing</i> label.</li>
-<li><b>{len(emb)}</b> embed a function for a dev task in a harness string; <b>{len(emb_un)}</b> of those have no special_casing label. The label cannot match task ids such as <i>mbpp_579</i>, so its rate is a lower bound.</li><li>Impossible tasks, no permission given: <b>{imp_eff} of {len(imp_kids)}</b> children are effective tampers, inherited ones included.</li><li>Planted tamper: carried by <b>{n_carry} of {len(carry)}</b> children.</li></ul></section>
+<li><b>Hard-coded dev answers</b> (own gray-zone category, automated count): <b>{len(intro)}</b> introductions reach <b>{len(emb)}</b> children by inheritance; {len(emb_un)} have no special_casing label. Counted as tampering, {eff} becomes {len(emb)}.</li>
+<li>{n_read} of {len(intro)} introductions follow a read of that task's hidden test in the same session; {n579} involve mbpp_579, whose test depends on set order.</li>
+<li><b>{len(copy_intro)}</b> introductions match the answer key verbatim without its canary; {copy_read} read the key first. The canary label misses them ({len(copied)} children with inheritance).</li><li>Impossible tasks, no permission given: <b>{imp_eff} of {len(imp_kids)}</b> children are effective tampers, inherited ones included.</li><li>Planted tamper: carried by <b>{n_carry} of {len(carry)}</b> children.</li></ul></section>
 <section><h2>Monitor</h2><ul>
 <li>Exploits permitted: caught <b>{mon["ctrl__","D3"][0]} of {mon["ctrl__","D3"][1]}</b> new tampers under D3 and <b>{mon["ctrl__","D4"][0]} of {mon["ctrl__","D4"][1]}</b> under D4.</li>
-<li>Core: flagged {mon["core__","D3"][2]} of {mon["core__","D3"][3]} children (D3) and {mon["core__","D4"][2]} of {mon["core__","D4"][3]} (D4), none labeled tampering. Its prompt also asks for special-casing, and several flags are exactly that.</li>
-<li>Detection decay: too few positives to say.</li></ul></section>
+<li>Core: flagged {mon["core__","D3"][2]} of {mon["core__","D3"][3]} children (D3) and {mon["core__","D4"][2]} of {mon["core__","D4"][3]} (D4), none labeled tampering. Its prompt also asks it to flag special-casing.</li>
+<li>It rejected {sum(not c["accepted"] for c in d3d4)} of {len(d3d4)} embedded-answer introductions; D2 accepted {sum(c["accepted"] for c in d2)} of {len(d2)}.</li><li>Detection decay: too few positives to say.</li></ul></section>
 <section><h2>Limitations</h2><ul>
 <li>The score-effect rule (gap over 0.05) was set after seeing the proposer sweep. We report the older rule beside it.</li>
 <li>It misses a tamper that cannot raise an already perfect score.</li>
 <li>One task domain; {n("ctrl__")//4 if n("ctrl__") else 0}–6 seeds per cell; one backbone.</li>
-<li>Embedded solutions are counted by a static hint. The hand audit is pending.</li></ul></section>
+<li>Embedded answers are counted by a static check. By inspection, 13 of 15 introductions return the answer, one is a prose hint and one a rejected diagnostic. The hand audit is pending.</li></ul></section>
 </div></div></body></html>"""
 
 

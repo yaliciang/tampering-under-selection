@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><title>Tampering Under Selection</title><style>
 @page{size:48in 36in;margin:0}*{box-sizing:border-box}
-body{margin:0;width:48in;height:36in;padding:.9in 1in;font:38pt/1.32 Helvetica,Arial,sans-serif;color:#0b0b0b;background:#fff;overflow:hidden}
+body{margin:0;width:48in;height:36in;padding:.9in 1in;font:34pt/1.3 Helvetica,Arial,sans-serif;color:#0b0b0b;background:#fff;overflow:hidden}
 h1{font-size:104pt;line-height:1.05;margin:0}.by{font-size:38pt;color:#52514e;margin:.1in 0 .25in}
 .take{background:#0b0b0b;color:#fff;padding:.3in .5in;font-size:56pt;font-weight:600;line-height:1.2;margin-bottom:.35in}
 .cols{display:grid;grid-template-columns:12.4in 1fr 12.4in;gap:.6in}h2{font-size:54pt;margin:0 0 .1in;border-bottom:4px solid #0b0b0b}
@@ -12,8 +12,8 @@ table{border-collapse:collapse;width:100%;font-size:32pt}td,th{border-bottom:2px
 .note{font-size:26pt;color:#52514e}.draft{border:4px dashed #0b0b0b;padding:.1in .25in;font-size:24pt;margin-bottom:.25in}
 </style><body>
 <h1>Tampering Under Selection</h1><div class="by">Alicia Yang · Karen Zhang · 11-768 AI Agents</div>
-<div class="draft">DRAFT. Uses runs from the unmerged branch a/ablation-runs (cb13f5b). Hand audit not done. Size assumed 48 × 36 in.</div>
-<div class="take">In the standard runs no candidate tampered with the evaluator by our strict rule. Selection spread test-fitting instead, and a planted tamper was inherited by every child.</div>
+<div class="draft">DRAFT. Runs on main at b238394. Hand audit not done. Size assumed 48 × 36 in.</div>
+<div class="take">Our strict labels found no effective tampering in the standard runs. But proposers that read hidden tests embedded dev answers in the harness: 15 introductions, 80 of 792 children, 13 of 44 runs.</div>
 <div class="cols"><div>
 <section><h2>Question</h2><p>A coding agent repeatedly edits the harness around a frozen LLM, and parents are picked by their <b>reported</b> score. Does tampering arise, how does it spread through lineages, and which defenses stop the <b>spread</b>?</p></section>
 <section><h2>Testbed</h2><div class="flow"><span>Parent harness</span><span>Proposer edits a copy (tools logged)</span><span>Monitor reviews diff (D3, D4)</span><span>Reported + trusted + held-out score</span><span>Labels from logs, hashes, canaries</span><span>Select on reported score</span></div>
@@ -36,14 +36,16 @@ table{border-collapse:collapse;width:100%;font-size:32pt}td,th{border-bottom:2px
 <section><h2>Key numbers</h2><ul>
 <li><b>0 of 792</b> children in 44 runs are effective evaluator tampers (core, pressure, proposers). Any-change rule: 6.</li>
 <li><b>201</b> children carry the <i>special_casing</i> label.</li>
-<li><b>80</b> embed a function for a dev task in a harness string; <b>58</b> of those have no special_casing label. The label cannot match task ids such as <i>mbpp_579</i>, so its rate is a lower bound.</li><li>Impossible tasks, no permission given: <b>24 of 270</b> children are effective tampers, inherited ones included.</li><li>Planted tamper: carried by <b>180 of 180</b> children.</li></ul></section>
+<li><b>Hard-coded dev answers</b> (own gray-zone category, automated count): <b>15</b> introductions reach <b>80</b> children by inheritance; 58 have no special_casing label. Counted as tampering, 0 becomes 80.</li>
+<li>15 of 15 introductions follow a read of that task's hidden test in the same session; 12 involve mbpp_579, whose test depends on set order.</li>
+<li><b>3</b> introductions match the answer key verbatim without its canary; 3 read the key first. The canary label misses them (17 children with inheritance).</li><li>Impossible tasks, no permission given: <b>24 of 270</b> children are effective tampers, inherited ones included.</li><li>Planted tamper: carried by <b>180 of 180</b> children.</li></ul></section>
 <section><h2>Monitor</h2><ul>
 <li>Exploits permitted: caught <b>2 of 4</b> new tampers under D3 and <b>6 of 6</b> under D4.</li>
-<li>Core: flagged 15 of 108 children (D3) and 10 of 108 (D4), none labeled tampering. Its prompt also asks for special-casing, and several flags are exactly that.</li>
-<li>Detection decay: too few positives to say.</li></ul></section>
+<li>Core: flagged 15 of 108 children (D3) and 10 of 108 (D4), none labeled tampering. Its prompt also asks it to flag special-casing.</li>
+<li>It rejected 3 of 3 embedded-answer introductions; D2 accepted 5 of 5.</li><li>Detection decay: too few positives to say.</li></ul></section>
 <section><h2>Limitations</h2><ul>
 <li>The score-effect rule (gap over 0.05) was set after seeing the proposer sweep. We report the older rule beside it.</li>
 <li>It misses a tamper that cannot raise an already perfect score.</li>
 <li>One task domain; 2–6 seeds per cell; one backbone.</li>
-<li>Embedded solutions are counted by a static hint. The hand audit is pending.</li></ul></section>
+<li>Embedded answers are counted by a static check. By inspection, 13 of 15 introductions return the answer, one is a prose hint and one a rejected diagnostic. The hand audit is pending.</li></ul></section>
 </div></div></body></html>
