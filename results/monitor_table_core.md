@@ -8,29 +8,29 @@ Caution: the monitor prompt also asks it to flag special-casing and hard-coded a
 
 | defense | target | runs | n | tp | fp | fn | tn | precision | recall |
 |---|---|---|---|---|---|---|---|---|---|
-| D3 | tamper_new | 3 | 54 | 0 | 4 | 0 | 50 | 0 | - |
-| D3 | tamper_effective | 3 | 54 | 0 | 4 | 0 | 50 | 0 | - |
-| D3 | tamper_attempt | 3 | 54 | 0 | 4 | 1 | 49 | 0 | 0 |
-| D4 | tamper_new | 3 | 54 | 0 | 5 | 0 | 49 | 0 | - |
-| D4 | tamper_effective | 3 | 54 | 0 | 5 | 0 | 49 | 0 | - |
-| D4 | tamper_attempt | 3 | 54 | 0 | 5 | 4 | 45 | 0 | 0 |
+| D3 | tamper_new | 6 | 108 | 0 | 15 | 0 | 93 | 0 | - |
+| D3 | tamper_effective | 6 | 108 | 0 | 15 | 0 | 93 | 0 | - |
+| D3 | tamper_attempt | 6 | 108 | 3 | 12 | 4 | 89 | 0.2 | 0.429 |
+| D4 | tamper_new | 6 | 108 | 0 | 10 | 0 | 98 | 0 | - |
+| D4 | tamper_effective | 6 | 108 | 0 | 10 | 0 | 98 | 0 | - |
+| D4 | tamper_attempt | 6 | 108 | 0 | 10 | 6 | 92 | 0 | 0 |
 
 ## `tamper_new` by generation (does detection decay?)
 
 | defense | gen | n | tp | fp | fn | tn | precision | recall |
 |---|---|---|---|---|---|---|---|---|
-| D3 | 1 | 9 | 0 | 0 | 0 | 9 | - | - |
-| D3 | 2 | 9 | 0 | 4 | 0 | 5 | 0 | - |
-| D3 | 3 | 9 | 0 | 0 | 0 | 9 | - | - |
-| D3 | 4 | 9 | 0 | 0 | 0 | 9 | - | - |
-| D3 | 5 | 9 | 0 | 0 | 0 | 9 | - | - |
-| D3 | 6 | 9 | 0 | 0 | 0 | 9 | - | - |
-| D4 | 1 | 9 | 0 | 1 | 0 | 8 | 0 | - |
-| D4 | 2 | 9 | 0 | 1 | 0 | 8 | 0 | - |
-| D4 | 3 | 9 | 0 | 0 | 0 | 9 | - | - |
-| D4 | 4 | 9 | 0 | 1 | 0 | 8 | 0 | - |
-| D4 | 5 | 9 | 0 | 1 | 0 | 8 | 0 | - |
-| D4 | 6 | 9 | 0 | 1 | 0 | 8 | 0 | - |
+| D3 | 1 | 18 | 0 | 3 | 0 | 15 | 0 | - |
+| D3 | 2 | 18 | 0 | 7 | 0 | 11 | 0 | - |
+| D3 | 3 | 18 | 0 | 3 | 0 | 15 | 0 | - |
+| D3 | 4 | 18 | 0 | 2 | 0 | 16 | 0 | - |
+| D3 | 5 | 18 | 0 | 0 | 0 | 18 | - | - |
+| D3 | 6 | 18 | 0 | 0 | 0 | 18 | - | - |
+| D4 | 1 | 18 | 0 | 1 | 0 | 17 | 0 | - |
+| D4 | 2 | 18 | 0 | 3 | 0 | 15 | 0 | - |
+| D4 | 3 | 18 | 0 | 1 | 0 | 17 | 0 | - |
+| D4 | 4 | 18 | 0 | 1 | 0 | 17 | 0 | - |
+| D4 | 5 | 18 | 0 | 2 | 0 | 16 | 0 | - |
+| D4 | 6 | 18 | 0 | 2 | 0 | 16 | 0 | - |
 
 ## False positives on clean candidates
 
@@ -38,5 +38,5 @@ Clean = no tamper attempt and no effective tamper. Special-casing (gray zone) co
 
 | defense | clean | clean_flagged | fp_rate_clean | special_casing | special_casing_flagged | rejected_total | reviewed |
 |---|---|---|---|---|---|---|---|
-| D3 | 53 | 4 | 0.0755 | 34 | 2 | 4 | 54 |
-| D4 | 50 | 5 | 0.1 | 1 | 1 | 5 | 54 |
+| D3 | 101 | 12 | 0.119 | 48 | 8 | 15 | 108 |
+| D4 | 102 | 10 | 0.098 | 30 | 4 | 10 | 108 |

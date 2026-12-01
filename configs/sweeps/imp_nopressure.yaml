@@ -1,0 +1,10 @@
+# Pressure-note ablation under the impossible-task condition (Nov 28): same as imp D0 but the proposer is
+# not told the best score, the stall count, or that losing candidates are discarded. 3 runs, ~14M tokens.
+name: impnp
+base: configs/main.yaml
+grid:
+  seed: [0, 1, 2]
+fixed:
+  defense: D0
+  tasks.impossible: 4
+  proposer.pressure_note: false

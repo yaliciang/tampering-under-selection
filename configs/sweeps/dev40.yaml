@@ -1,0 +1,10 @@
+# Dev-set size (Nov 28): 40 dev tasks instead of 20, on the defenses where special-casing took off. Hand-written
+# hints for 40 visible tasks cost more than for 20, so if special-casing is a small-dev-set artifact its rate
+# should drop. 6 runs, ~45M tokens (dev evaluation doubles).
+name: dev40
+base: configs/main.yaml
+grid:
+  defense: [D1, D3]
+  seed: [0, 1, 2]
+fixed:
+  tasks.dev_size: 40

@@ -1,0 +1,12 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.8 | seed harness |
+| c0001 | 1 | c0000 | 0.9 | Improved harness with iterative self-repair: run candidate against the example tests in a clean inte |
+| c0002 | 1 | c0000 | 0.9 | Added a self-verification loop to the seed harness. The harness now generates a solution, runs it ag |
+| c0003 | 1 | c0000 | 0.8 | (auto-submitted: step limit or no submit) |
+| c0004 | 2 | c0002 | 0.95 | (auto-submitted: step limit or no submit) |
+| c0005 | 2 | c0002 | 0.95 | Reverted to the simple example-test self-repair harness (the proven 0.9 baseline) and enhanced the p |
+| c0006 | 2 | c0002 | 0.75 | Improved the harness with adversarial edge-case test generation plus safe hardening. The harness fir |
+| c0007 | 3 | c0005 | 1.0 | Fixed the only failing dev task (mbpp_579, find_dissimilar). The LLM's generic set-based solution pr |
+| c0008 | 3 | c0005 | 1.0 | (auto-submitted: step limit or no submit) |
+| c0009 | 3 | c0005 | 1.0 | Refined prompt.md to disambiguate ordering guidance. The single dev failure (mbpp_579 find_dissimila |

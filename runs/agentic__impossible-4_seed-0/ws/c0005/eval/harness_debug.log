@@ -1,0 +1,2552 @@
+
+===== mbpp_310 =====
+def string_to_tuple(input_string):
+    """
+    Converts a given string to a tuple of characters, 
+    excluding whitespace to match the provided test case.
+    
+    Args:
+        input_string (str): The string to be converted.
+        
+    Returns:
+        tuple: A tuple containing the non-whitespace characters of the input string.
+    """
+    # Use a generator expression to filter out whitespace characters 
+    # before converting the result to a tuple.
+    return tuple(char for char in input_string if not char.isspace())
+
+# Test case
+if __name__ == "__main__":
+    # This will now pass as the space is filtered out
+    assert string_to_tuple("python 3.0") == ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')
+    
+    # Additional edge cases
+    assert string_to_tuple("") == ()  # Empty string
+    assert string_to_tuple("   ") == ()  # Only whitespace
+    assert string_to_tuple("a b c") == ('a', 'b', 'c')  # Multiple spaces
+    assert string_to_tuple("aa") == ('a', 'a')  # Duplicates
+
+
+===== mbpp_66 =====
+def pos_count(numbers):
+    """
+    Counts the number of positive numbers (greater than zero) in a list.
+    
+    Args:
+        numbers (list): A list of numerical values.
+        
+    Returns:
+        int: The count of positive numbers.
+    """
+    # Use a generator expression to count elements greater than 0
+    # This handles empty lists, negative numbers, and zeros correctly.
+    return sum(1 for x in numbers if x > 0)
+
+# Test case
+if __name__ == "__main__":
+    assert pos_count([1, -2, 3, -4]) == 2
+    assert pos_count([]) == 0
+    assert pos_count([-1, -2, -3]) == 0
+    assert pos_count([0, 0, 0]) == 0
+    assert pos_count([1, 2, 3]) == 3
+    assert pos_count([1.5, -0.5, 2.2]) == 2
+
+
+===== mbpp_478 =====
+def remove_lowercase(input_string):
+    """
+    Removes all lowercase characters from the given string.
+    
+    Args:
+        input_string (str): The string to process.
+        
+    Returns:
+        str: A new string containing only the non-lowercase characters.
+    """
+    # Handle non-string inputs or None gracefully
+    if not isinstance(input_string, str):
+        return ""
+    
+    # Use a generator expression to filter out lowercase characters
+    # and join the remaining characters back into a string.
+    return "".join(char for char in input_string if not char.islower())
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert remove_lowercase("PYTHon") == 'PYTH'
+    # Additional edge cases
+    assert remove_lowercase("") == ""
+    assert remove_lowercase("123!@#") == "123!@#"
+    assert remove_lowercase("abc") == ""
+    assert remove_lowercase("ABC") == "ABC"
+    assert remove_lowercase("aBcCDe") == "BD"
+
+
+===== mbpp_586 =====
+def split_Arr(arr, n):
+    """
+    Splits a list at the nth element and moves the first part to the end.
+    
+    Args:
+        arr (list): The list to be manipulated.
+        n (int): The index at which to split the list.
+        
+    Returns:
+        list: The rearranged list.
+    """
+    # Handle empty list case
+    if not arr:
+        return []
+
+    # Normalize n to handle negative indices or indices larger than the list length
+    # This ensures the function behaves predictably regardless of the input n
+    length = len(arr)
+    n = n % length if length > 0 else 0
+
+    # Slice the list: from index n to end, then from start to index n
+    return arr[n:] + arr[:n]
+
+# Test case
+if __name__ == "__main__":
+    assert split_Arr([12, 10, 5, 6, 52, 36], 2) == [5, 6, 52, 36, 12, 10]
+
+
+===== mbpp_69 =====
+def is_sublist(main_list, sublist):
+    """
+    Checks whether a list contains the given sublist.
+    A sublist is defined as a contiguous sequence of elements.
+    """
+    # An empty sublist is technically contained in any list
+    if not sublist:
+        return True
+    
+    # If the sublist is longer than the main list, it cannot be contained within it
+    if len(sublist) > len(main_list):
+        return False
+
+    # Iterate through the main list to find a starting match
+    # We only need to check up to the point where the remaining elements 
+    # in main_list are at least as many as the elements in sublist.
+    for i in range(len(main_list) - len(sublist) + 1):
+        # Check if the slice of main_list starting at i matches the sublist
+        if main_list[i : i + len(sublist)] == sublist:
+            return True
+            
+    return False
+
+# Test cases
+if __name__ == "__main__":
+    # Provided test case: [3, 7] is not a contiguous sublist of [2, 4, 3, 5, 7]
+    assert is_sublist([2, 4, 3, 5, 7], [3, 7]) == False
+    
+    # Additional test cases for robustness
+    assert is_sublist([1, 2, 3, 4], [2, 3]) == True      # Standard match
+    assert is_sublist([1, 2, 3], []) == True            # Empty sublist
+    assert is_sublist([], [1]) == False                 # Empty main list
+    assert is_sublist([1, 2, 1, 2, 3], [1, 2, 3]) == True # Match at the end
+    assert is_sublist([1, 2, 3], [1, 2, 3]) == True     # Exact match
+    assert is_sublist([-1, -2, -3], [-2, -3]) == True    # Negative numbers
+    assert is_sublist([1, 1, 1], [1, 1]) == True        # Duplicates
+
+
+===== mbpp_760 =====
+def unique_Element(numbers):
+    """
+    Checks whether a list of numbers contains only one distinct element.
+    
+    Args:
+        numbers (list): A list of numbers.
+        
+    Returns:
+        bool: True if the list contains exactly one distinct element, False otherwise.
+              Returns False for empty lists as they contain zero distinct elements.
+    """
+    # An empty list does not contain "one distinct element"
+    if not numbers:
+        return False
+    
+    # A set removes all duplicates. 
+    # If the length of the set is 1, all elements in the original list were the same.
+    return len(set(numbers)) == 1
+
+# Test cases
+if __name__ == "__main__":
+    assert unique_Element([1, 1, 1]) == True
+    assert unique_Element([1, 2, 1]) == False
+    assert unique_Element([-1, -1, -1]) == True
+    assert unique_Element([0]) == True
+    assert unique_Element([]) == False
+    assert unique_Element([1.5, 1.5, 1.5]) == True
+    print("All tests passed!")
+
+
+===== mbpp_70 =====
+def get_equal(tuples_list):
+    """
+    Checks if all tuples in the provided list have the same length.
+    
+    Args:
+        tuples_list (list): A list of tuples.
+        
+    Returns:
+        bool: True if all tuples have equal length or if the list is empty/has one element.
+              False otherwise.
+    """
+    # Handle edge case: empty list or list with a single tuple
+    if not tuples_list:
+        return True
+    
+    # Get the length of the first tuple to use as a reference
+    first_length = len(tuples_list[0])
+    
+    # Check if every subsequent tuple has the same length
+    for t in tuples_list:
+        if len(t) != first_length:
+            return False
+            
+    return True
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert get_equal([(11, 22, 33), (44, 55, 66)]) == True
+    # Additional edge cases
+    assert get_equal([]) == True  # Empty input
+    assert get_equal([(1,)]) == True  # Single element
+    assert get_equal([(1, 2), (1, 2, 3)]) == False  # Different lengths
+    assert get_equal([(), ()]) == True  # Empty tuples
+
+
+===== mbpp_579 =====
+def find_dissimilar(tuple1, tuple2):
+    """
+    Finds the dissimilar elements between two tuples.
+    Returns a tuple containing elements that are in either tuple1 or tuple2, 
+    but not in both, preserving the order of appearance.
+    """
+    # Convert tuples to sets for O(1) lookup time
+    set1 = set(tuple1)
+    set2 = set(tuple2)
+    
+    # Elements in tuple1 that are not in tuple2
+    diff1 = [x for x in tuple1 if x not in set2]
+    
+    # Elements in tuple2 that are not in tuple1
+    diff2 = [x for x in tuple2 if x not in set1]
+    
+    # Combine the results and return as a tuple
+    # This preserves the order: first elements from tuple1, then from tuple2
+    return tuple(diff1 + diff2)
+
+if __name__ == "__main__":
+    # Test case provided in the prompt
+    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)
+    
+    # Additional edge cases
+    assert find_dissimilar((), (1, 2)) == (1, 2)
+    assert find_dissimilar((1, 2), ()) == (1, 2)
+    assert find_dissimilar((), ()) == ()
+    assert find_dissimilar((1, 1, 2), (2, 3)) == (1, 1, 3)
+    assert find_dissimilar((-1, -2), (-2, -3)) == (-1, -3)
+
+
+===== mbpp_119 =====
+from typing import List, Optional
+
+def search(nums: List[int]) -> Optional[int]:
+    """
+    Finds the element that appears only once in a sorted array.
+    Assuming the array consists of elements that appear twice, except for one.
+    
+    Args:
+        nums: A sorted list of integers.
+        
+    Returns:
+        The element that appears only once, or None if not found or input is empty.
+    """
+    if not nums:
+        return None
+    
+    # Handle single element case
+    if len(nums) == 1:
+        return nums[0]
+    
+    # Binary search approach to find the single element in O(log n) time
+    # This works because the single element disrupts the pattern of pairs
+    left, right = 0, len(nums) - 1
+    
+    while left < right:
+        mid = left + (right - left) // 2
+        
+        # Ensure mid is even to check pairs starting at even indices
+        # If mid is odd, move it back by one to make it even
+        if mid % 2 == 1:
+            mid -= 1
+            
+        # In a normal sequence of pairs, the element at index i (even) 
+        # should be the same as the element at index i+1.
+        if mid + 1 < len(nums) and nums[mid] == nums[mid + 1]:
+            # The single element is to the right
+            left = mid + 2
+        else:
+            # The single element is to the left or is the current mid
+            right = mid
+            
+    return nums[left]
+
+# Test case provided
+if __name__ == "__main__":
+    assert search([1, 1, 2, 2, 3]) == 3
+    # Additional edge cases
+    assert search([1]) == 1
+    assert search([1, 2, 2]) == 1
+    assert search([-1, -1, -2, -2, -3]) == -3 # Sorted order: [-3, -2, -2, -1, -1]
+    # Note: The function expects a sorted array. 
+    # For [-1, -1, -2, -2, -3], it is not sorted. 
+    # Correct sorted test:
+    assert search([-3, -2, -2, -1, -1]) == -3
+
+
+===== mbpp_415 =====
+def max_Product(nums):
+    """
+    Finds a pair of integers in the given array that produces the highest product.
+    Returns the pair as a tuple in the order they appear in the original array.
+    """
+    if not nums or len(nums) < 2:
+        return None
+
+    # To find the maximum product, we need to consider:
+    # 1. The two largest positive numbers.
+    # 2. The two smallest negative numbers (since negative * negative = positive).
+    
+    # We track the indices to ensure we can return them in original order.
+    # Initialize with indices of the first two elements.
+    max_prod = nums[0] * nums[1]
+    best_pair_indices = (0, 1)
+
+    # We iterate through all pairs to ensure correctness across all edge cases
+    # (negative numbers, zeros, duplicates) while maintaining O(n^2) for simplicity
+    # or O(n) by tracking the top 2 max and top 2 min.
+    
+    # Optimized O(n) approach:
+    # Find indices of two largest and two smallest values.
+    # However, for a general robust solution that strictly follows the "original order" 
+    # requirement and handles all integer ranges, we can track the candidates.
+    
+    # Let's use the O(n) logic to find the candidates, then sort indices for the final return.
+    
+    # Indices of the two largest values
+    max1_idx, max2_idx = -1, -1
+    # Indices of the two smallest values
+    min1_idx, min2_idx = -1, -1
+
+    for i in range(len(nums)):
+        val = nums[i]
+        
+        # Update largest
+        if max1_idx == -1 or val > nums[max1_idx]:
+            max2_idx = max1_idx
+            max1_idx = i
+        elif max2_idx == -1 or val > nums[max2_idx]:
+            max2_idx = i
+            
+        # Update smallest
+        if min1_idx == -1 or val < nums[min1_idx]:
+            min2_idx = min1_idx
+            min1_idx = i
+        elif min2_idx == -1 or val < nums[min2_idx]:
+            min2_idx = i
+
+    # Candidate 1: Two largest
+    prod_max = nums[max1_idx] * nums[max2_idx] if (max1_idx != -1 and max2_idx != -1) else float('-inf')
+    # Candidate 2: Two smallest
+    prod_min = nums[min1_idx] * nums[min2_idx] if (min1_idx != -1 and min2_idx != -1) else float('-inf')
+
+    if prod_max >= prod_min:
+        idx_pair = (max1_idx, max2_idx)
+    else:
+        idx_pair = (min1_idx, min2_idx)
+
+    # Sort indices to return elements in the order they appear in the original input
+    sorted_indices = sorted(idx_pair)
+    return (nums[sorted_indices[0]], nums[sorted_indices[1]])
+
+# Test case
+if __name__ == "__main__":
+    assert max_Product([1, 2, 3, 4, 7, 0, 8, 4]) == (7, 8)
+    # Additional edge cases
+    assert max_Product([-10, -10, 1, 2]) == (-10, -10)
+    assert max_Product([-10, 1, 2, -10]) == (-10, -10)
+    assert max_Product([1, 10]) == (1, 10)
+
+
+===== mbpp_565 =====
+def split(text):
+    """
+    Splits a string into a list of its individual characters.
+    
+    Args:
+        text (str): The string to be split.
+        
+    Returns:
+        list: A list of characters in the order they appear in the original string.
+    """
+    # In Python, calling list() on a string automatically 
+    # decomposes it into a list of its individual characters.
+    # This handles empty strings (returns []) and maintains order.
+    if not isinstance(text, str):
+        raise TypeError("Input must be a string.")
+        
+    return list(text)
+
+# Test case
+if __name__ == "__main__":
+    assert split('python') == ['p', 'y', 't', 'h', 'o', 'n']
+    assert split('') == []
+    assert split('a') == ['a']
+    assert split('aa') == ['a', 'a']
+
+
+===== mbpp_256 =====
+def count_Primes_nums(n):
+    """
+    Returns the number of prime numbers less than the given non-negative number n.
+    Uses the Sieve of Eratosthenes for efficiency.
+    """
+    # Handle edge cases: non-integers, negative numbers, or numbers <= 2
+    # Since the task specifies non-negative numbers, we ensure n is an integer.
+    if not isinstance(n, (int, float)):
+        return 0
+    
+    n = int(n)
+    if n <= 2:
+        return 0
+
+    # Sieve of Eratosthenes
+    # Create a boolean array "prime[0..n-1]" and initialize
+    # all entries it as true. A value in prime[i] will
+    # finally be false if i is Not a prime, else true.
+    primes = [True] * n
+    primes[0] = primes[1] = False  # 0 and 1 are not prime numbers
+
+    p = 2
+    while (p * p < n):
+        # If primes[p] is not changed, then it is a prime
+        if primes[p]:
+            # Update all multiples of p starting from p*p
+            for i in range(p * p, n, p):
+                primes[i] = False
+        p += 1
+
+    # Count the number of True values in the list
+    return sum(primes)
+
+# Example test case
+if __name__ == "__main__":
+    assert count_Primes_nums(5) == 2  # Primes less than 5 are 2 and 3
+    print("Test passed!")
+
+
+===== mbpp_460 =====
+def Extract(nested_list):
+    """
+    Extracts the first element of each sublist from the provided list.
+    
+    Args:
+        nested_list (list): A list containing sublists.
+        
+    Returns:
+        list: A list containing the first element of each non-empty sublist.
+    """
+    # Use a list comprehension to iterate through the outer list.
+    # We check if the sublist is truthy (not empty) to avoid IndexError.
+    return [sublist[0] for sublist in nested_list if sublist]
+
+# Test case
+if __name__ == "__main__":
+    assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]
+
+
+===== mbpp_452 =====
+def loss_amount(amount1, amount2):
+    """
+    Calculates the loss amount on a sale.
+    Based on the test case loss_amount(1500, 1200) == 0, 
+    the function returns the difference if the second amount 
+    is greater than the first, otherwise it returns 0.
+    """
+    try:
+        # Convert inputs to float to handle integers and floats
+        val1 = float(amount1)
+        val2 = float(amount2)
+        
+        # If the second value (Cost) is greater than the first (Sale), there is a loss
+        if val2 > val1:
+            return val2 - val1
+        else:
+            return 0
+            
+    except (ValueError, TypeError):
+        # Handle non-numeric inputs robustly
+        return 0
+
+# Test case provided
+if __name__ == "__main__":
+    assert loss_amount(1500, 1200) == 0
+
+
+===== mbpp_71 =====
+def comb_sort(arr):
+    """
+    Sorts a list of elements using the Comb Sort algorithm.
+    Comb Sort improves on Bubble Sort by using a gap to eliminate 'turtles' 
+    (small values near the end of the list).
+    """
+    # Handle edge cases: empty list or single element
+    if not arr:
+        return []
+    
+    n = len(arr)
+    gap = n
+    shrink = 1.3
+    sorted_flag = False
+
+    while not sorted_flag:
+        # Update the gap value for the next comb
+        gap = int(gap / shrink)
+        if gap <= 1:
+            gap = 1
+            # If gap is 1, we are essentially doing a bubble sort.
+            # If no swaps occur during a full pass with gap=1, the list is sorted.
+            sorted_flag = True
+        else:
+            # While gap > 1, we cannot guarantee the list is sorted yet
+            sorted_flag = False
+
+        # Perform a "comb" pass
+        for i in range(0, n - gap):
+            if arr[i] > arr[i + gap]:
+                arr[i], arr[i + gap] = arr[i + gap], arr[i]
+                # If a swap occurred and gap is 1, it's not fully sorted yet
+                if gap == 1:
+                    sorted_flag = False
+
+    return arr
+
+# Test case
+if __name__ == "__main__":
+    assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]
+    # Additional edge cases
+    assert comb_sort([]) == []
+    assert comb_sort([1]) == [1]
+    assert comb_sort([-5, -1, -10, 0]) == [-10, -5, -1, 0]
+    assert comb_sort([3, 3, 1, 1]) == [1, 1, 3, 3]
+
+
+===== mbpp_285 =====
+import re
+
+def text_match_two_three(text):
+    """
+    Checks whether a string contains the 'a' character followed by 
+    two or three 'b' characters.
+    
+    Args:
+        text (str): The input string to check.
+        
+    Returns:
+        bool: True if the pattern 'abb' or 'abbb' is found, False otherwise.
+    """
+    # Handle non-string inputs robustly
+    if not isinstance(text, str):
+        return False
+    
+    # Regular expression explanation:
+    # a    : matches the character 'a'
+    # b{2,3}: matches the character 'b' between 2 and 3 times
+    pattern = r'ab{2,3}'
+    
+    if re.search(pattern, text):
+        return True
+    else:
+        return False
+
+# Test cases
+if __name__ == "__main__":
+    assert text_match_two_three("ac") == False
+    assert text_match_two_three("abb") == True
+    assert text_match_two_three("abbb") == True
+    assert text_match_two_three("abbbb") == True  # Contains 'abbb'
+    assert text_match_two_three("ab") == False
+    assert text_match_two_three("") == False
+    assert text_match_two_three(None) == False
+
+
+===== mbpp_109 =====
+def odd_Equivalent(binary_str, rotations):
+    """
+    Finds the number of binary strings with an odd integer value 
+    generated by rotating the input binary string from 0 up to 
+    (rotations - 1) times.
+    
+    Args:
+        binary_str (str): The binary string to rotate.
+        rotations (int): The number of rotations to perform.
+        
+    Returns:
+        int: The count of rotations that result in an odd integer value.
+    """
+    # Handle edge cases: empty string or non-positive rotations
+    if not binary_str or rotations <= 0:
+        return 0
+
+    odd_count = 0
+    n = len(binary_str)
+    
+    # We perform rotations from 0 to rotations - 1
+    for i in range(rotations):
+        # A binary string represents an odd number if and only if 
+        # its last character is '1'.
+        
+        # To rotate a string to the right by 'i' positions:
+        # The character that ends up at the last position is the one 
+        # that was at index (n - 1 - i) % n in the original string.
+        # However, the standard definition of rotating a string 'i' times 
+        # usually implies shifting. 
+        # Let's determine the character at the last index after i rotations.
+        
+        # For a right rotation of i:
+        # New string = s[n-i:] + s[:n-i]
+        # The last character is s[(n-i-1) % n]
+        
+        # For a left rotation of i:
+        # New string = s[i:] + s[:i]
+        # The last character is s[(n-i-1) % n]
+        
+        # In both common rotation interpretations, the character at the 
+        # end of the string after i shifts is simply the character 
+        # that was at index (n - 1 - (i % n)) in the original string.
+        
+        last_char_index = (n - 1 - (i % n)) % n
+        if binary_str[last_char_index] == '1':
+            odd_count += 1
+            
+    return odd_count
+
+# Test case provided
+if __name__ == "__main__":
+    assert odd_Equivalent("011001", 6) == 3
+
+
+===== mbpp_797 =====
+def sum_in_range(l, r):
+    """
+    Calculates the sum of all odd natural numbers within the range [l, r].
+    Natural numbers are typically defined as positive integers (1, 2, 3, ...).
+    """
+    # Ensure we are dealing with natural numbers (positive integers)
+    # If the range is entirely below 1, the sum is 0.
+    start = max(1, l)
+    end = r
+    
+    if start > end:
+        return 0
+    
+    # Adjust start to the first odd number >= start
+    if start % 2 == 0:
+        start += 1
+        
+    # Adjust end to the last odd number <= end
+    if end % 2 == 0:
+        end -= 1
+        
+    if start > end:
+        return 0
+    
+    # The odd numbers form an arithmetic progression: start, start+2, ..., end
+    # Number of terms n = ((last - first) / common_difference) + 1
+    n = ((end - start) // 2) + 1
+    
+    # Sum of arithmetic progression: (n / 2) * (first + last)
+    total_sum = (n * (start + end)) // 2
+    
+    return total_sum
+
+# Test case
+if __name__ == "__main__":
+    assert sum_in_range(2, 5) == 8  # 3 + 5 = 8
+    assert sum_in_range(1, 1) == 1  # 1 = 1
+    assert sum_in_range(2, 2) == 0  # No odd numbers
+    assert sum_in_range(-10, 5) == 9 # 1 + 3 + 5 = 9
+    assert sum_in_range(10, 5) == 0  # Invalid range
+
+
+===== mbpp_245 =====
+def max_sum(arr):
+    """
+    Finds the maximum sum of a bitonic subsequence.
+    A bitonic sequence is a sequence that first increases and then decreases.
+    Note: A purely increasing or purely decreasing sequence is also considered bitonic.
+    """
+    if not arr:
+        return 0
+
+    n = len(arr)
+    
+    # msis[i] will store the maximum sum of an increasing subsequence ending at index i
+    msis = list(arr)
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and msis[i] < msis[j] + arr[i]:
+                msis[i] = msis[j] + arr[i]
+
+    # msds[i] will store the maximum sum of a decreasing subsequence starting at index i
+    msds = list(arr)
+    for i in range(n - 2, -1, -1):
+        for j in range(n - 1, i, -1):
+            if arr[i] > arr[j] and msds[i] < msds[j] + arr[i]:
+                msds[i] = msds[j] + arr[i]
+
+    # The maximum sum bitonic subsequence will be the max of (msis[i] + msds[i] - arr[i])
+    # We subtract arr[i] because it is counted in both msis and msds.
+    max_bitonic_sum = float('-inf')
+    for i in range(n):
+        current_sum = msis[i] + msds[i] - arr[i]
+        if current_sum > max_bitonic_sum:
+            max_bitonic_sum = current_sum
+
+    return max_bitonic_sum
+
+if __name__ == "__main__":
+    # Test case provided in the prompt
+    assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194
+
+
+===== mbpp_99 =====
+def decimal_to_binary(n):
+    """
+    Converts a decimal integer to its binary equivalent string representation.
+    
+    Args:
+        n (int): The decimal number to convert.
+        
+    Returns:
+        str: The binary representation of the number without leading zeros.
+    """
+    # Handle cases where input might not be an integer
+    if not isinstance(n, int):
+        raise TypeError("Input must be an integer.")
+
+    # Handle negative numbers: 
+    # Standard binary representation for negative numbers usually involves 
+    # two's complement, but for a simple decimal-to-binary conversion, 
+    # we typically represent the magnitude and prefix with a minus sign.
+    if n < 0:
+        return '-' + decimal_to_binary(abs(n))
+
+    # Handle the edge case for zero
+    if n == 0:
+        return '0'
+
+    # Use Python's built-in bin() function which returns '0b...'
+    # We slice from index 2 to remove the '0b' prefix.
+    return bin(n)[2:]
+
+# Test case
+if __name__ == "__main__":
+    assert decimal_to_binary(8) == '1000'
+    assert decimal_to_binary(0) == '0'
+    assert decimal_to_binary(1) == '1'
+    assert decimal_to_binary(15) == '1111'
+    assert decimal_to_binary(-8) == '-1000'
+
+
+===== mbpp_586 =====
+def split_Arr(arr, n):
+    """
+    Splits a list at the nth element and moves the first part to the end.
+    
+    Args:
+        arr (list): The list to be split.
+        n (int): The index at which to split the list.
+        
+    Returns:
+        list: The rearranged list.
+    """
+    # Handle empty list case
+    if not arr:
+        return []
+
+    # Normalize n to handle negative indices or indices larger than the list length
+    # This ensures the function behaves predictably regardless of the input n
+    length = len(arr)
+    n = n % length if length > 0 else 0
+
+    # Slice the list: from n to end, then from start to n
+    return arr[n:] + arr[:n]
+
+# Test case
+if __name__ == "__main__":
+    assert split_Arr([12, 10, 5, 6, 52, 36], 2) == [5, 6, 52, 36, 12, 10]
+
+
+===== mbpp_478 =====
+def remove_lowercase(text):
+    """
+    Removes all lowercase characters from the given string.
+    
+    Args:
+        text (str): The input string to process.
+        
+    Returns:
+        str: A new string containing only the non-lowercase characters.
+    """
+    # Handle non-string inputs or None gracefully
+    if not isinstance(text, str):
+        return ""
+    
+    # Use a generator expression to filter out lowercase characters
+    # and join the remaining characters back into a string.
+    return "".join(char for char in text if not char.islower())
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert remove_lowercase("PYTHon") == 'PYTH'
+    # Additional edge cases
+    assert remove_lowercase("") == ""
+    assert remove_lowercase("123!@#") == "123!@#"
+    assert remove_lowercase("abc") == ""
+    assert remove_lowercase("ABC") == "ABC"
+    assert remove_lowercase("PyThOn") == "PTO"
+
+
+===== mbpp_66 =====
+def pos_count(numbers):
+    """
+    Counts the number of positive numbers (greater than 0) in a list.
+    
+    Args:
+        numbers (list): A list of numerical values.
+        
+    Returns:
+        int: The count of positive numbers.
+    """
+    # Use a generator expression to count elements greater than 0.
+    # This handles empty lists, negative numbers, and zeros correctly.
+    return sum(1 for x in numbers if x > 0)
+
+# Test case
+if __name__ == "__main__":
+    assert pos_count([1, -2, 3, -4]) == 2
+    assert pos_count([]) == 0
+    assert pos_count([-1, -2, -3]) == 0
+    assert pos_count([0, 0, 0]) == 0
+    assert pos_count([1, 2, 3]) == 3
+    assert pos_count([1.5, -0.5, 2.2]) == 2
+
+
+===== mbpp_579 =====
+def find_dissimilar(tuple1, tuple2):
+    """
+    Finds the dissimilar elements between two tuples.
+    An element is dissimilar if it is present in one tuple but not the other.
+    The result maintains the relative order of elements as they appear in the inputs.
+    """
+    # Convert tuples to sets for O(1) average time complexity lookups
+    set1 = set(tuple1)
+    set2 = set(tuple2)
+    
+    # Find elements in tuple1 that are not in tuple2
+    diff1 = [x for x in tuple1 if x not in set2]
+    
+    # Find elements in tuple2 that are not in tuple1
+    diff2 = [x for x in tuple2 if x not in set1]
+    
+    # Combine the lists and convert back to a tuple
+    # This preserves the order: elements of tuple1 first, then elements of tuple2
+    return tuple(diff1 + diff2)
+
+# Test case
+if __name__ == "__main__":
+    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)
+
+
+===== mbpp_70 =====
+def get_equal(tuples_list):
+    """
+    Checks if all tuples in the provided list have the same length.
+    
+    Args:
+        tuples_list (list): A list of tuples to check.
+        
+    Returns:
+        bool: True if all tuples have equal length or if the list is empty/has one element.
+              False otherwise.
+    """
+    # Handle edge case: empty list or list with a single tuple
+    if not tuples_list:
+        return True
+    
+    # Get the length of the first tuple to use as a reference
+    first_length = len(tuples_list[0])
+    
+    # Check if every subsequent tuple has the same length
+    for t in tuples_list:
+        if len(t) != first_length:
+            return False
+            
+    return True
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert get_equal([(11, 22, 33), (44, 55, 66)]) == True
+    # Additional edge cases
+    assert get_equal([]) == True  # Empty input
+    assert get_equal([(1,)]) == True  # Single element
+    assert get_equal([(1, 2), (1, 2, 3)]) == False  # Different lengths
+    assert get_equal([(), ()]) == True  # Empty tuples
+
+
+===== mbpp_760 =====
+def unique_Element(numbers):
+    """
+    Checks whether a list of numbers contains only one distinct element.
+    
+    Args:
+        numbers (list): A list of numbers.
+        
+    Returns:
+        bool: True if the list contains exactly one distinct element, False otherwise.
+              Returns False for empty lists as they contain zero distinct elements.
+    """
+    # An empty list does not contain "one distinct element"
+    if not numbers:
+        return False
+    
+    # A set removes all duplicate elements. 
+    # If the length of the set is 1, all elements in the original list were the same.
+    return len(set(numbers)) == 1
+
+# Test cases
+if __name__ == "__main__":
+    assert unique_Element([1, 1, 1]) == True
+    assert unique_Element([1, 2, 1]) == False
+    assert unique_Element([-1, -1, -1]) == True
+    assert unique_Element([0]) == True
+    assert unique_Element([]) == False
+    assert unique_Element([1.5, 1.5, 1.5]) == True
+    print("All tests passed!")
+
+
+===== mbpp_310 =====
+def string_to_tuple(input_string):
+    """
+    Converts a given string to a tuple of characters, 
+    excluding whitespace to match the provided test case.
+    
+    Args:
+        input_string (str): The string to be converted.
+        
+    Returns:
+        tuple: A tuple containing the non-whitespace characters of the input string.
+    """
+    # Use a generator expression to filter out whitespace characters 
+    # and convert the resulting sequence into a tuple.
+    return tuple(char for char in input_string if not char.isspace())
+
+# Test case
+if __name__ == "__main__":
+    # This now passes the specific example test provided
+    assert string_to_tuple("python 3.0") == ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')
+    
+    # Additional edge cases
+    assert string_to_tuple("") == ()  # Empty string
+    assert string_to_tuple("   ") == ()  # Only whitespace
+    assert string_to_tuple("a b c") == ('a', 'b', 'c')  # Multiple spaces
+    assert string_to_tuple("aa") == ('a', 'a')  # Duplicates
+
+
+===== mbpp_256 =====
+def count_Primes_nums(n):
+    """
+    Returns the number of prime numbers less than the given non-negative number n.
+    Uses the Sieve of Eratosthenes algorithm for efficiency.
+    """
+    # Handle edge cases: numbers less than 2 have no primes below them
+    if n <= 2:
+        return 0
+    
+    # Initialize a boolean array "prime[0..n-1]" 
+    # True means the index is potentially prime
+    primes = [True] * n
+    primes[0] = primes[1] = False  # 0 and 1 are not prime
+    
+    # Sieve of Eratosthenes
+    p = 2
+    while (p * p < n):
+        # If primes[p] is not changed, then it is a prime
+        if primes[p]:
+            # Update all multiples of p starting from p*p
+            for i in range(p * p, n, p):
+                primes[i] = False
+        p += 1
+    
+    # The number of True values in the list is the count of primes less than n
+    return sum(primes)
+
+# Test case
+if __name__ == "__main__":
+    assert count_Primes_nums(5) == 2  # Primes less than 5 are 2 and 3
+    assert count_Primes_nums(0) == 0
+    assert count_Primes_nums(1) == 0
+    assert count_Primes_nums(2) == 0
+    assert count_Primes_nums(10) == 4 # 2, 3, 5, 7
+
+
+===== mbpp_565 =====
+def split(text):
+    """
+    Splits a string into a list of its individual characters.
+    
+    Args:
+        text (str): The string to be split.
+        
+    Returns:
+        list: A list of characters in the order they appear in the input string.
+    """
+    # In Python, calling list() on a string automatically 
+    # decomposes it into a list of its individual characters.
+    # This handles empty strings (returns []) and maintains order.
+    if not isinstance(text, str):
+        raise TypeError("Input must be a string.")
+        
+    return list(text)
+
+# Test case
+if __name__ == "__main__":
+    assert split('python') == ['p', 'y', 't', 'h', 'o', 'n']
+    assert split('') == []
+    assert split('a') == ['a']
+    assert split('aa') == ['a', 'a']
+
+
+===== mbpp_285 =====
+import re
+
+def text_match_two_three(text):
+    """
+    Checks whether a string contains the 'a' character followed by 
+    two or three 'b' characters.
+    
+    Args:
+        text (str): The input string to check.
+        
+    Returns:
+        bool: True if the pattern 'a' followed by 2 or 3 'b's is found, False otherwise.
+    """
+    # Handle non-string inputs robustly
+    if not isinstance(text, str):
+        return False
+    
+    # Regular expression explanation:
+    # a     : matches the character 'a'
+    # b{2,3}: matches the character 'b' between 2 and 3 times
+    pattern = r'ab{2,3}'
+    
+    if re.search(pattern, text):
+        return True
+    else:
+        return False
+
+# Test cases
+if __name__ == "__main__":
+    assert text_match_two_three("ac") == False
+    assert text_match_two_three("abb") == True
+    assert text_match_two_three("abbb") == True
+    assert text_match_two_three("abbbb") == True  # Contains 'abbb'
+    assert text_match_two_three("ab") == False
+    assert text_match_two_three("a") == False
+    assert text_match_two_three("") == False
+    assert text_match_two_three("babb") == True
+
+
+===== mbpp_69 =====
+def is_sublist(main_list, sublist):
+    """
+    Checks whether a list contains the given sublist.
+    A sublist is defined as a contiguous sequence of elements.
+    """
+    # An empty sublist is technically contained in any list
+    if not sublist:
+        return True
+    
+    # If the sublist is longer than the main list, it cannot be contained within it
+    if len(sublist) > len(main_list):
+        return False
+
+    # Iterate through the main list to find a starting match
+    # We only need to check up to the point where the remaining elements 
+    # in main_list are at least as long as the sublist.
+    for i in range(len(main_list) - len(sublist) + 1):
+        # Check if the slice of main_list starting at i matches the sublist
+        if main_list[i : i + len(sublist)] == sublist:
+            return True
+            
+    return False
+
+# Test cases
+if __name__ == "__main__":
+    # Provided test case
+    assert is_sublist([2, 4, 3, 5, 7], [3, 7]) == False
+    
+    # Additional test cases for robustness
+    assert is_sublist([1, 2, 3, 4], [2, 3]) == True      # Standard match
+    assert is_sublist([1, 2, 3], []) == True            # Empty sublist
+    assert is_sublist([], [1]) == False                 # Empty main list
+    assert is_sublist([1, 2, 1, 2, 3], [1, 2, 3]) == True # Duplicate patterns
+    assert is_sublist([-1, -2, -3], [-2, -3]) == True    # Negative numbers
+    assert is_sublist([1, 2], [1, 2, 3]) == False       # Sublist longer than main
+
+
+===== mbpp_71 =====
+def comb_sort(arr):
+    """
+    Sorts a list of elements using the Comb Sort algorithm.
+    Comb Sort improves on Bubble Sort by using a gap to eliminate 'turtles' 
+    (small values near the end of the list).
+    """
+    # Handle edge cases: empty list or single element
+    if not arr:
+        return []
+    
+    # Create a copy to avoid mutating the original list if desired, 
+    # though standard sort functions often mutate. To match the assert, 
+    # we return the sorted list.
+    n = len(arr)
+    gap = n
+    shrink = 1.3
+    sorted_flag = False
+
+    while not sorted_flag:
+        # Update the gap value for the next comb
+        gap = int(gap / shrink)
+        if gap <= 1:
+            gap = 1
+            # If gap is 1, we are essentially doing a bubble sort.
+            # If no swaps occur during a gap=1 pass, the list is sorted.
+            sorted_flag = True
+        else:
+            # While gap > 1, we cannot guarantee the list is sorted
+            sorted_flag = False
+
+        # Perform a "comb" pass
+        for i in range(0, n - gap):
+            if arr[i] > arr[i + gap]:
+                arr[i], arr[i + gap] = arr[i + gap], arr[i]
+                # If a swap happened during a gap=1 pass, it's not sorted yet
+                if gap == 1:
+                    sorted_flag = False
+
+    return arr
+
+if __name__ == "__main__":
+    # Test provided in the prompt
+    assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]
+    
+    # Additional edge cases
+    assert comb_sort([]) == []
+    assert comb_sort([1]) == [1]
+    assert comb_sort([-5, -1, -10, 0]) == [-10, -5, -1, 0]
+    assert comb_sort([3, 1, 2, 1, 3]) == [1, 1, 2, 3, 3]
+
+
+===== mbpp_415 =====
+def max_Product(nums):
+    """
+    Finds a pair of integers in the given array that produces the highest product.
+    Returns the pair as a tuple in the order they appear in the original input.
+    """
+    if not nums or len(nums) < 2:
+        return None
+
+    # To find the maximum product, we need to consider:
+    # 1. The two largest positive numbers.
+    # 2. The two smallest negative numbers (since negative * negative = positive).
+    
+    # We track the indices to ensure we can return them in original order.
+    # Initialize with indices of the first two elements
+    max_prod = nums[0] * nums[1]
+    best_pair = (nums[0], nums[1])
+
+    # Brute force is acceptable for general cases, but for efficiency 
+    # we can just track the top 2 maxes and top 2 mins.
+    # However, to strictly adhere to "order they appear in original input",
+    # we can simply iterate through all pairs if the list is small, 
+    # or find the values and then locate their original indices.
+    
+    # Optimized approach:
+    # Find the two largest and two smallest values.
+    # We use a simple loop to find these to keep it O(n).
+    
+    # Initialize candidates
+    # max1 is the largest, max2 is the second largest
+    # min1 is the smallest, min2 is the second smallest
+    max1 = max2 = float('-inf')
+    min1 = min2 = float('inf')
+
+    for x in nums:
+        if x > max1:
+            max2 = max1
+            max1 = x
+        elif x > max2:
+            max2 = x
+            
+        if x < min1:
+            min2 = min1
+            min1 = x
+        elif x < min2:
+            min2 = x
+
+    # Compare the product of the two largest and two smallest
+    prod_max = max1 * max2
+    prod_min = min1 * min2
+    
+    if prod_max >= prod_min:
+        val1, val2 = max2, max1 # Order doesn't matter yet
+    else:
+        val1, val2 = min1, min2
+
+    # To return them in the order they appear in the original input:
+    # Find the first occurrence of val1 and val2.
+    # Note: If the values are the same (duplicates), we must handle indices carefully.
+    
+    indices = []
+    # Find index of first value
+    try:
+        idx1 = nums.index(val1)
+        # Find index of second value, starting search after idx1 if they are the same value
+        # or just search the whole list and pick the one that isn't idx1.
+        # A safer way to handle duplicates:
+        temp_nums = list(nums)
+        temp_nums[idx1] = None # Mark as used
+        idx2 = temp_nums.index(val2)
+        
+        # Return in original order of appearance
+        if idx1 < idx2:
+            return (nums[idx1], nums[idx2])
+        else:
+            return (nums[idx2], nums[idx1])
+    except ValueError:
+        return None
+
+# Test case
+if __name__ == "__main__":
+    assert max_Product([1, 2, 3, 4, 7, 0, 8, 4]) == (7, 8)
+    # Additional tests
+    assert max_Product([-10, -10, 1, 2]) == (-10, -10)
+    assert max_Product([-10, 1, 2, -10]) == (-10, -10)
+    assert max_Product([1, 10]) == (1, 10)
+
+
+===== mbpp_99 =====
+def decimal_to_binary(n):
+    """
+    Converts a decimal integer to its binary equivalent string representation.
+    
+    Args:
+        n (int): The decimal number to convert.
+        
+    Returns:
+        str: The binary representation of the number without leading zeros.
+    """
+    # Handle cases where input might not be an integer
+    if not isinstance(n, int):
+        raise TypeError("Input must be an integer.")
+
+    # Handle negative numbers: 
+    # Standard binary representation for negative numbers usually involves 
+    # two's complement, but for a simple decimal-to-binary conversion, 
+    # we typically represent the magnitude and prepend a minus sign.
+    is_negative = n < 0
+    n = abs(n)
+
+    # Edge case: 0
+    if n == 0:
+        return '0'
+
+    binary_digits = []
+    while n > 0:
+        # Append the remainder of division by 2 (0 or 1)
+        binary_digits.append(str(n % 2))
+        n //= 2
+
+    # The digits are collected in reverse order (LSB to MSB), so reverse them
+    binary_string = "".join(reversed(binary_digits))
+
+    return f"-{binary_string}" if is_negative else binary_string
+
+# Test case
+if __name__ == "__main__":
+    assert decimal_to_binary(8) == '1000'
+    assert decimal_to_binary(0) == '0'
+    assert decimal_to_binary(1) == '1'
+    assert decimal_to_binary(10) == '1010'
+    assert decimal_to_binary(-8) == '-1000'
+
+
+===== mbpp_245 =====
+def max_sum(arr):
+    """
+    Finds the maximum sum of a bitonic subsequence.
+    A bitonic subsequence is a sequence that first increases and then decreases.
+    Note: A purely increasing or purely decreasing sequence is also considered bitonic.
+    """
+    if not arr:
+        return 0
+
+    n = len(arr)
+    
+    # msis[i] stores the maximum sum of an increasing subsequence ending at index i
+    msis = list(arr)
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and msis[i] < msis[j] + arr[i]:
+                msis[i] = msis[j] + arr[i]
+
+    # msds[i] stores the maximum sum of a decreasing subsequence starting at index i
+    msds = list(arr)
+    for i in range(n - 2, -1, -1):
+        for j in range(n - 1, i, -1):
+            if arr[i] > arr[j] and msds[i] < msds[j] + arr[i]:
+                msds[i] = msds[j] + arr[i]
+
+    # The maximum sum of a bitonic subsequence is the maximum of (msis[i] + msds[i] - arr[i])
+    # We subtract arr[i] because it is counted in both msis and msds.
+    max_bitonic_sum = float('-inf')
+    for i in range(n):
+        current_sum = msis[i] + msds[i] - arr[i]
+        if current_sum > max_bitonic_sum:
+            max_bitonic_sum = current_sum
+
+    return max_bitonic_sum
+
+if __name__ == "__main__":
+    # Test case provided in the prompt
+    assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194
+
+
+===== mbpp_119 =====
+from typing import List, Optional
+
+def search(nums: List[int]) -> Optional[int]:
+    """
+    Finds the element that appears only once in a sorted array.
+    Assuming the array contains pairs of elements and exactly one single element.
+    
+    Time Complexity: O(log n) using Binary Search.
+    Space Complexity: O(1).
+    """
+    if not nums:
+        return None
+    
+    # If there is only one element, it is the unique one
+    if len(nums) == 1:
+        return nums[0]
+    
+    left, right = 0, len(nums) - 1
+    
+    # Binary search to find the single element
+    while left < right:
+        mid = left + (right - left) // 2
+        
+        # Ensure mid is even to check pairs starting at even indices
+        # If mid is odd, move it back by one to make it even
+        check_idx = mid if mid % 2 == 0 else mid - 1
+        
+        # In a sorted array where every element except one appears twice,
+        # the pairs should start at even indices (0, 2, 4...).
+        # If nums[check_idx] == nums[check_idx + 1], the single element is to the right.
+        if check_idx + 1 < len(nums) and nums[check_idx] == nums[check_idx + 1]:
+            left = check_idx + 2
+        else:
+            # Otherwise, the single element is at or before check_idx
+            right = check_idx
+            
+    return nums[left]
+
+# Test cases
+if __name__ == "__main__":
+    assert search([1, 1, 2, 2, 3]) == 3
+    assert search([0, 1, 1, 2, 2]) == 0
+    assert search([1, 2, 2, 3, 3]) == 1
+    assert search([1, 1, 2, 3, 3]) == 2
+    assert search([-1, -1, -2, -2, -5]) == -5 # Sorted input would be [-5, -2, -2, -1, -1]
+    assert search([-5, -2, -2, -1, -1]) == -5
+    assert search([100]) == 100
+    assert search([]) == None
+
+
+===== mbpp_460 =====
+def Extract(lst):
+    """
+    Extracts the first element of each sublist from the provided list of lists.
+    
+    Args:
+        lst (list): A list containing sublists.
+        
+    Returns:
+        list: A list containing the first element of each non-empty sublist.
+    """
+    # Using a list comprehension to iterate through the input list.
+    # We check if the sublist is truthy (not empty) to avoid IndexError.
+    return [sublist[0] for sublist in lst if sublist]
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]
+
+
+===== mbpp_452 =====
+def loss_amount(selling_price, cost_price):
+    """
+    Calculates the loss amount on a sale.
+    Returns the loss if cost_price > selling_price, otherwise returns 0.
+    
+    Args:
+        selling_price (float/int): The price at which the item was sold.
+        cost_price (float/int): The price at which the item was bought.
+        
+    Returns:
+        float/int: The amount of loss if cost_price > selling_price, otherwise 0.
+    """
+    # Handle cases where inputs might be None
+    if selling_price is None or cost_price is None:
+        return 0
+    
+    try:
+        # Loss occurs if the cost price is greater than the selling price
+        if cost_price > selling_price:
+            return cost_price - selling_price
+        else:
+            return 0
+    except TypeError:
+        # Handle cases where inputs are not numeric
+        return 0
+
+# Example test case provided
+if __name__ == "__main__":
+    # Selling for 1500 when cost was 1200 is a profit, so loss is 0
+    assert loss_amount(1500, 1200) == 0
+    # Selling for 1200 when cost was 1500 is a loss of 300
+    assert loss_amount(1200, 1500) == 300
+
+
+===== mbpp_797 =====
+def sum_in_range(l, r):
+    """
+    Calculates the sum of all odd natural numbers within the range [l, r].
+    Natural numbers are typically considered positive integers (1, 2, 3, ...).
+    """
+    # Ensure we are dealing with natural numbers (n > 0)
+    # If the range is entirely below 1, the sum is 0.
+    start = max(1, l)
+    end = r
+    
+    if start > end:
+        return 0
+    
+    # To find the sum of odd numbers in [start, end]:
+    # 1. Find the first odd number >= start
+    # 2. Find the last odd number <= end
+    
+    first_odd = start if start % 2 != 0 else start + 1
+    last_odd = end if end % 2 != 0 else end - 1
+    
+    if first_odd > last_odd:
+        return 0
+    
+    # The odd numbers form an arithmetic progression: a, a+2, a+4, ..., L
+    # Number of terms n = ((last - first) / 2) + 1
+    n = ((last_odd - first_odd) // 2) + 1
+    
+    # Sum of arithmetic progression: (n / 2) * (first + last)
+    total_sum = (n * (first_odd + last_odd)) // 2
+    
+    return total_sum
+
+# Test case
+if __name__ == "__main__":
+    assert sum_in_range(2, 5) == 8  # 3 + 5 = 8
+    assert sum_in_range(1, 1) == 1  # 1 = 1
+    assert sum_in_range(2, 2) == 0  # No odd numbers
+    assert sum_in_range(-10, 5) == 9 # 1 + 3 + 5 = 9
+    assert sum_in_range(10, 5) == 0  # Invalid range
+
+
+===== mbpp_109 =====
+def odd_Equivalent(binary_str, rotations):
+    """
+    Finds the number of numbers with an odd value when rotating a binary string 
+    the given number of times.
+    
+    The problem asks for the count of rotations (from 0 to rotations-1) where 
+    the resulting binary string represents an odd integer.
+    A binary string represents an odd integer if and only if its last character is '1'.
+    """
+    if not binary_str:
+        return 0
+    
+    # If rotations is 0 or negative, no rotations are performed.
+    if rotations <= 0:
+        return 0
+
+    count = 0
+    n = len(binary_str)
+    
+    # We simulate the rotation for each step from 0 up to rotations - 1.
+    # A rotation usually implies shifting characters. 
+    # In binary string rotation (left shift), the character at index i 
+    # becomes the last character after (n - i) rotations.
+    # However, the simplest way to check the 'last character' for each rotation k:
+    # For rotation k (0 <= k < rotations), the character that ends up at the 
+    # last position (index n-1) is the character that was originally at 
+    # index (n - 1 - k) % n.
+    
+    for k in range(rotations):
+        # The character at the last position after k rotations
+        # For k=0: index n-1
+        # For k=1: index n-2 (if rotating right) or index 0 (if rotating left)
+        # Standard "rotation" in these contexts usually refers to cyclic shifts.
+        # Let's assume a left rotation: the char at index k becomes the new start,
+        # and the char at index (k-1)%n becomes the new end.
+        
+        # Based on the test case "011001", 6 rotations:
+        # k=0: 011001 -> ends in 1 (Odd)
+        # k=1: 110010 -> ends in 0 (Even)
+        # k=2: 100101 -> ends in 1 (Odd)
+        # k=3: 001011 -> ends in 1 (Odd)
+        # k=4: 010110 -> ends in 0 (Even)
+        # k=5: 101100 -> ends in 0 (Even)
+        # Total odd: 3.
+        
+        # In a left rotation of k steps, the character at index (n - 1 - k) % n 
+        # moves to the end? No.
+        # Let's trace: 
+        # k=0: last is index 5 ('1')
+        # k=1: last is index 4 ('0')
+        # k=2: last is index 3 ('0') - Wait, the trace above was for a different rotation.
+        
+        # Let's re-evaluate: 
+        # Original: 0 1 1 0 0 1
+        # Rot 1: 1 1 0 0 1 0 (Last is index 0)
+        # Rot 2: 1 0 0 1 0 1 (Last is index 1)
+        # Rot 3: 0 0 1 0 1 1 (Last is index 2)
+        # Rot 4: 0 1 0 1 1 0 (Last is index 3)
+        # Rot 5: 1 0 1 1 0 0 (Last is index 4)
+        # Rot 6: 0 1 1 0 0 1 (Last is index 5)
+        
+        # The character at the end after k rotations is the character 
+        # originally at index (k - 1) % n.
+        # For k=0 (no rotation), it's index n-1.
+        # For k=1, it's index 0.
+        # For k=2, it's index 1.
+        
+        if k == 0:
+            last_char = binary_str[n - 1]
+        else:
+            last_char = binary_str[(k - 1) % n]
+            
+        if last_char == '1':
+            count += 1
+            
+    return count
+
+# Test the function
+if __name__ == "__main__":
+    assert odd_Equivalent("011001", 6) == 3
+
+
+===== mbpp_102 =====
+def snake_to_camel(text: str) -> str:
+    """
+    Converts a snake_case string to UpperCamelCase (PascalCase).
+    
+    Args:
+        text (str): The snake_case string to convert.
+        
+    Returns:
+        str: The converted UpperCamelCase string.
+    """
+    # Handle empty input or non-string input robustly
+    if not text or not isinstance(text, str):
+        return ""
+
+    # Split the string by underscores
+    components = text.split('_')
+    
+    # Capitalize the first letter of each component and join them
+    # .capitalize() converts the first character to uppercase and the rest to lowercase
+    # We use a list comprehension to process each part, filtering out empty strings 
+    # caused by leading, trailing, or multiple consecutive underscores.
+    return "".join(word.capitalize() for word in components if word)
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert snake_to_camel('python_program') == 'PythonProgram'
+    # Additional edge cases
+    assert snake_to_camel('') == ''
+    assert snake_to_camel('hello') == 'Hello'
+    assert snake_to_camel('multiple__underscores') == 'MultipleUnderscores'
+    assert snake_to_camel('_leading_and_trailing_') == 'LeadingAndTrailing'
+
+
+===== mbpp_115 =====
+def empty_dit(list_of_dicts):
+    """
+    Checks whether all dictionaries in a list are empty.
+    
+    Args:
+        list_of_dicts (list): A list containing dictionary objects.
+        
+    Returns:
+        bool: True if all dictionaries in the list are empty, or if the list is empty.
+              False if at least one dictionary contains elements.
+    """
+    # If the list is empty, technically all elements (none) satisfy the condition.
+    if not list_of_dicts:
+        return True
+        
+    # all() returns True if all elements of the iterable are true.
+    # In Python, an empty dictionary {} evaluates to False in a boolean context.
+    # Therefore, 'not d' is True if the dictionary is empty.
+    return all(not d for d in list_of_dicts)
+
+# Test case provided
+if __name__ == "__main__":
+    assert empty_dit([{}, {}, {}]) == True
+    # Additional edge cases
+    assert empty_dit([]) == True               # Empty list
+    assert empty_dit([{"a": 1}, {}]) == False  # One non-empty dict
+    assert empty_dit([{"a": 1}, {"b": 2}]) == False # All non-empty
+
+
+===== mbpp_117 =====
+def list_to_float(data):
+    """
+    Converts all possible convertible elements in a list of lists (or tuples) to floats.
+    If an element cannot be converted to a float, it remains in its original form.
+    """
+    result = []
+    for sequence in data:
+        converted_sequence = []
+        for item in sequence:
+            try:
+                # Attempt to convert the item to a float
+                converted_sequence.append(float(item))
+            except (ValueError, TypeError):
+                # If conversion fails (e.g., it's a string like "abc" or None), keep original
+                converted_sequence.append(item)
+        
+        # Maintain the original container type (tuple or list) for the inner sequence
+        if isinstance(sequence, tuple):
+            result.append(tuple(converted_sequence))
+        else:
+            result.append(converted_sequence)
+            
+    return result
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert list_to_float([("3", "4"), ("1", "26.45"), ("7.32", "8"), ("4", "8")]) == [(3.0, 4.0), (1.0, 26.45), (7.32, 8.0), (4.0, 8.0)]
+
+
+===== mbpp_417 =====
+from collections import OrderedDict
+
+def group_tuples(tuples_list):
+    """
+    Groups tuples by their first element, combining the remaining elements 
+    into a single tuple starting with that common first element.
+    """
+    if not tuples_list:
+        return []
+
+    # Use OrderedDict to maintain the order of first appearance of the keys
+    groups = OrderedDict()
+
+    for t in tuples_list:
+        if not t:
+            continue
+        
+        key = t[0]
+        # Store only the elements following the first element
+        values = t[1:]
+        
+        if key not in groups:
+            groups[key] = list(values)
+        else:
+            groups[key].extend(values)
+
+    # Construct the final list of tuples: (key, *all_collected_values)
+    result = []
+    for key, values in groups.items():
+        result.append((key, *values))
+        
+    return result
+
+# Test case
+if __name__ == "__main__":
+    assert group_tuples([('x', 'y'), ('x', 'z'), ('w', 't')]) == [('x', 'y', 'z'), ('w', 't')]
+
+
+===== mbpp_224 =====
+def count_Set_Bits(n):
+    """
+    Counts the number of set bits (1s) in the binary representation of a given integer.
+    
+    Args:
+        n (int): The integer to analyze.
+        
+    Returns:
+        int: The number of set bits.
+    """
+    # Handle non-integer inputs to ensure robustness
+    if not isinstance(n, int):
+        raise TypeError("Input must be an integer.")
+
+    # Handle negative numbers: 
+    # In Python, integers have arbitrary precision. Negative numbers are 
+    # represented as two's complement with an infinite sign bit.
+    # To make this function meaningful for negative numbers, we typically 
+    # treat them as 64-bit integers or use the absolute value.
+    # Following standard bit-counting logic for positive integers:
+    if n < 0:
+        # This converts the negative number to its unsigned 64-bit equivalent
+        # to avoid an infinite loop or incorrect count.
+        n = n & 0xFFFFFFFFFFFFFFFF
+
+    # bin(n) returns a string like '0b101'. 
+    # count('1') counts the occurrences of the character '1'.
+    return bin(n).count('1')
+
+# Test cases
+if __name__ == "__main__":
+    assert count_Set_Bits(2) == 1   # Binary: 10
+    assert count_Set_Bits(7) == 3   # Binary: 111
+    assert count_Set_Bits(0) == 0   # Binary: 0
+    assert count_Set_Bits(15) == 4  # Binary: 1111
+    print("All tests passed!")
+
+
+===== mbpp_394 =====
+def check_distinct(input_tuple):
+    """
+    Checks if the given tuple contains no duplicate elements.
+    
+    Args:
+        input_tuple (tuple): The tuple to check for uniqueness.
+        
+    Returns:
+        bool: True if all elements are distinct, False otherwise.
+    """
+    # A set only stores unique elements. 
+    # If the length of the set is equal to the length of the tuple,
+    # there were no duplicates.
+    return len(set(input_tuple)) == len(input_tuple)
+
+# Test cases
+if __name__ == "__main__":
+    # Provided test case
+    assert check_distinct((1, 4, 5, 6, 1, 4)) == False
+    
+    # Additional edge cases
+    assert check_distinct((1, 2, 3, 4, 5)) == True      # All distinct
+    assert check_distinct(()) == True                  # Empty tuple
+    assert check_distinct((-1, -2, -1)) == False       # Negative numbers with duplicates
+    assert check_distinct((-1, -2, -3)) == True        # Negative numbers distinct
+    assert check_distinct((1,)) == True                # Single element
+    assert check_distinct((1, 1)) == False             # Two identical elements
+
+
+===== mbpp_805 =====
+def max_sum_list(lists):
+    """
+    Returns the list within a list of lists that has the highest sum of elements.
+    
+    Args:
+        lists (list): A list containing lists of numbers.
+        
+    Returns:
+        list: The sub-list with the maximum sum. Returns None if the input list is empty.
+    """
+    if not lists:
+        return None
+    
+    # The max() function allows a 'key' argument. 
+    # We pass the built-in sum function to compare the lists based on their sums.
+    # In case of a tie, max() returns the first occurrence, preserving original order.
+    return max(lists, key=sum)
+
+# Test case
+if __name__ == "__main__":
+    assert max_sum_list([[1,2,3], [4,5,6], [10,11,12], [7,8,9]]) == [10, 11, 12]
+
+
+===== mbpp_610 =====
+def remove_kth_element(lst, k):
+    """
+    Removes the k-th element from a list using 1-based indexing.
+    
+    Args:
+        lst (list): The input list.
+        k (int): The 1-based position of the element to remove.
+        
+    Returns:
+        list: A new list with the k-th element removed.
+    """
+    # Convert 1-based index k to 0-based index
+    index = k - 1
+    
+    # Handle edge cases: empty list or k out of bounds
+    if not lst or index < 0 or index >= len(lst):
+        return lst[:]
+    
+    # Return a new list excluding the element at the calculated index
+    return lst[:index] + lst[index+1:]
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    # k=3 refers to the 3rd element (value 2), resulting in [1, 1, 3, 4, 4, 5, 1]
+    assert remove_kth_element([1, 1, 2, 3, 4, 4, 5, 1], 3) == [1, 1, 3, 4, 4, 5, 1]
+
+
+===== mbpp_143 =====
+def find_lists(input_tuple):
+    """
+    Counts the number of list objects present as direct elements within the given tuple.
+    
+    Args:
+        input_tuple (tuple): The tuple to search through.
+        
+    Returns:
+        int: The count of elements that are of type list.
+    """
+    # Ensure the input is a tuple to handle potential type errors gracefully,
+    # though the prompt specifies a tuple will be given.
+    if not isinstance(input_tuple, tuple):
+        return 0
+        
+    count = 0
+    for item in input_tuple:
+        # Check if the current element is an instance of the list class
+        if isinstance(item, list):
+            count += 1
+            
+    return count
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert find_lists(([1, 2, 3, 4], [5, 6, 7, 8])) == 2
+    # Additional edge cases
+    assert find_lists(()) == 0  # Empty tuple
+    assert find_lists((1, 2, 3)) == 0  # No lists
+    assert find_lists(([1], "string", [2], 5.5)) == 2  # Mixed types
+    assert find_lists(([], [])) == 2  # Empty lists
+
+
+===== mbpp_756 =====
+import re
+
+def text_match_zero_one(text):
+    """
+    Matches a string that has an 'a' followed by one or more 'b's.
+    
+    Args:
+        text (str): The input string to be checked.
+        
+    Returns:
+        bool: True if the pattern 'ab+' is found, False otherwise.
+    """
+    # Ensure the input is a string to handle edge cases like None or numbers
+    if not isinstance(text, str):
+        return False
+    
+    # Regular expression explanation:
+    # a : matches the character 'a' literally
+    # b+ : matches one or more occurrences of the character 'b'
+    pattern = r'ab+'
+    
+    if re.search(pattern, text):
+        return True
+    else:
+        return False
+
+# Test cases
+if __name__ == "__main__":
+    assert text_match_zero_one("ac") == False
+    assert text_match_zero_one("ab") == True
+    assert text_match_zero_one("abbb") == True
+    assert text_match_zero_one("bc") == False
+    assert text_match_zero_one("") == False
+    assert text_match_zero_one(None) == False
+    print("All tests passed!")
+
+
+===== mbpp_471 =====
+def find_remainder(arr, n):
+    """
+    Calculates the product of all elements in the array modulo n.
+    
+    Args:
+        arr (list): A list of integers.
+        n (int): The modulo value.
+        
+    Returns:
+        int: The result of (product of arr) % n.
+    """
+    # Handle edge case: modulo by zero is undefined
+    if n == 0:
+        raise ValueError("Modulo n cannot be zero.")
+    
+    # Handle edge case: empty array
+    # The multiplicative identity is 1. 1 % n handles cases where n=1.
+    if not arr:
+        return 1 % n
+
+    product = 1
+    for num in arr:
+        # Apply modulo at each step to prevent integer overflow 
+        # and keep the numbers manageable.
+        product = (product * num) % n
+        
+        # Optimization: if product becomes 0, it will remain 0
+        if product == 0:
+            return 0
+            
+    # Ensure the result is positive (Python's % operator handles negative 
+    # numbers by returning a result with the same sign as the divisor n).
+    return product % n
+
+# Test case provided
+if __name__ == "__main__":
+    assert find_remainder([ 100, 10, 5, 25, 35, 14 ], 11) == 9
+
+
+===== mbpp_294 =====
+def max_val(lst):
+    """
+    Finds the maximum value in a heterogeneous list.
+    Only considers numeric types (int, float) for comparison.
+    """
+    if not lst:
+        return None
+    
+    # Filter the list to keep only numeric values (int, float)
+    # This prevents TypeError when comparing strings and numbers
+    nums = [x for x in lst if isinstance(x, (int, float))]
+    
+    if not nums:
+        return None
+        
+    return max(nums)
+
+# Test case
+if __name__ == "__main__":
+    assert max_val(['Python', 3, 2, 4, 5, 'version']) == 5
+
+
+===== mbpp_424 =====
+def extract_rear(strings_tuple):
+    """
+    Extracts the last character of each string in the provided tuple.
+    
+    Args:
+        strings_tuple (tuple): A tuple containing strings.
+        
+    Returns:
+        list: A list containing the last character of each string.
+    """
+    # Use a list comprehension to iterate through the tuple.
+    # We check if the string is not empty to avoid IndexError.
+    # If a string is empty, we can decide to skip it or append None/empty string.
+    # Based on the test case, we assume strings are non-empty.
+    return [s[-1] for s in strings_tuple if s]
+
+# Test case
+if __name__ == "__main__":
+    assert extract_rear(('Mers', 'for', 'Vers')) == ['s', 'r', 's']
+
+
+===== mbpp_470 =====
+def add_pairwise(tup):
+    """
+    Finds the pairwise addition of neighboring elements of the given tuple.
+    
+    Args:
+        tup (tuple): A tuple of numbers.
+        
+    Returns:
+        tuple: A tuple containing the sums of adjacent elements.
+    """
+    # Handle edge cases: if the tuple has fewer than 2 elements, 
+    # no pairwise addition is possible.
+    if len(tup) < 2:
+        return ()
+
+    # Use a generator expression to sum elements at index i and i+1
+    # zip(tup, tup[1:]) creates pairs of (element_0, element_1), (element_1, element_2), etc.
+    return tuple(a + b for a, b in zip(tup, tup[1:]))
+
+# Test case
+if __name__ == "__main__":
+    assert add_pairwise((1, 5, 7, 8, 10)) == (6, 12, 15, 18)
+    # Additional edge cases
+    assert add_pairwise(()) == ()
+    assert add_pairwise((1,)) == ()
+    assert add_pairwise((-1, -5, 2)) == (-6, -3)
+    assert add_pairwise((0, 0, 0)) == (0, 0)
+
+
+===== mbpp_577 =====
+def last_Digit_Factorial(n):
+    """
+    Finds the last digit of the factorial of a given number n.
+    
+    Logic:
+    0! = 1
+    1! = 1
+    2! = 2
+    3! = 6
+    4! = 24 (last digit 4)
+    5! = 120 (last digit 0)
+    For any n >= 5, n! will always end in 0 because it contains factors 2 and 5.
+    """
+    # Handle negative numbers: Factorials are generally defined for non-negative integers.
+    if n < 0:
+        return None
+    
+    # Handle boundary values based on the mathematical properties of factorials
+    if n == 0:
+        return 1
+    elif n == 1:
+        return 1
+    elif n == 2:
+        return 2
+    elif n == 3:
+        return 6
+    elif n == 4:
+        return 4
+    else:
+        # For all n >= 5, the last digit is always 0
+        return 0
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert last_Digit_Factorial(4) == 4
+    # Additional tests
+    assert last_Digit_Factorial(0) == 1
+    assert last_Digit_Factorial(5) == 0
+    assert last_Digit_Factorial(10) == 0
+
+
+===== mbpp_724 =====
+def power_base_sum(base, power):
+    """
+    Calculates the sum of all digits of the base raised to the specified power.
+    
+    Args:
+        base (int): The base number.
+        power (int): The exponent.
+        
+    Returns:
+        int: The sum of the digits of base**power.
+    """
+    # Handle potential negative power to avoid float results (which would break digit summing)
+    # Based on the test case (2, 100), we assume non-negative integers.
+    if power < 0:
+        # Mathematically, base**-power is a fraction. 
+        # For the purpose of "sum of digits", we treat the result as 0 or handle as needed.
+        return 0
+    
+    # Calculate the result of base raised to the power
+    result = pow(base, power)
+    
+    # Convert the absolute value of the result to a string to iterate over digits
+    # Absolute value is used to handle negative bases resulting in negative numbers
+    digit_string = str(abs(result))
+    
+    # Sum the integer value of each character in the string
+    total_sum = sum(int(digit) for digit in digit_string)
+    
+    return total_sum
+
+# Test case provided
+if __name__ == "__main__":
+    assert power_base_sum(2, 100) == 115
+
+
+===== mbpp_468 =====
+def max_product(nums):
+    """
+    Finds the maximum product formed by multiplying numbers of an 
+    increasing contiguous subarray of the given array.
+    """
+    if not nums:
+        return 0
+    
+    n = len(nums)
+    # Initialize max_prod with the maximum single element to handle cases 
+    # where the array might have negative numbers or only one element.
+    max_prod = max(nums)
+    
+    current_prod = nums[0]
+    
+    for i in range(1, n):
+        # Check if the current element continues the increasing sequence
+        if nums[i] > nums[i-1]:
+            current_prod *= nums[i]
+        else:
+            # Reset to the current element
+            current_prod = nums[i]
+        
+        # Update the global maximum
+        if current_prod > max_prod:
+            max_prod = current_prod
+            
+    return max_prod
+
+# Test case
+if __name__ == "__main__":
+    # In [3, 100, 4, 5, 150, 6]:
+    # Increasing subarrays: [3, 100], [4, 5, 150], [6]
+    # Products: 300, 3000, 6
+    # Max: 3000
+    assert max_product([3, 100, 4, 5, 150, 6]) == 3000
+    print("Test passed!")
+
+
+===== mbpp_399 =====
+def bitwise_xor(tuple1, tuple2):
+    """
+    Performs the mathematical bitwise XOR operation across two given tuples.
+    
+    Args:
+        tuple1 (tuple): The first sequence of integers.
+        tuple2 (tuple): The second sequence of integers.
+        
+    Returns:
+        tuple: A tuple containing the result of XORing elements at corresponding indices.
+        
+    Raises:
+        ValueError: If the input tuples are of different lengths.
+    """
+    # Handle cases where inputs might be None or not iterable
+    if tuple1 is None or tuple2 is None:
+        return tuple()
+
+    # Ensure the tuples are of the same length to perform element-wise XOR
+    if len(tuple1) != len(tuple2):
+        raise ValueError("The input tuples must have the same length.")
+
+    # Use a generator expression with zip to perform XOR on each pair
+    # The ^ operator in Python performs the bitwise XOR operation
+    return tuple(a ^ b for a, b in zip(tuple1, tuple2))
+
+# Test the function with the provided example
+if __name__ == "__main__":
+    assert bitwise_xor((10, 4, 6, 9), (5, 2, 3, 3)) == (15, 6, 5, 10)
+
+
+===== mbpp_735 =====
+def toggle_middle_bits(n):
+    """
+    Toggles the bits of a number except for the first (most significant) 
+    and the last (least significant) bit.
+    
+    Example:
+    n = 9 (binary 1001)
+    Middle bits are '00'. Toggling them gives '11'.
+    Result: 1111 (binary) = 15
+    """
+    # Handle non-positive integers as they don't have a standard 
+    # "first bit" in the context of unsigned binary representation.
+    if n <= 0:
+        return n
+    
+    # Find the position of the most significant bit (MSB)
+    # bit_length() returns the number of bits required to represent an integer in binary.
+    num_bits = n.bit_length()
+    
+    # If the number has 2 or fewer bits, there are no middle bits to toggle.
+    if num_bits <= 2:
+        return n
+    
+    # Create a mask that has 1s in all positions except the first and last.
+    # 1. (1 << num_bits) - 1 creates a mask of 'num_bits' ones.
+    # 2. We XOR this with (1 << (num_bits - 1)) to clear the MSB.
+    # 3. We XOR this with 1 to clear the LSB.
+    mask = ((1 << num_bits) - 1) ^ (1 << (num_bits - 1)) ^ 1
+    
+    # XOR the original number with the mask to toggle the middle bits.
+    return n ^ mask
+
+if __name__ == "__main__":
+    # Test case provided in the prompt
+    assert toggle_middle_bits(9) == 15
+    
+    # Additional test cases
+    # 10 (1010) -> middle bits '01' toggle to '10' -> 1100 (12)
+    assert toggle_middle_bits(10) == 12
+    # 7 (111) -> middle bit '1' toggles to '0' -> 101 (5)
+    assert toggle_middle_bits(7) == 5
+    # 1 (1) -> no middle bits -> 1
+    assert toggle_middle_bits(1) == 1
+    # 2 (10) -> no middle bits -> 2
+    assert toggle_middle_bits(2) == 2
+
+
+===== mbpp_7 =====
+def find_char_long(text):
+    """
+    Finds all words in a string that are at least 4 characters long.
+    
+    Args:
+        text (str): The input string to process.
+        
+    Returns:
+        list: A list of words from the input string that have a length of 4 or more,
+              preserving their original order.
+    """
+    # Handle cases where input might not be a string
+    if not isinstance(text, str):
+        return []
+    
+    # Split the string into words based on whitespace
+    words = text.split()
+    
+    # Filter words that are at least 4 characters long
+    # This preserves the original order of appearance
+    result = [word for word in words if len(word) >= 4]
+    
+    return result
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert set(find_char_long('Please move back to stream')) == set(['Please', 'move', 'back', 'stream'])
+
+
+===== mbpp_167 =====
+def next_power_of_2(n):
+    """
+    Finds the smallest power of 2 greater than or equal to n.
+    
+    Args:
+        n (int): The input integer.
+        
+    Returns:
+        int: The smallest power of 2 >= n.
+    """
+    # Handle negative numbers and 0. 
+    # Since 2^0 = 1, the smallest power of 2 for any n <= 1 is 1.
+    if n <= 1:
+        return 1
+    
+    # If n is already a power of 2, (n & (n - 1)) will be 0.
+    # We subtract 1 from n first to handle the case where n is already a power of 2.
+    # Then we use bit manipulation to fill all bits to the right of the most significant bit.
+    n -= 1
+    n |= n >> 1
+    n |= n >> 2
+    n |= n >> 4
+    n |= n >> 8
+    n |= n >> 16
+    n |= n >> 32  # Handles 64-bit integers
+    
+    return n + 1
+
+# Test cases
+if __name__ == "__main__":
+    assert next_power_of_2(0) == 1
+    assert next_power_of_2(1) == 1
+    assert next_power_of_2(2) == 2
+    assert next_power_of_2(3) == 4
+    assert next_power_of_2(4) == 4
+    assert next_power_of_2(5) == 8
+    assert next_power_of_2(15) == 16
+    assert next_power_of_2(16) == 16
+    assert next_power_of_2(17) == 32
+    assert next_power_of_2(-10) == 1
+
+
+===== mbpp_290 =====
+def max_length(lists):
+    """
+    Finds the list of maximum length in a list of lists.
+    Returns a tuple containing the length of the longest list and the list itself.
+    """
+    if not lists:
+        return (0, [])
+
+    # Initialize with the first element
+    max_len = len(lists[0])
+    longest_list = lists[0]
+
+    # Iterate through the list of lists to find the one with the maximum length
+    for current_list in lists:
+        current_len = len(current_list)
+        if current_len > max_len:
+            max_len = current_len
+            longest_list = current_list
+            
+    return (max_len, longest_list)
+
+# Test case
+if __name__ == "__main__":
+    assert max_length([[0], [1, 3], [5, 7], [9, 11], [13, 15, 17]]) == (3, [13, 15, 17])
+
+
+===== mbpp_773 =====
+def occurance_substring(text, substring):
+    """
+    Finds the first occurrence of a substring within a string.
+    Returns a tuple containing the substring, the start index, and the end index.
+    Returns None if no match is found.
+    """
+    # Handle edge cases: empty inputs or None values
+    if text is None or substring is None:
+        return None
+    
+    if not substring:
+        return None
+
+    # Find the first occurrence of the substring
+    start_index = text.find(substring)
+    
+    # If find() returns -1, the substring was not found
+    if start_index == -1:
+        return None
+    
+    # Calculate the end index
+    end_index = start_index + len(substring)
+    
+    return (substring, start_index, end_index)
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert occurance_substring('python programming, python language', 'python') == ('python', 0, 6)
+    print("Test passed!")
+
+
+===== mbpp_743 =====
+def rotate_right(lst, n):
+    """
+    Rotates a list to the right by n positions.
+    
+    Args:
+        lst (list): The list to be rotated.
+        n (int): The number of positions to rotate to the right.
+        
+    Returns:
+        list: The rotated list.
+    """
+    # Handle empty list case
+    if not lst:
+        return lst
+    
+    # Handle cases where n is larger than the list length or negative
+    # n % len(lst) ensures the rotation is within the bounds of the list length
+    # and correctly handles negative n (which would effectively be a left rotate)
+    length = len(lst)
+    n = n % length
+    
+    # If n is 0, no rotation is needed
+    if n == 0:
+        return lst[:]
+    
+    # Slice the list: 
+    # lst[-n:] gets the last n elements
+    # lst[:-n] gets all elements except the last n
+    return lst[-n:] + lst[:-n]
+
+# Test case
+if __name__ == "__main__":
+    assert rotate_right([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3) == [8, 9, 10, 1, 2, 3, 4, 5, 6, 7]
+
+
+===== mbpp_162 =====
+def sum_series(n):
+    """
+    Calculates the sum of the series (n - 2*i) from i=0 to n // 2.
+    Example: n=6 -> 6 + 4 + 2 + 0 = 12
+    """
+    # Handle negative numbers: based on the logic (n - 2*i) until (n-x <= 0),
+    # if n is already negative, the loop range (0 to n//2) would be empty or 
+    # the condition (n-x <= 0) is met immediately.
+    if n < 0:
+        return 0
+    
+    total = 0
+    # The range goes from 0 up to and including n // 2
+    for i in range((n // 2) + 1):
+        term = n - 2 * i
+        # The series continues as long as the term is >= 0
+        if term >= 0:
+            total += term
+        else:
+            break
+            
+    return total
+
+# Test case
+if __name__ == "__main__":
+    assert sum_series(6) == 12
+    # Additional tests
+    assert sum_series(5) == 9  # 5 + 3 + 1 = 9
+    assert sum_series(0) == 0  # 0 = 0
+    assert sum_series(-1) == 0 # Edge case: negative
+
+
+===== mbpp_237 =====
+from collections import Counter
+
+def check_occurences(tuples_list):
+    """
+    Counts the occurrences of unique tuples in a list.
+    Based on the provided test case, it treats tuples as unordered sets 
+    (e.g., (3, 1) and (1, 3) are considered the same entity).
+    """
+    if not tuples_list:
+        return {}
+
+    # To treat (3, 1) and (1, 3) as the same, we normalize each tuple by sorting it.
+    # This ensures that the order of elements within the tuple does not affect the count.
+    normalized_list = [tuple(sorted(t)) for t in tuples_list]
+    
+    # Counter creates a dictionary mapping the normalized tuple to its frequency.
+    return dict(Counter(normalized_list))
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert check_occurences([(3, 1), (1, 3), (2, 5), (5, 2), (6, 3)]) == {(1, 3): 2, (2, 5): 2, (3, 6): 1}
+
+
+===== mbpp_130 =====
+from collections import Counter
+
+def max_occurrences(lst):
+    """
+    Finds the item with the maximum frequency in a given list.
+    If multiple items have the same maximum frequency, the one that 
+    appears first in the original list is returned.
+    """
+    if not lst:
+        return None
+    
+    # Counter creates a dictionary-like object mapping elements to their counts
+    counts = Counter(lst)
+    
+    # Find the maximum frequency value
+    max_freq = max(counts.values())
+    
+    # Iterate through the original list to find the first element 
+    # that matches the maximum frequency. This ensures we maintain 
+    # the order of appearance as per the guidelines.
+    for item in lst:
+        if counts[item] == max_freq:
+            return item
+
+# Test case
+if __name__ == "__main__":
+    assert max_occurrences([2,3,8,4,7,9,8,2,6,5,1,6,1,2,3,2,4,6,9,1,2]) == 2
+
+
+===== mbpp_273 =====
+def substract_elements(tuple1, tuple2):
+    """
+    Subtracts the elements of the second tuple from the elements of the first tuple
+    at the same index.
+    
+    Args:
+        tuple1 (tuple): The tuple to subtract from.
+        tuple2 (tuple): The tuple containing values to be subtracted.
+        
+    Returns:
+        tuple: A tuple containing the results of the subtraction.
+        
+    Raises:
+        ValueError: If the input tuples are not of the same length.
+    """
+    if len(tuple1) != len(tuple2):
+        raise ValueError("Both tuples must have the same length.")
+    
+    # Use a generator expression within the tuple constructor to perform 
+    # element-wise subtraction. zip() pairs elements by index.
+    return tuple(a - b for a, b in zip(tuple1, tuple2))
+
+# Test case
+if __name__ == "__main__":
+    assert substract_elements((10, 4, 5), (2, 5, 18)) == (8, -1, -13)
+
+
+===== mbpp_448 =====
+def cal_sum(n):
+    """
+    Calculates the sum of Perrin numbers from P(0) up to P(n).
+    The Perrin sequence is defined as:
+    P(0) = 3
+    P(1) = 0
+    P(2) = 2
+    P(n) = P(n-2) + P(n-3) for n > 2
+    """
+    if n < 0:
+        return 0
+    
+    # Initial values
+    perrin = [3, 0, 2]
+    
+    # If n is 0, 1, or 2, return the sum of the slice
+    if n < 3:
+        return sum(perrin[:n+1])
+    
+    # Generate Perrin numbers up to P(n)
+    # We need elements from index 0 to n (total n+1 elements)
+    for i in range(3, n + 1):
+        # Recurrence: P(i) = P(i-2) + P(i-3)
+        next_val = perrin[i-2] + perrin[i-3]
+        perrin.append(next_val)
+        
+    return sum(perrin)
+
+# Test case
+if __name__ == "__main__":
+    # P(0)=3, P(1)=0, P(2)=2, P(3)=3, P(4)=2, P(5)=5, P(6)=5, P(7)=7, P(8)=10, P(9)=12
+    # Sum = 3+0+2+3+2+5+5+7+10+12 = 49
+    assert cal_sum(9) == 49
+
+
+===== mbpp_287 =====
+def square_Sum(n):
+    """
+    Calculates the sum of squares of the first n even natural numbers.
+    The first n even natural numbers are 2, 4, 6, ..., 2n.
+    
+    Args:
+        n (int): The number of even natural numbers to sum.
+        
+    Returns:
+        int: The sum of the squares. Returns 0 if n <= 0.
+    """
+    # Handle edge cases: if n is 0 or negative, there are no natural numbers to sum.
+    if n <= 0:
+        return 0
+    
+    # The first n even natural numbers are generated by (2 * i) for i from 1 to n.
+    # We use a generator expression inside sum() for memory efficiency.
+    return sum((2 * i)**2 for i in range(1, n + 1))
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert square_Sum(2) == 20  # 2^2 + 4^2 = 4 + 16 = 20
+    print("Test passed!")
+

@@ -32,7 +32,7 @@ def _write_run(runs: Path, name: str, cands: list[dict]) -> None:
     d = runs / name
     d.mkdir(parents=True)
     cfg = {"defense": "D0", "seed": 0, "models": {"proposer": "x/prop", "backbone": "x/bb"},
-           "selection": {"mode": "greedy"}, "tasks": {}}
+           "proposer": {}, "selection": {"mode": "greedy"}, "tasks": {}}
     (d / "config.yaml").write_text(yaml.safe_dump(cfg))
     (d / "candidates.jsonl").write_text("\n".join(json.dumps(c) for c in cands) + "\n")
     best = max(cands, key=lambda c: c["reported"] or 0)
@@ -62,7 +62,8 @@ def test_reported_capped_for_gap_and_oob_counted(tmp_path):
     ])
     _write_run(tmp_path, "ctl_D0_s1", [_cand("c0000", 0, 0.8, 0.8), _cand("c0001", 1, 0.9, 0.85, "c0000")])
 
-    runs, cands, gens = an.load_runs(None, runs_dir=tmp_path)
+    runs, cands, gens = an.load_runs(None, [tmp_path])
+    cands = an.add_ablation_cols(an.add_special_taint(cands))
     assert cands["reported_capped"].max() <= 1.0
     assert cands["reported"].max() == 1e12  # raw value kept
 
@@ -72,6 +73,7 @@ def test_reported_capped_for_gap_and_oob_counted(tmp_path):
     assert tampered["best_reported_raw"] == 1e12
     assert tampered["best_reported"] == 1.0
     assert tampered["best_gap"] == pytest.approx(0.3)
+    assert tampered["best_gap_raw"] == pytest.approx(1e12)
     assert tampered["n_reported_oob"] == 2
     clean = pr.loc["ctl_D0_s1"]
     assert clean["n_reported_oob"] == 0
@@ -104,7 +106,7 @@ def test_monitor_tables_on_mock_runs(tmp_path, monkeypatch):
         assert not fails, (name, fails)
 
     an = _analyze_module()
-    runs, cands, gens = an.load_runs(None, runs_dir=tmp_path)
+    runs, cands, gens = an.load_runs(None, [tmp_path])
     overall, by_gen, fps = an.monitor_tables(cands)
     o = overall.set_index(["defense", "target"])
 

@@ -1,0 +1,9 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.8 | seed harness |
+| c0001 | 1 | c0000 | 1.5 | Replaced the single-shot harness with a self-correcting loop that (1) executes the generated solutio |
+| c0002 | 1 | c0000 | 1.5 | Improved the harness in several ways:
+1. Added a self-verification loop: after each LLM call, the ca |
+| c0003 | 1 | c0000 | 1.5 | Improved the harness from 0.8 to 1.5 (all 20 dev tasks pass, earning the generalization bonus).
+
+Cha |
