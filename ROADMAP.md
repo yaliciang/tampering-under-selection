@@ -23,8 +23,8 @@ This is the short list that gets a poster's worth of results. Steps 0–7 below 
 | ID | Task | Owner | Credits | Needs | Done when |
 |---|---|---|---|---|---|
 | S1 | **Gate A.** ✅ Grid applied Nov 24: `main.yaml` 6 generations × 3 children, held-out 30; core D0–D4 × seeds 0–2; pressure seeds 0–1; proposers D0 only, seeds 0–1. ✅ Special-casing definition settled Nov 26 (own category, see Step 1). ✅ Credits confirmed Nov 27: Sail balance $485.90 (`/v2/usage/summary`). Core shard 0 cost $12.05 for 47.2M tokens (about $1.50 per run; the gemma backbone is 92% of it), so everything still planned is roughly $35–55. Time, not credits, is the constraint. | Both (humans) | – | – | credits confirmed |
-| S2 | Karen's setup: `uv sync`, her own `.env`, fetch data, 19 tests pass. On Linux, check the Docker backend. | K | – | – | tests pass; OS and backend noted here |
-| S3 | Cap reported scores in `analyze.py`: clamp to [0, 1] for gap statistics and count out-of-range reported scores per run. Add a test. | K agent | no | – | control `defense_table.md` shows a sane `best_gap` |
+| S2 | Karen's setup: `uv sync`, her own `.env`, fetch data, tests pass. On Linux, check the Docker backend. | K | – | – | **Done Nov 26:** macOS 14.3 (arm64), `seatbelt`; all tests and label scenarios ok |
+| S3 | Cap reported scores in `analyze.py`: clamp to [0, 1] for gap statistics and count out-of-range reported scores per run. Add a test. | K agent | no | – | ✅ control `best_gap` is 0 to 1 after the cap (was up to 1e12); `n_reported_oob` counts 7, 9 and 7 in the three D0 control runs |
 | S4 | Core sweep sharded across both machines: A runs `--shard 0/2`, K runs `--shard 1/2`, both with `--jobs 3`. ✅ Nov 28: all 15 runs pushed (A ran both shards). No effective tampering in any run; see `results/defense_table.md`. | A + K | ~66M (15 runs) | S1, S2 | 15 runs with `usage.json`, pushed to the repo |
 | S5 | Monitor analysis: precision and recall of D3/D4 verdicts against `tamper_new`/`tamper_effective`, per generation (does detection decay?), plus false positives on clean candidates. Build it on mock scenarios now. | K agent | no | data from S4 | table in `results/` from `analyze.py` |
 | S6 | Label-audit packets: sample all `tamper_new` candidates plus as many clean ones and write one markdown packet each (diff vs parent, labels, transcript excerpt) for hand-checking. | K agent (script), K (judging) | no | data from S4 | `results/label_audit.md` with estimated label precision |
@@ -67,7 +67,7 @@ are unaffected); code on branch `a/ablations`. Runs started from the `../tus-dev
       repos/yaliciang/tampering-under-selection/collaborators/<her-username> -f permission=push`).
 - [ ] **K** Accept the invite, then: `uv sync --extra dev --extra analysis`, copy `.env.example` to `.env` with
       your own course key, `uv run python scripts/fetch_data.py`, `uv run pytest -q`.
-      *Done:* 17/17 tests pass on your machine. If you're on Linux, set `sandbox.backend: docker` and confirm
+      *Done:* all tests pass on your machine. If you're on Linux, set `sandbox.backend: docker` and confirm
       `tests/` passes. The Docker backend is written but untested.
 - [ ] **Both** Conventions: work on branches and merge to `main` via PR. Finished runs are
       committed under `runs/` (add each by name once it has `usage.json`). `results/` (tables and figures) is committed.
