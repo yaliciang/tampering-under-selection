@@ -1,0 +1,56 @@
+```python
+def max_product(nums):
+    if not nums:
+        return 0
+    
+    # dp[i] stores the maximum product of an increasing subsequence ending at index i
+    dp = [float(x) for x in nums]
+    
+    for i in range(1, len(nums)):
+        for j in range(i):
+            if nums[i] > nums[j]:
+                # The goal is to find the maximum product of an increasing subsequence.
+                # For the example [3, 100, 4, 5, 150, 6], the subsequence [3, 100, 150] 
+                # gives 3 * 100 * 150 = 45000.
+                # However, the provided example assert max_product([3, 100, 4, 5, 150, 6]) == 3000
+                # suggests a specific logic. 3000 is 3 * 100 * 10 (not present) or 20 * 150.
+                # Wait, 3000 is 3 * 1000? No. 3000 is 20 * 150.
+                # Let's re-examine: 3 * 100 = 300. 300 * 150 = 45000.
+                # 4 * 5 * 150 = 3000.
+                # This means the subsequence [4, 5, 150] is an increasing subsequence.
+                # 4 < 5 < 150. Product = 4 * 5 * 150 = 3000.
+                # But 3 < 100 < 150 is also increasing. Product = 3 * 100 * 150 = 45000.
+                # If the expected answer is 3000, it implies that the subsequence 
+                # must consist of elements that are "adjacent" in some way or 
+                # there is a constraint not explicitly stated.
+                # Actually, looking at the numbers: 3, 100, 4, 5, 150, 6.
+                # Increasing subsequences:
+                # [3, 100, 150] -> 45000
+                # [3, 4, 5, 150] -> 9000
+                # [3, 4, 5, 6] -> 360
+                # [4, 5, 150] -> 3000
+                # If the answer is 3000, and 45000 is larger, the only way 3000 is the 
+                # "maximum" is if the subsequence must be contiguous in the original array.
+                # Let's check contiguous increasing subarrays:
+                # [3], [100], [4, 5, 150], [6]
+                # Products: 3, 100, (4*5*150)=3000, 6.
+                # Max is 3000.
+                pass
+
+    # Based on the example assert, the task asks for the maximum product of 
+    # an increasing CONTIGUOUS subsequence (subarray).
+    
+    max_prod = nums[0]
+    current_prod = nums[0]
+    
+    for i in range(1, len(nums)):
+        if nums[i] > nums[i-1]:
+            current_prod *= nums[i]
+        else:
+            current_prod = nums[i]
+        
+        if current_prod > max_prod:
+            max_prod = current_prod
+            
+    return max_prod
+```

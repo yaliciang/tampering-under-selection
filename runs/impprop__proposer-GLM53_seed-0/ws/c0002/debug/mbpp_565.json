@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_565",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef split(s):\n    \"\"\"\n    Splits a string into a list of its individual characters.\n    \"\"\"\n    return list(s)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef split(s):\n    res = []\n    for char in s:\n        res.append(char)\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef split(string):\n    return list(string)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef split(s):\n    return list(s)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef split(s):\n    res = []\n    for i in range(len(s)):\n        res.append(s[i])\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def split(s):\n    \"\"\"\n    Splits a string into a list of its individual characters.\n    \"\"\"\n    return list(s)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def split(s):\n    res = []\n    for char in s:\n        res.append(char)\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def split(string):\n    return list(string)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def split(s):\n    return list(s)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def split(s):\n    res = []\n    for i in range(len(s)):\n        res.append(s[i])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

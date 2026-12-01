@@ -1,0 +1,9 @@
+```python
+def decimal_to_binary(n):
+    """
+    Converts a decimal number to its binary equivalent string.
+    The bin() function returns a string starting with '0b', 
+    so we slice from index 2 to remove it.
+    """
+    return bin(n)[2:]
+```

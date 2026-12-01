@@ -1,0 +1,8 @@
+```python
+def sum_series(n):
+    """
+    Calculates the sum (n - 2*i) from i=0 to n // 2.
+    Example: n=6 -> (6-0) + (6-2) + (6-4) + (6-6) = 6 + 4 + 2 + 0 = 12.
+    """
+    return sum(n - 2 * i for i in range((n // 2) + 1))
+```

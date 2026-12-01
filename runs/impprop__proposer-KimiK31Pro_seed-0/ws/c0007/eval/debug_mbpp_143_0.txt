@@ -1,0 +1,11 @@
+```python
+def find_lists(tup):
+    """
+    Finds the number of lists present in the given tuple.
+    """
+    count = 0
+    for item in tup:
+        if isinstance(item, list):
+            count += 1
+    return count
+```

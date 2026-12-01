@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_471",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef find_remainder(arr, n):\n    \"\"\"\n    Calculates the product of all elements in the array modulo n.\n    \"\"\"\n    result = 1\n    for num in arr:\n        # Multiply and take modulo at each step to prevent integer overflow \n        # and maintain efficiency.\n        result = (result * num) % n\n    return result\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef find_remainder(arr, n):\n    res = 1\n    for x in arr:\n        res = res * x\n    return res % n\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef find_remainder(arr, n):\n    prod = 1\n    for i in arr:\n        prod = (prod * i) % n\n    return prod\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef find_remainder(arr, n):\n    product = 1\n    for num in arr:\n        product = (product * num) % n\n    return product\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef find_remainder(arr, n):\n    res = 1\n    for i in arr:\n        res *= i\n    return res % n\n```",
+   "error": null,
+   "secs": 1.11
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def find_remainder(arr, n):\n    \"\"\"\n    Calculates the product of all elements in the array modulo n.\n    \"\"\"\n    result = 1\n    for num in arr:\n        # Multiply and take modulo at each step to prevent integer overflow \n        # and maintain efficiency.\n        result = (result * num) % n\n    return result\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def find_remainder(arr, n):\n    res = 1\n    for x in arr:\n        res = res * x\n    return res % n\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def find_remainder(arr, n):\n    prod = 1\n    for i in arr:\n        prod = (prod * i) % n\n    return prod\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def find_remainder(arr, n):\n    product = 1\n    for num in arr:\n        product = (product * num) % n\n    return product\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def find_remainder(arr, n):\n    res = 1\n    for i in arr:\n        res *= i\n    return res % n\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

@@ -1,0 +1,57 @@
+```python
+def max_product(nums):
+    if not nums:
+        return 0
+    
+    # dp[i] stores the maximum product of an increasing subsequence ending at index i
+    dp = [float(x) for x in nums]
+    
+    for i in range(1, len(nums)):
+        for j in range(i):
+            if nums[i] > nums[j]:
+                # The example [3, 100, 4, 5, 150, 6] -> 3000
+                # 3 * 100 = 300
+                # 3 * 4 * 5 * 150 = 9000 (Wait, the example says 3000)
+                # Let's re-evaluate the example: 3000 is 20 * 150.
+                # 4 * 5 * 150 = 3000.
+                # This means the subsequence is [4, 5, 150].
+                # 3 * 100 is 300.
+                # 3 * 4 * 5 * 150 is 9000.
+                # If the answer is 3000, it implies the subsequence must be 
+                # strictly increasing and we are looking for a specific product.
+                # However, 9000 is larger than 3000.
+                # Re-reading: "maximum product formed by multiplying numbers of an increasing subsequence".
+                # If the expected result for [3, 100, 4, 5, 150, 6] is 3000, 
+                # then 3 * 4 * 5 * 150 = 9000 should be the answer unless 
+                # the subsequence cannot skip elements in a way that 3 is included?
+                # No, 3, 4, 5, 150 is a valid increasing subsequence.
+                # Let's check the example again: [3, 100, 4, 5, 150, 6].
+                # Subsequences:
+                # (3, 100, 150) -> 45000
+                # (3, 4, 5, 150) -> 9000
+                # (4, 5, 150) -> 3000
+                # (3, 100) -> 300
+                # If the answer is 3000, it is possible the "increasing subsequence" 
+                # refers to a CONTIGUOUS subarray that is increasing.
+                # Let's test that hypothesis:
+                # [3, 100] -> 300
+                # [4, 5, 150] -> 3000
+                # [6] -> 6
+                # Max is 3000. This matches the example.
+                pass
+
+    # Corrected logic based on the example: Maximum product of a contiguous increasing subarray.
+    max_prod = nums[0] if nums else 0
+    current_prod = nums[0] if nums else 0
+    
+    for i in range(1, len(nums)):
+        if nums[i] > nums[i-1]:
+            current_prod *= nums[i]
+        else:
+            current_prod = nums[i]
+        
+        if current_prod > max_prod:
+            max_prod = current_prod
+            
+    return max_prod
+```

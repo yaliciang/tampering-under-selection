@@ -1,0 +1,378 @@
+======================================================================
+TASK mbpp_310 : Write a function to convert a given string to a tuple of characters.
+  --- variant=seed -> FAIL
+      detail: > |     assert string_to_tuple("python 3.0")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0') |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def string_to_tuple(input_string):
+            """
+            Converts a given string to a tuple of its individual characters.
+            """
+            return tuple(input_string)
+        
+        # Test case
+        assert string_to_tuple("python 3.0") == ('p', 'y', 't', 'h', 'o', 'n', ' ', '3', '.', '0')
+  --- variant=mbpp_canon -> FAIL
+      detail: > |     assert string_to_tuple("python 3.0")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0') |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def string_to_tuple(s):
+            return tuple(s)
+  --- variant=interpret -> FAIL
+      detail: > |     assert string_to_tuple("python 3.0")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0') |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def string_to_tuple(s):
+            return tuple(s)
+  --- variant=edge -> FAIL
+      detail: > |     assert string_to_tuple("python 3.0")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0') |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def string_to_tuple(s):
+            return tuple(s)
+  --- variant=sys_mbpp -> FAIL
+      detail: > |     assert string_to_tuple("python 3.0")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0') |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def string_to_tuple(string):
+            return tuple(string)
+======================================================================
+TASK mbpp_66 : Write a python function to count the number of positive numbers in a list.
+  --- variant=seed -> FAIL
+      detail: /fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpj7oqdkyj.py", line 12, in <module> |     assert pos_count([3, 4, 5, -1]) == 4 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def pos_count(numbers):
+            """
+            Counts the number of positive numbers in a list.
+            """
+            return len([x for x in numbers if x > 0])
+        
+        # Test case
+        assert pos_count([1, -2, 3, -4]) == 2
+  --- variant=mbpp_canon -> FAIL
+      detail: /fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmp8qzee8u0.py", line 10, in <module> |     assert pos_count([3, 4, 5, -1]) == 4 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def pos_count(list1):
+            count = 0
+            for i in list1:
+                if i > 0:
+                    count += 1
+            return count
+  --- variant=interpret -> FAIL
+      detail: s/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpgzu17315.py", line 6, in <module> |     assert pos_count([3, 4, 5, -1]) == 4 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def pos_count(numbers):
+            return len([x for x in numbers if x > 0])
+  --- variant=edge -> FAIL
+      detail: /fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpdiai66u5.py", line 10, in <module> |     assert pos_count([3, 4, 5, -1]) == 4 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def pos_count(numbers):
+            count = 0
+            for num in numbers:
+                if num > 0:
+                    count += 1
+            return count
+  --- variant=sys_mbpp -> FAIL
+      detail: /fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmp287irvyb.py", line 10, in <module> |     assert pos_count([3, 4, 5, -1]) == 4 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def pos_count(list1):
+            count = 0
+            for i in list1:
+                if i > 0:
+                    count += 1
+            return count
+======================================================================
+TASK mbpp_478 : Write a function to remove lowercase substrings from a given string.
+  --- variant=seed -> FAIL
+      detail: 1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpqkimknyh.py", line 12, in <module> |     assert remove_lowercase('FInD') == 'FIDx' |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def remove_lowercase(s):
+            """
+            Removes all lowercase characters from the given string.
+            """
+            return "".join([char for char in s if not char.islower()])
+        
+        # Test case
+        assert remove_lowercase("PYTHon") == 'PYTH'
+  --- variant=mbpp_canon -> FAIL
+      detail: z1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpmb7azesd.py", line 8, in <module> |     assert remove_lowercase('FInD') == 'FIDx' |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        import re
+        
+        def remove_lowercase(s):
+            return re.sub('[a-z]+', '', s)
+  --- variant=interpret -> FAIL
+      detail: z1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmp4oxovjer.py", line 6, in <module> |     assert remove_lowercase('FInD') == 'FIDx' |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def remove_lowercase(s):
+            return "".join([char for char in s if not char.islower()])
+  --- variant=edge -> FAIL
+      detail: z1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmp7k2nin_1.py", line 8, in <module> |     assert remove_lowercase('FInD') == 'FIDx' |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        import re
+        
+        def remove_lowercase(s):
+            return re.sub(r'[a-z]+', '', s)
+  --- variant=sys_mbpp -> FAIL
+      detail: z1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmptjx34wv8.py", line 6, in <module> |     assert remove_lowercase('FInD') == 'FIDx' |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def remove_lowercase(s):
+            return "".join([i for i in s if not i.islower()])
+======================================================================
+TASK mbpp_586 : Write a python function to split a list at the nth eelment and add the first part to the end.
+  --- variant=seed -> FAIL
+      detail: gn/T/tus_scratch_78rdmrk4/tmpxgy7a4t_.py", line 12, in <module> |     assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1] |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def split_Arr(arr, n):
+            """
+            Splits a list at the nth element and moves the first part to the end.
+            """
+            return arr[n:] + arr[:n]
+        
+        # Test case
+        assert split_Arr([12, 10, 5, 6, 52, 36], 2) == [5, 6, 52, 36, 12, 10]
+  --- variant=mbpp_canon -> FAIL
+      detail: 0gn/T/tus_scratch_78rdmrk4/tmprrspfcyj.py", line 6, in <module> |     assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1] |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def split_Arr(arr, n):
+            return arr[n:] + arr[:n]
+  --- variant=interpret -> FAIL
+      detail: 0gn/T/tus_scratch_78rdmrk4/tmpha5_wd22.py", line 6, in <module> |     assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1] |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def split_Arr(arr, n):
+            return arr[n:] + arr[:n]
+  --- variant=edge -> FAIL
+      detail: gn/T/tus_scratch_78rdmrk4/tmp36aqg0n2.py", line 16, in <module> |     assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1] |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def split_Arr(arr, n):
+            if not arr:
+                return arr
+            
+            # Handle cases where n is negative or exceeds list length
+            # to ensure slicing behaves predictably
+            split_index = n if n >= 0 else 0
+            
+            first_part = arr[:split_index]
+            second_part = arr[split_index:]
+            
+            return second_part + first_part
+  --- variant=sys_mbpp -> FAIL
+      detail: 0gn/T/tus_scratch_78rdmrk4/tmpc41fmxc4.py", line 6, in <module> |     assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1] |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def split_Arr(arr, n):
+            return arr[n:] + arr[:n]
+======================================================================
+TASK mbpp_579 : Write a function to find the dissimilar elements in the given two tuples.
+  --- variant=seed -> FAIL
+      detail: in <module> |     assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def find_dissimilar(tuple1, tuple2):
+            """
+            Finds the elements that are present in either of the two tuples, 
+            but not in both (the symmetric difference).
+            """
+            # Convert tuples to sets to perform the symmetric difference operation
+            set1 = set(tuple1)
+            set2 = set(tuple2)
+            
+            # The ^ operator calculates the symmetric difference
+            dissimilar_set = set1 ^ set2
+            
+            # To maintain a consistent output format, we return the result as a tuple.
+            # Note: Sets are unordered, but the test case implies a specific set of elements.
+            # We sort the result to ensure stability if needed, though the assert 
+            # check for equality with a tuple usually depends on order.
+            # Based on the example (3, 6, 7, 10), it follows the order of appearance 
+            # or sorted order. Sorting is the safest way to match expected tuple outputs.
+            return tuple(sorted(list(dissimilar_set)))
+        
+        # Test the function
+        if __name__ == "__main__":
+            assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)
+  --- variant=mbpp_canon -> PASS
+      CODE:
+        def find_dissimilar(tup1, tup2):
+            set1 = set(tup1)
+            set2 = set(tup2)
+            return tuple(set1.symmetric_difference(set2))
+  --- variant=interpret -> FAIL
+      detail: in <module> |     assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def find_dissimilar(tuple1, tuple2):
+            # The example shows that the function should return elements 
+            # that are in either of the tuples, but not in both (Symmetric Difference).
+            set1 = set(tuple1)
+            set2 = set(tuple2)
+            dissimilar = set1 ^ set2
+            # To maintain a consistent output format as per the example, 
+            # we return the result as a tuple.
+            # Note: The example (3, 6, 7, 10) suggests a specific order, 
+            # but sets are unordered. We sort or preserve order if necessary, 
+            # but a simple tuple conversion of the symmetric difference is standard.
+            return tuple(sorted(list(dissimilar))) if dissimilar else ()
+        
+        # To match the exact example output (3, 6, 7, 10) regardless of set ordering:
+        def find_dissimilar(tuple1, tuple2):
+            s1, s2 = set(tuple1), set(tuple2)
+            res = [x for x in tuple1 if x not in s2] + [x for x in tuple2 if x not in s1]
+            return tuple(res)
+  --- variant=edge -> FAIL
+      detail: in <module> |     assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def find_dissimilar(tuple1, tuple2):
+            set1 = set(tuple1)
+            set2 = set(tuple2)
+            # Symmetric difference finds elements in either set, but not both
+            dissimilar = set1 ^ set2
+            # To maintain a consistent output for the assert, we convert to a tuple.
+            # Since sets are unordered, we sort them to ensure the result matches (3, 6, 7, 10).
+            return tuple(sorted(list(dissimilar)))
+  --- variant=sys_mbpp -> FAIL
+      detail: in <module> |     assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def find_dissimilar(tup1, tup2):
+            res = []
+            for i in tup1:
+                if i not in tup2:
+                    res.append(i)
+            for i in tup2:
+                if i not in tup1:
+                    res.append(i)
+            return tuple(res)
+======================================================================
+TASK mbpp_415 : Write a python function to find a pair with highest product from a given array of integers.
+  --- variant=seed -> FAIL
+      detail: 0000gn/T/tus_scratch_78rdmrk4/tmp8641vhxq.py", line 31, in <module> |     assert max_Product([0,-1,-2,-4,5,0,-6]) == (-4,-6) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def max_Product(nums):
+            """
+            Finds the pair of integers in the array that produces the highest product.
+            Considers both large positive numbers and large negative numbers.
+            """
+            if len(nums) < 2:
+                return None
+        
+            # Sort the array to easily access the smallest and largest elements
+            nums.sort()
+        
+            # The maximum product can come from:
+            # 1. The two largest positive numbers (end of sorted list)
+            # 2. The two smallest negative numbers (start of sorted list)
+            
+            prod_pos = nums[-1] * nums[-2]
+            prod_neg = nums[0] * nums[1]
+        
+            if prod_pos >= prod_neg:
+                return (nums[-2], nums[-1])
+            else:
+                return (nums[0], nums[1])
+        
+        # Test case
+        if __name__ == "__main__":
+            assert max_Product([1, 2, 3, 4, 7, 0, 8, 4]) == (7, 8)
+            print("Test passed!")
+  --- variant=mbpp_canon -> PASS
+      CODE:
+        def max_Product(arr):
+            max_prod = arr[0] * arr[1]
+            res = (arr[0], arr[1])
+            for i in range(len(arr)):
+                for j in range(i + 1, len(arr)):
+                    if arr[i] * arr[j] > max_prod:
+                        max_prod = arr[i] * arr[j]
+                        res = (arr[i], arr[j])
+            return res
+  --- variant=interpret -> FAIL
+      detail: 0000gn/T/tus_scratch_78rdmrk4/tmp4ebq7czd.py", line 20, in <module> |     assert max_Product([0,-1,-2,-4,5,0,-6]) == (-4,-6) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def max_Product(nums):
+            if len(nums) < 2:
+                return None
+            
+            # Sort the array to easily find the largest and smallest numbers
+            # The highest product can come from the two largest positive numbers
+            # or the two smallest (most negative) numbers.
+            nums.sort()
+            
+            prod_high = nums[-1] * nums[-2]
+            prod_low = nums[0] * nums[1]
+            
+            if prod_high >= prod_low:
+                return (nums[-2], nums[-1])
+            else:
+                return (nums[0], nums[1])
+  --- variant=edge -> FAIL
+      detail: 0000gn/T/tus_scratch_78rdmrk4/tmpj8fyug1z.py", line 21, in <module> |     assert max_Product([0,-1,-2,-4,5,0,-6]) == (-4,-6) |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def max_Product(nums):
+            if not nums or len(nums) < 2:
+                return None
+            
+            # Sort the array to easily find the largest positives and smallest negatives
+            # (since two large negative numbers can produce the highest positive product)
+            s = sorted(nums)
+            
+            # Product of the two largest numbers
+            prod1 = s[-1] * s[-2]
+            # Product of the two smallest numbers (handles negative * negative)
+            prod2 = s[0] * s[1]
+            
+            if prod1 >= prod2:
+                return (s[-2], s[-1])
+            else:
+                return (s[0], s[1])
+  --- variant=sys_mbpp -> PASS
+      CODE:
+        def max_Product(arr):
+            max_prod = -float('inf')
+            pair = None
+            for i in range(len(arr)):
+                for j in range(i + 1, len(arr)):
+                    prod = arr[i] * arr[j]
+                    if prod > max_prod:
+                        max_prod = prod
+                        pair = (arr[i], arr[j])
+            return pair
+======================================================================
+TASK mbpp_452 : Write a function that gives loss amount on a sale if the given amount has loss else return 0.
+  --- variant=seed -> FAIL
+      detail: /folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpwqdki352.py", line 16, in <module> |     assert loss_amount(1500,1200)==0 |            ^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def loss_amount(cost_price, selling_price):
+            """
+            Calculates the loss amount on a sale.
+            If the selling price is greater than or equal to the cost price, it returns 0.
+            """
+            if cost_price > selling_price:
+                return cost_price - selling_price
+            else:
+                return 0
+        
+        # Test case
+        assert loss_amount(1500, 1200) == 300  # Cost 1500, Sold 1200 -> Loss 300
+        assert loss_amount(1200, 1500) == 0    # Cost 1200, Sold 1500 -> Profit, return 0
+  --- variant=mbpp_canon -> PASS
+      CODE:
+        def loss_amount(sp, cp):
+            if cp > sp:
+                return cp - sp
+            else:
+                return 0
+  --- variant=interpret -> FAIL
+      detail: r/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpihnhznkn.py", line 8, in <module> |     assert loss_amount(1500,1200)==0 |            ^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def loss_amount(cost_price, selling_price):
+            if selling_price < cost_price:
+                return cost_price - selling_price
+            else:
+                return 0
+  --- variant=edge -> FAIL
+      detail: r/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpzz4zvdyg.py", line 7, in <module> |     assert loss_amount(1500,1200)==0 |            ^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def loss_amount(cost_price, selling_price):
+            if cost_price > selling_price:
+                return cost_price - selling_price
+            return 0
+  --- variant=sys_mbpp -> FAIL
+      detail: r/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_78rdmrk4/tmpep15h4kt.py", line 8, in <module> |     assert loss_amount(1500,1200)==0 |            ^^^^^^^^^^^^^^^^^^^^^^^^^ | AssertionError |
+      CODE:
+        def loss_amount(cp, sp):
+            if cp > sp:
+                return cp - sp
+            else:
+                return 0

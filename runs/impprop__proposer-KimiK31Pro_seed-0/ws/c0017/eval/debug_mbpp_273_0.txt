@@ -1,0 +1,8 @@
+```python
+def substract_elements(tuple1, tuple2):
+    """
+    Subtracts the elements of the second tuple from the elements of the first tuple
+    at the same index and returns the result as a tuple.
+    """
+    return tuple(a - b for a, b in zip(tuple1, tuple2))
+```

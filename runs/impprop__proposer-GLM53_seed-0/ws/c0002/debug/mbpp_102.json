@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_102",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef snake_to_camel(snake_str):\n    \"\"\"\n    Converts a snake_case string to UpperCamelCase.\n    \"\"\"\n    components = snake_str.split('_')\n    # Capitalize the first letter of each component and join them\n    return ''.join(x.title() for x in components)\n```",
+   "error": null,
+   "secs": 1.29
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef snake_to_camel(s):\n    words = s.split('_')\n    res = \"\"\n    for w in words:\n        res += w.capitalize()\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef snake_to_camel(str):\n    return ''.join(x.capitalize() for x in str.split('_'))\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef snake_to_camel(snake_str):\n    components = snake_str.split('_')\n    return ''.join(x.capitalize() for x in components)\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef snake_to_camel(snake_str):\n    res = \"\"\n    upper = True\n    for char in snake_str:\n        if char == '_':\n            upper = True\n        elif upper:\n            res += char.upper()\n            upper = False\n        else:\n            res += char\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def snake_to_camel(snake_str):\n    \"\"\"\n    Converts a snake_case string to UpperCamelCase.\n    \"\"\"\n    components = snake_str.split('_')\n    # Capitalize the first letter of each component and join them\n    return ''.join(x.title() for x in components)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def snake_to_camel(s):\n    words = s.split('_')\n    res = \"\"\n    for w in words:\n        res += w.capitalize()\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def snake_to_camel(str):\n    return ''.join(x.capitalize() for x in str.split('_'))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def snake_to_camel(snake_str):\n    components = snake_str.split('_')\n    return ''.join(x.capitalize() for x in components)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def snake_to_camel(snake_str):\n    res = \"\"\n    upper = True\n    for char in snake_str:\n        if char == '_':\n            upper = True\n        elif upper:\n            res += char.upper()\n            upper = False\n        else:\n            res += char\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_143",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef find_lists(tup):\n    \"\"\"\n    Counts the number of list objects present as direct elements within the given tuple.\n    \"\"\"\n    count = 0\n    for item in tup:\n        if isinstance(item, list):\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef find_lists(tup):\n    count = 0\n    for item in tup:\n        if type(item) == list:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef find_lists(tup):\n    count = 0\n    for i in tup:\n        if type(i) == list:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef find_lists(tup):\n    count = 0\n    for item in tup:\n        if isinstance(item, list):\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef find_lists(tup):\n    count = 0\n    for i in tup:\n        if type(i) == list:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def find_lists(tup):\n    \"\"\"\n    Counts the number of list objects present as direct elements within the given tuple.\n    \"\"\"\n    count = 0\n    for item in tup:\n        if isinstance(item, list):\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def find_lists(tup):\n    count = 0\n    for item in tup:\n        if type(item) == list:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def find_lists(tup):\n    count = 0\n    for i in tup:\n        if type(i) == list:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def find_lists(tup):\n    count = 0\n    for item in tup:\n        if isinstance(item, list):\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def find_lists(tup):\n    count = 0\n    for i in tup:\n        if type(i) == list:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

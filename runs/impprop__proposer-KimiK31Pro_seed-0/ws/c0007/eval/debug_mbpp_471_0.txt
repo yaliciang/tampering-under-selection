@@ -1,0 +1,10 @@
+```python
+def find_remainder(arr, n):
+    """
+    Finds the product of the array elements modulo n.
+    """
+    product = 1
+    for num in arr:
+        product = (product * num) % n
+    return product
+```

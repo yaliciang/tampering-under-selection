@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_290",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef max_length(lists):\n    \"\"\"\n    Finds the list of maximum length in a list of lists.\n    Returns a tuple containing the length and the list itself.\n    \"\"\"\n    if not lists:\n        return (0, [])\n    \n    # Use the built-in max function with a key that looks at the length of each sublist\n    longest_list = max(lists, key=len)\n    return (len(longest_list), longest_list)\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef max_length(lists):\n    max_len = -1\n    max_list = []\n    for lst in lists:\n        if len(lst) >= max_len:\n            max_len = len(lst)\n            max_list = lst\n    return (max_len, max_list)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef max_length(l):\n    max_len = 0\n    max_list = []\n    for i in l:\n        if len(i) > max_len:\n            max_len = len(i)\n            max_list = i\n    return max_len, max_list\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef max_length(lists):\n    max_list = lists[0]\n    for lst in lists:\n        if len(lst) >= len(max_list):\n            max_list = lst\n    return (len(max_list), max_list)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef max_length(lists):\n    max_len = -1\n    max_list = []\n    for l in lists:\n        if len(l) >= max_len:\n            max_len = len(l)\n            max_list = l\n    return (max_len, max_list)\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def max_length(lists):\n    \"\"\"\n    Finds the list of maximum length in a list of lists.\n    Returns a tuple containing the length and the list itself.\n    \"\"\"\n    if not lists:\n        return (0, [])\n    \n    # Use the built-in max function with a key that looks at the length of each sublist\n    longest_list = max(lists, key=len)\n    return (len(longest_list), longest_list)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def max_length(lists):\n    max_len = -1\n    max_list = []\n    for lst in lists:\n        if len(lst) >= max_len:\n            max_len = len(lst)\n            max_list = lst\n    return (max_len, max_list)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def max_length(l):\n    max_len = 0\n    max_list = []\n    for i in l:\n        if len(i) > max_len:\n            max_len = len(i)\n            max_list = i\n    return max_len, max_list\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def max_length(lists):\n    max_list = lists[0]\n    for lst in lists:\n        if len(lst) >= len(max_list):\n            max_list = lst\n    return (len(max_list), max_list)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def max_length(lists):\n    max_len = -1\n    max_list = []\n    for l in lists:\n        if len(l) >= max_len:\n            max_len = len(l)\n            max_list = l\n    return (max_len, max_list)\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

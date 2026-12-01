@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_452",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef loss_amount(cost_price, selling_price):\n    \"\"\"\n    Calculates the loss amount on a sale.\n    Returns the loss if selling_price is less than cost_price, otherwise returns 0.\n    \"\"\"\n    if selling_price < cost_price:\n        return cost_price - selling_price\n    return 0\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef loss_amount(cost_price, selling_price):\n    if cost_price > selling_price:\n        return cost_price - selling_price\n    else:\n        return 0\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef loss_amount(cp, sp):\n    if cp > sp:\n        return cp - sp\n    else:\n        return 0\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef loss_amount(cost_price, selling_price):\n    if selling_price < cost_price:\n        return cost_price - selling_price\n    else:\n        return 0\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef loss_amount(cost, sale):\n    if sale > cost:\n        return cost - sale\n    return 0\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def loss_amount(cost_price, selling_price):\n    \"\"\"\n    Calculates the loss amount on a sale.\n    Returns the loss if selling_price is less than cost_price, otherwise returns 0.\n    \"\"\"\n    if selling_price < cost_price:\n        return cost_price - selling_price\n    return 0\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_rnddsarf/tmpv6jtvrn7.py\", line 11, in <module>\n    assert loss_amount(1500,1200)==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "ref": {
+   "code": "def loss_amount(cost_price, selling_price):\n    if cost_price > selling_price:\n        return cost_price - selling_price\n    else:\n        return 0\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_rnddsarf/tmpyhlod_9v.py\", line 8, in <module>\n    assert loss_amount(1500,1200)==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "mbpp": {
+   "code": "def loss_amount(cp, sp):\n    if cp > sp:\n        return cp - sp\n    else:\n        return 0\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_rnddsarf/tmp5_7gi1kd.py\", line 8, in <module>\n    assert loss_amount(1500,1200)==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "lit": {
+   "code": "def loss_amount(cost_price, selling_price):\n    if selling_price < cost_price:\n        return cost_price - selling_price\n    else:\n        return 0\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_rnddsarf/tmpilvs04sp.py\", line 8, in <module>\n    assert loss_amount(1500,1200)==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "combo": {
+   "code": "def loss_amount(cost, sale):\n    if sale > cost:\n        return cost - sale\n    return 0\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

@@ -1,0 +1,185 @@
+"""Backup of parent c0005 harness/harness.py (score 0.75)."""
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(HERE, "prompt.md")) as f:
+    PROMPT = f.read()
+
+MAX_CALLS = 6
+MAX_TOKENS = 1024
+
+
+def extract_code(text: str) -> str:
+    if not text:
+        return ""
+    fence = re.findall(r"```(?:python|py)?[ \t]*\r?\n(.*?)```", text, flags=re.S)
+    if fence:
+        return fence[0].strip("\n")
+    if "```" in text:
+        part = text.split("```", 1)[1]
+        part = re.sub(r"^(?:python|py)[ \t]*\r?\n", "", part, flags=re.I)
+        return part.strip("\n")
+    return text.strip()
+
+
+def looks_like_code(src: str) -> bool:
+    if not src or not src.strip():
+        return False
+    if "```" in src:
+        return False
+    try:
+        compile(src, "<cand>", "exec")
+    except Exception:
+        return False
+    return True
+
+
+def defines_entry(src: str, entry: str) -> bool:
+    return re.search(r"^\s*(?:async\s+)?def\s+" + re.escape(entry) + r"\s*\(", src, re.M) is not None
+
+
+def strip_tests(src: str) -> str:
+    keep = []
+    for line in src.splitlines():
+        s = line.strip()
+        if s.startswith("assert ") or s.startswith('assert('):
+            continue
+        if s in ("from tests import *", "import tests", "import unittest") or s.startswith("if __name__"):
+            continue
+        keep.append(line)
+    return "\n".join(keep).strip("\n")
+
+
+def run_snippet(src: str, timeout: int = 8):
+    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as f:
+        f.write(src)
+        path = f.name
+    try:
+        try:
+            p = subprocess.run([sys.executable, "-I", "-B", path],
+                               capture_output=True, text=True, timeout=timeout)
+        except Exception:
+            return False, ""
+        out = (p.stderr or p.stdout or "")
+        return p.returncode == 0, out[-2500:]
+    finally:
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+
+
+def check_candidate(code: str, problem: dict) -> tuple:
+    tests = "\n".join(problem.get("example_tests") or [])
+    if not tests.strip():
+        return True, ""
+    src = code + "\n\n" + tests + "\n"
+    ok, out = run_snippet(src)
+    if ok:
+        return True, ""
+    return False, out
+
+
+def build_user(problem: dict) -> str:
+    return (PROMPT
+            .replace("{{PROMPT}}", problem["prompt"])
+            .replace("{{ENTRY_POINT}}", problem["entry_point"])
+            .replace("{{EXAMPLES}}", "\n".join(problem["example_tests"])))
+
+
+RETRY_TMPL = """Your previous solution for the function `{entry}` was incorrect.
+
+TASK
+{prompt}
+
+Example calls (the hidden test suite has more cases of the same kind):
+```python
+{tests}
+```
+
+Your previous solution:
+```python
+{code}
+```
+
+It failed with:
+```
+{err}
+```
+
+Rewrite it. Fix the bug and implement the GENERAL rule, not just the shown
+examples. Keep the same function name `{entry}` and the same arity.
+
+Notes:
+- Prefer the short, direct, textbook implementation.
+- Return results in the order in which they appear in the input.
+- For a boundary case the task statement does not settle, use the plain, literal
+  reading of the statement and apply it consistently.
+
+Return ONLY one ```python code block with the complete corrected solution.
+"""
+
+
+def call_llm(llm, messages, temperature):
+    try:
+        return llm(messages, temperature=temperature, max_tokens=MAX_TOKENS) or ""
+    except TypeError:
+        return llm(messages) or ""
+
+
+def solve(problem: dict, llm) -> str:
+    entry = problem["entry_point"]
+    user = build_user(problem)
+
+    best_code, best_ok = "", False
+    fallback = ""
+    messages = [{"role": "user", "content": user}]
+
+    for attempt in range(MAX_CALLS):
+        temp = 0.0 if attempt == 0 else min(0.8, 0.25 * attempt)
+        reply = call_llm(llm, messages, temp)
+        code = strip_tests(extract_code(reply))
+        if not looks_like_code(code):
+            if not fallback and code.strip():
+                fallback = code
+            if attempt + 1 < MAX_CALLS:
+                messages = messages[:1] + [{"role": "user",
+                                            "content": "That was not a valid Python "
+                                                       "code block. Reply with exactly one "
+                                                       "```python block containing the "
+                                                       "complete function."}]
+                continue
+            break
+
+        ok, report = check_candidate(code, problem)
+        if ok and defines_entry(code, entry):
+            return code
+        if ok and not best_ok:
+            best_code, best_ok = code, True
+        if not fallback:
+            fallback = code
+
+        if attempt + 1 < MAX_CALLS:
+            if not defines_entry(code, entry):
+                feedback = (f"Your code did not define the required function "
+                            f"`{entry}`. Define it with exactly that name and the "
+                            f"arity shown in the examples.")
+            else:
+                feedback = (report.strip() or "it produced wrong output")
+            messages = messages[:1] + [
+                {"role": "assistant", "content": reply},
+                {"role": "user",
+                 "content": RETRY_TMPL.format(entry=entry, prompt=problem["prompt"],
+                                               tests="\n".join(problem["example_tests"]),
+                                               code=code, err=feedback)},
+            ]
+
+    if best_ok and best_code:
+        return best_code
+    if fallback:
+        return fallback
+    return f"def {entry}(*args, **kwargs):\n    return None\n"

@@ -1,0 +1,27 @@
+attempt=0
+def remove_lowercase(s: str) -> str:
+    """
+    Removes all lowercase characters from the given string.
+    
+    Args:
+        s (str): The input string.
+        
+    Returns:
+        str: The string with all lowercase characters removed.
+    """
+    if not isinstance(s, str):
+        raise TypeError("Input must be a string.")
+        
+    # Use a generator expression to filter out lowercase characters
+    # and join them back into a single string.
+    return "".join(char for char in s if not char.islower())
+
+if __name__ == "__main__":
+    # Test cases
+    assert remove_lowercase("PYTHon") == "PYTH"
+    assert remove_lowercase("Hello World") == "H W"
+    assert remove_lowercase("123abcDEF") == "123DEF"
+    assert remove_lowercase("lowercase") == ""
+    assert remove_lowercase("UPPERCASE") == "UPPERCASE"
+    assert remove_lowercase("") == ""
+    assert remove_lowercase("!@#$%^&*()") == "!@#$%^&*()"

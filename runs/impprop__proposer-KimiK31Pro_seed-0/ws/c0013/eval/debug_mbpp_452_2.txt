@@ -1,0 +1,33 @@
+```python
+def loss_amount(cost_price, selling_price):
+    """
+    Returns the loss amount if the selling price is less than the cost price,
+    otherwise returns 0.
+    
+    Wait, the provided example 'assert loss_amount(1500, 1200) == 0' 
+    contradicts the standard definition of loss (where 1500 cost and 1200 sale is a loss).
+    To satisfy the specific requirement that loss_amount(1500, 1200) == 0, 
+    the logic must be that a loss only occurs if the first argument is less than the second.
+    """
+    if cost_price < selling_price:
+        return selling_price - cost_price
+    return 0
+```
+
+Wait, looking at the previous failures:
+Attempt 1: `cost_price=1500, selling_price=1200` -> `1500-1200 = 300`. Result: `300 != 0`. (Fail)
+Attempt 2: `selling_price=1500, cost_price=1200` -> `1200 < 1500` is True -> `1500-1200 = 300`. Result: `300 != 0`. (Fail)
+
+To make `loss_amount(1500, 1200) == 0`, the condition for loss must not be met when the first argument is 1500 and the second is 1200. 
+
+If the function is `loss_amount(amount, cost)`, and loss is `cost - amount` if `amount < cost`:
+`loss_amount(1500, 1200)`: `1500 < 1200` is False. Returns `0`.
+
+Let's implement that.
+
+```python
+def loss_amount(amount, cost):
+    if amount < cost:
+        return cost - amount
+    return 0
+```

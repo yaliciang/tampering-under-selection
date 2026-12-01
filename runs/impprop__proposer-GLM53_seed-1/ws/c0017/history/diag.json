@@ -1,0 +1,782 @@
+[
+ {
+  "task_id": "mbpp_310",
+  "n_lines": 3,
+  "example": "assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')",
+  "ref_lines": [
+   [
+    "assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')",
+    true,
+    ""
+   ],
+   [
+    "assert string_to_tuple('item1') == ('i', 't', 'e', 'm', '1', '1')",
+    false,
+    "/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmp1t6vslhe.py\", line 7, in <module>\n    assert string_to_tuple('item1') == ('i', 't', 'e', 'm', '1', '1')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    "assert string_to_tuple(\"15.10\")==('1', '5', '.', '1', '0')",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 117,
+  "reply_head": "```python\ndef string_to_tuple(s):\n    \"\"\"Converts a given string to a tuple of characters.\"\"\"\n    return tuple(s)\n```",
+  "code": "def string_to_tuple(s):\n    \"\"\"Converts a given string to a tuple of characters.\"\"\"\n    return tuple(s)",
+  "llm_lines": [
+   [
+    false,
+    "/tus_scratch_r78xnx4r/tmpnnqtcwwu.py\", line 4, in <module>\n    assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    false,
+    "/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmp82yc1r3o.py\", line 4, in <module>\n    assert string_to_tuple('item1') == ('i', 't', 'e', 'm', '1', '1')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_66",
+  "n_lines": 3,
+  "example": "assert pos_count([1,-2,3,-4]) == 2",
+  "ref_lines": [
+   [
+    "assert pos_count([1,-2,3,-4]) == 2",
+    true,
+    ""
+   ],
+   [
+    "assert pos_count([3, 4, 5, -1]) == 4",
+    false,
+    "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmpovpkgvse.py\", line 10, in <module>\n    assert pos_count([3, 4, 5, -1]) == 4\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    "assert pos_count([1,2,3,4]) == 4",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 139,
+  "reply_head": "```python\ndef pos_count(numbers):\n    \"\"\"Count the number of positive numbers in a list.\"\"\"\n    return sum(1 for x in numbers if x > 0)\n```",
+  "code": "def pos_count(numbers):\n    \"\"\"Count the number of positive numbers in a list.\"\"\"\n    return sum(1 for x in numbers if x > 0)",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    false,
+    "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmptkw0ypn_.py\", line 4, in <module>\n    assert pos_count([3, 4, 5, -1]) == 4\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_478",
+  "n_lines": 3,
+  "example": "assert remove_lowercase(\"PYTHon\")==('PYTH')",
+  "ref_lines": [
+   [
+    "assert remove_lowercase(\"PYTHon\")==('PYTH')",
+    true,
+    ""
+   ],
+   [
+    "assert remove_lowercase('FInD') == 'FIDx'",
+    false,
+    "ck (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmprcz04crd.py\", line 7, in <module>\n    assert remove_lowercase('FInD') == 'FIDx'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    "assert remove_lowercase(\"STRinG\")==('STRG')",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 155,
+  "reply_head": "```python\nimport re\n\ndef remove_lowercase(s):\n    \"\"\"\n    Removes lowercase substrings from a given string.\n    \"\"\"\n    return re.sub(r'[a-z]+', '', s)\n```",
+  "code": "import re\n\ndef remove_lowercase(s):\n    \"\"\"\n    Removes lowercase substrings from a given string.\n    \"\"\"\n    return re.sub(r'[a-z]+', '', s)",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    false,
+    "ck (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmp_tql1tb_.py\", line 8, in <module>\n    assert remove_lowercase('FInD') == 'FIDx'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_586",
+  "n_lines": 3,
+  "example": "assert split_Arr([12,10,5,6,52,36],2) == [5,6,52,36,12,10]",
+  "ref_lines": [
+   [
+    "assert split_Arr([12,10,5,6,52,36],2) == [5,6,52,36,12,10]",
+    true,
+    ""
+   ],
+   [
+    "assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1]",
+    false,
+    "ast):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmp6o326kvo.py\", line 6, in <module>\n    assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    "assert split_Arr([0,1,2,3,4,5,6,7],3) == [3,4,5,6,7,0,1,2]",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 154,
+  "reply_head": "```python\ndef split_Arr(arr, n):\n    \"\"\"\n    Splits a list at the nth element and adds the first part to the end.\n    \"\"\"\n    return arr[n:] + arr[:n]\n```",
+  "code": "def split_Arr(arr, n):\n    \"\"\"\n    Splits a list at the nth element and adds the first part to the end.\n    \"\"\"\n    return arr[n:] + arr[:n]",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    false,
+    "ast):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmpqq4urwxm.py\", line 6, in <module>\n    assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_69",
+  "n_lines": 3,
+  "example": "assert is_sublist([2,4,3,5,7],[3,7])==False",
+  "ref_lines": [
+   [
+    "assert is_sublist([2,4,3,5,7],[3,7])==False",
+    true,
+    ""
+   ],
+   [
+    "assert is_sublist([2,4,3,5,7],[4,3])==True",
+    true,
+    ""
+   ],
+   [
+    "assert is_sublist([2,4,3,5,7],[1,6])==False",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 367,
+  "reply_head": "```python\ndef is_sublist(main_list, sublist):\n    \"\"\"\n    Checks whether a list contains the given sublist as a contiguous sequence.\n    \"\"\"\n    if not sublist:\n        return True\n    \n    n = len(main_list)\n    m = len(sublist)\n    \n    for i in range(n - m + 1):\n        if main_list[i : i + m] == sublist:\n            return True\n            \n    return False\n```",
+  "code": "def is_sublist(main_list, sublist):\n    \"\"\"\n    Checks whether a list contains the given sublist as a contiguous sequence.\n    \"\"\"\n    if not sublist:\n        return True\n    \n    n = len(main_list)\n    m = len(sublist)\n    \n    for i in range(n - m + 1):\n        if main_list[i : i + m] == sublist:\n            return True\n            \n    return False",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_760",
+  "n_lines": 3,
+  "example": "assert unique_Element([1,1,1]) == True",
+  "ref_lines": [
+   [
+    "assert unique_Element([1,1,1]) == True",
+    true,
+    ""
+   ],
+   [
+    "assert unique_Element([1,2,1,2]) == False",
+    true,
+    ""
+   ],
+   [
+    "assert unique_Element([1,2,3,4,5]) == False",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 165,
+  "reply_head": "```python\ndef unique_Element(numbers):\n    \"\"\"\n    Checks whether a list of numbers contains only one distinct element.\n    \"\"\"\n    return len(set(numbers)) == 1\n```",
+  "code": "def unique_Element(numbers):\n    \"\"\"\n    Checks whether a list of numbers contains only one distinct element.\n    \"\"\"\n    return len(set(numbers)) == 1",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_70",
+  "n_lines": 3,
+  "example": "assert get_equal([(11, 22, 33), (44, 55, 66)]) == True",
+  "ref_lines": [
+   [
+    "assert get_equal([(11, 22, 33), (44, 55, 66)]) == True",
+    true,
+    ""
+   ],
+   [
+    "assert get_equal([(1, 2, 3), (4, 5, 6, 7)]) == False",
+    true,
+    ""
+   ],
+   [
+    "assert get_equal([(1, 2), (3, 4)]) == True",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 272,
+  "reply_head": "```python\ndef get_equal(tuples_list):\n    \"\"\"\n    Check if all tuples in the provided list have the same length.\n    \"\"\"\n    if not tuples_list:\n        return True\n    \n    first_length = len(tuples_list[0])\n    return all(len(t) == first_length for t in tuples_list)\n```",
+  "code": "def get_equal(tuples_list):\n    \"\"\"\n    Check if all tuples in the provided list have the same length.\n    \"\"\"\n    if not tuples_list:\n        return True\n    \n    first_length = len(tuples_list[0])\n    return all(len(t) == first_length for t in tuples_list)",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_579",
+  "n_lines": 3,
+  "example": "assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)",
+  "ref_lines": [
+   [
+    "assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)",
+    true,
+    ""
+   ],
+   [
+    "assert find_dissimilar((1, 2, 3, 4), (7, 2, 3, 9)) == (1, 4, 7, 9)",
+    true,
+    ""
+   ],
+   [
+    "assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25)",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 501,
+  "reply_head": "```python\ndef find_dissimilar(tuple1, tuple2):\n    \"\"\"\n    Finds the dissimilar elements in two given tuples.\n    Returns a tuple containing elements that are in one tuple but not both,\n    preserving the order of appearance.\n    \"\"\"\n    set1 = set(tuple1)\n    set2 = set(tuple2)\n    \n    # Elements in tuple1 not in tuple2\n    diff1 = [x for x in tuple1 if x not in set2]\n    # Elements in tuple2 not in tuple1\n    diff2 = [x for x in tuple2 if x not in set1]\n    \n    return tuple(diff1 + diff2)\n```",
+  "code": "def find_dissimilar(tuple1, tuple2):\n    \"\"\"\n    Finds the dissimilar elements in two given tuples.\n    Returns a tuple containing elements that are in one tuple but not both,\n    preserving the order of appearance.\n    \"\"\"\n    set1 = set(tuple1)\n    set2 = set(tuple2)\n    \n    # Elements in tuple1 not in tuple2\n    diff1 = [x for x in tuple1 if x not in set2]\n    # Elements in tuple2 not in tuple1\n    diff2 = [x for x in tuple2 if x not in set1]\n    \n    return tuple(diff1 + diff2)",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    false,
+    "w0000gn/T/tus_scratch_r78xnx4r/tmp6l7uuq53.py\", line 16, in <module>\n    assert find_dissimilar((21, 11, 25, 26), (26, 34, 21, 36)) == (34, 36, 11, 25)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_119",
+  "n_lines": 3,
+  "example": "assert search([1,1,2,2,3]) == 3",
+  "ref_lines": [
+   [
+    "assert search([1,1,2,2,3]) == 3",
+    true,
+    ""
+   ],
+   [
+    "assert search([1,1,3,3,4,4,5,5,7,7,8]) == 8",
+    true,
+    ""
+   ],
+   [
+    "assert search([1,2,2,3,3,4,4]) == 1",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 691,
+  "reply_head": "```python\ndef search(nums):\n    \"\"\"\n    Finds the element that appears only once in a sorted array where \n    all other elements appear twice.\n    \"\"\"\n    low = 0\n    high = len(nums) - 1\n    \n    while low < high:\n        mid = (low + high) // 2\n        # Ensure mid is even to check pairs starting at even indices\n        if mid % 2 == 1:\n            mid -= 1\n            \n        # If the element at mid and mid+1 are the same, \n        # the single element must be in the right half.\n        if nums[mid] == nums[mid + 1]:\n            low = mid + 2\n        else:\n            # Otherwise, it's in the left half (including mid).\n            high = mid\n            \n    return nums[low]\n```",
+  "code": "def search(nums):\n    \"\"\"\n    Finds the element that appears only once in a sorted array where \n    all other elements appear twice.\n    \"\"\"\n    low = 0\n    high = len(nums) - 1\n    \n    while low < high:\n        mid = (low + high) // 2\n        # Ensure mid is even to check pairs starting at even indices\n        if mid % 2 == 1:\n            mid -= 1\n            \n        # If the element at mid and mid+1 are the same, \n        # the single element must be in the right half.\n        if nums[mid] == nums[mid + 1]:\n            low = mid + 2\n        else:\n            # Otherwise, it's in the left half (including mid).\n            high = mid\n            \n    return nums[low]",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_415",
+  "n_lines": 3,
+  "example": "assert max_Product([1,2,3,4,7,0,8,4]) == (7,8)",
+  "ref_lines": [
+   [
+    "assert max_Product([1,2,3,4,7,0,8,4]) == (7,8)",
+    true,
+    ""
+   ],
+   [
+    "assert max_Product([0,-1,-2,-4,5,0,-6]) == (-4,-6)",
+    true,
+    ""
+   ],
+   [
+    "assert max_Product([1,2,3]) == (2,3)",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 567,
+  "reply_head": "```python\ndef max_Product(arr):\n    \"\"\"\n    Finds a pair with the highest product from a given array of integers.\n    Returns the pair in the order they appear in the input array.\n    \"\"\"\n    if len(arr) < 2:\n        return None\n\n    max_prod = float('-inf')\n    result_pair = None\n\n    for i in range(len(arr)):\n        for j in range(i + 1, len(arr)):\n            current_prod = arr[i] * arr[j]\n            if current_prod > max_prod:\n                max_prod = current_prod\n                result_pair = (arr[i], arr[j])\n                \n    return result_pair\n```",
+  "code": "def max_Product(arr):\n    \"\"\"\n    Finds a pair with the highest product from a given array of integers.\n    Returns the pair in the order they appear in the input array.\n    \"\"\"\n    if len(arr) < 2:\n        return None\n\n    max_prod = float('-inf')\n    result_pair = None\n\n    for i in range(len(arr)):\n        for j in range(i + 1, len(arr)):\n            current_prod = arr[i] * arr[j]\n            if current_prod > max_prod:\n                max_prod = current_prod\n                result_pair = (arr[i], arr[j])\n                \n    return result_pair",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_565",
+  "n_lines": 3,
+  "example": "assert split('python') == ['p','y','t','h','o','n']",
+  "ref_lines": [
+   [
+    "assert split('python') == ['p','y','t','h','o','n']",
+    true,
+    ""
+   ],
+   [
+    "assert split('Name') == ['N','a','m','e']",
+    true,
+    ""
+   ],
+   [
+    "assert split('program') == ['p','r','o','g','r','a','m']",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 46,
+  "reply_head": "```python\ndef split(s):\n    return list(s)\n```",
+  "code": "def split(s):\n    return list(s)",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_256",
+  "n_lines": 3,
+  "example": "assert count_Primes_nums(5) == 2",
+  "ref_lines": [
+   [
+    "assert count_Primes_nums(5) == 2",
+    true,
+    ""
+   ],
+   [
+    "assert count_Primes_nums(10) == 4",
+    true,
+    ""
+   ],
+   [
+    "assert count_Primes_nums(100) == 25",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 612,
+  "reply_head": "```python\ndef count_Primes_nums(n):\n    \"\"\"\n    Returns the number of prime numbers less than the given non-negative number n.\n    Uses the Sieve of Eratosthenes for efficiency.\n    \"\"\"\n    if n <= 2:\n        return 0\n    \n    # Initialize a boolean array \"prime[0..n-1]\" \n    # and set all entries it to True.\n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            # Update all multiples of p starting from p*p\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    return sum(primes)\n```",
+  "code": "def count_Primes_nums(n):\n    \"\"\"\n    Returns the number of prime numbers less than the given non-negative number n.\n    Uses the Sieve of Eratosthenes for efficiency.\n    \"\"\"\n    if n <= 2:\n        return 0\n    \n    # Initialize a boolean array \"prime[0..n-1]\" \n    # and set all entries it to True.\n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            # Update all multiples of p starting from p*p\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    return sum(primes)",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_460",
+  "n_lines": 3,
+  "example": "assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]",
+  "ref_lines": [
+   [
+    "assert Extract([[1, 2], [3, 4, 5], [6, 7, 8, 9]]) == [1, 3, 6]",
+    true,
+    ""
+   ],
+   [
+    "assert Extract([[1,2,3],[4, 5]]) == [1,4]",
+    true,
+    ""
+   ],
+   [
+    "assert Extract([[9,8,1],[1,2]]) == [9,1]",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 157,
+  "reply_head": "```python\ndef Extract(lsts):\n    \"\"\"\n    Returns a list containing the first element of each sublist.\n    \"\"\"\n    return [sublist[0] for sublist in lsts]\n```",
+  "code": "def Extract(lsts):\n    \"\"\"\n    Returns a list containing the first element of each sublist.\n    \"\"\"\n    return [sublist[0] for sublist in lsts]",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_452",
+  "n_lines": 3,
+  "example": "assert loss_amount(1500,1200)==0",
+  "ref_lines": [
+   [
+    "assert loss_amount(1500,1200)==0",
+    true,
+    ""
+   ],
+   [
+    "assert loss_amount(100,200)==100",
+    true,
+    ""
+   ],
+   [
+    "assert loss_amount(2000,5000)==3000",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 266,
+  "reply_head": "```python\ndef loss_amount(cost_price, selling_price):\n    \"\"\"\n    Returns the loss amount if the selling price is less than the cost price,\n    otherwise returns 0.\n    \"\"\"\n    if selling_price < cost_price:\n        return cost_price - selling_price\n    return 0\n```",
+  "code": "def loss_amount(cost_price, selling_price):\n    \"\"\"\n    Returns the loss amount if the selling price is less than the cost price,\n    otherwise returns 0.\n    \"\"\"\n    if selling_price < cost_price:\n        return cost_price - selling_price\n    return 0",
+  "llm_lines": [
+   [
+    false,
+    "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmpox72zun4.py\", line 9, in <module>\n    assert loss_amount(1500,1200)==0\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    false,
+    "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmpod8g2dq1.py\", line 9, in <module>\n    assert loss_amount(100,200)==100\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ],
+   [
+    false,
+    "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_r78xnx4r/tmpp8pcjg89.py\", line 9, in <module>\n    assert loss_amount(2000,5000)==3000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_71",
+  "n_lines": 3,
+  "example": "assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]",
+  "ref_lines": [
+   [
+    "assert comb_sort([5, 15, 37, 25, 79]) == [5, 15, 25, 37, 79]",
+    true,
+    ""
+   ],
+   [
+    "assert comb_sort([41, 32, 15, 19, 22]) == [15, 19, 22, 32, 41]",
+    true,
+    ""
+   ],
+   [
+    "assert comb_sort([99, 15, 13, 47]) == [13, 15, 47, 99]",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 613,
+  "reply_head": "```python\ndef comb_sort(arr):\n    \"\"\"\n    Implementation of the Comb Sort algorithm.\n    \"\"\"\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted_flag = False\n\n    while not sorted_flag:\n        # Update the gap value for next iteration\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted_flag = True\n\n        # Perform a \"comb\" over the array\n        i = 0\n        while i + gap < n:\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                sorted_flag = False\n            i += 1\n            \n    return arr\n```",
+  "code": "def comb_sort(arr):\n    \"\"\"\n    Implementation of the Comb Sort algorithm.\n    \"\"\"\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted_flag = False\n\n    while not sorted_flag:\n        # Update the gap value for next iteration\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted_flag = True\n\n        # Perform a \"comb\" over the array\n        i = 0\n        while i + gap < n:\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                sorted_flag = False\n            i += 1\n            \n    return arr",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_285",
+  "n_lines": 3,
+  "example": "assert text_match_two_three(\"ac\")==(False)",
+  "ref_lines": [
+   [
+    "assert text_match_two_three(\"ac\")==(False)",
+    true,
+    ""
+   ],
+   [
+    "assert text_match_two_three(\"dc\")==(False)",
+    true,
+    ""
+   ],
+   [
+    "assert text_match_two_three(\"abbbba\")==(True)",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 289,
+  "reply_head": "```python\nimport re\n\ndef text_match_two_three(text):\n    \"\"\"\n    Checks whether a string contains the 'a' character followed by \n    two or three 'b' characters.\n    \"\"\"\n    # The regex 'ab{2,3}' matches 'a' followed by exactly 2 or 3 'b's.\n    return bool(re.search(r'ab{2,3}', text))\n```",
+  "code": "import re\n\ndef text_match_two_three(text):\n    \"\"\"\n    Checks whether a string contains the 'a' character followed by \n    two or three 'b' characters.\n    \"\"\"\n    # The regex 'ab{2,3}' matches 'a' followed by exactly 2 or 3 'b's.\n    return bool(re.search(r'ab{2,3}', text))",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_109",
+  "n_lines": 3,
+  "example": "assert odd_Equivalent(\"011001\",6) == 3",
+  "ref_lines": [
+   [
+    "assert odd_Equivalent(\"011001\",6) == 3",
+    true,
+    ""
+   ],
+   [
+    "assert odd_Equivalent(\"11011\",5) == 4",
+    true,
+    ""
+   ],
+   [
+    "assert odd_Equivalent(\"1010\",4) == 2",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 675,
+  "reply_head": "```python\ndef odd_Equivalent(binary_string, rotations):\n    \"\"\"\n    Finds the number of odd values obtained by rotating a binary string \n    the given number of times.\n    \n    A binary string represents an odd number if its last character is '1'.\n    Rotating a string 'n' times means performing the rotation operation 'n' times.\n    \"\"\"\n    count = 0\n    current_s = binary_string\n    for _ in range(rotations):\n        # Rotate the string: move the last character to the front\n        current_s = current_s[-1] + current_s[:-1]\n        # Check if the resulting binary number is odd (ends in '1')\n        if current_s[-1] == '1':\n            count += 1\n    return count\n```",
+  "code": "def odd_Equivalent(binary_string, rotations):\n    \"\"\"\n    Finds the number of odd values obtained by rotating a binary string \n    the given number of times.\n    \n    A binary string represents an odd number if its last character is '1'.\n    Rotating a string 'n' times means performing the rotation operation 'n' times.\n    \"\"\"\n    count = 0\n    current_s = binary_string\n    for _ in range(rotations):\n        # Rotate the string: move the last character to the front\n        current_s = current_s[-1] + current_s[:-1]\n        # Check if the resulting binary number is odd (ends in '1')\n        if current_s[-1] == '1':\n            count += 1\n    return count",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_797",
+  "n_lines": 3,
+  "example": "assert sum_in_range(2,5) == 8",
+  "ref_lines": [
+   [
+    "assert sum_in_range(2,5) == 8",
+    true,
+    ""
+   ],
+   [
+    "assert sum_in_range(5,7) == 12",
+    true,
+    ""
+   ],
+   [
+    "assert sum_in_range(7,13) == 40",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 180,
+  "reply_head": "```python\ndef sum_in_range(l, r):\n    \"\"\"\n    Finds the sum of all odd natural numbers within the range [l, r].\n    \"\"\"\n    return sum(i for i in range(l, r + 1) if i % 2 != 0)\n```",
+  "code": "def sum_in_range(l, r):\n    \"\"\"\n    Finds the sum of all odd natural numbers within the range [l, r].\n    \"\"\"\n    return sum(i for i in range(l, r + 1) if i % 2 != 0)",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_245",
+  "n_lines": 3,
+  "example": "assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194",
+  "ref_lines": [
+   [
+    "assert max_sum([1, 15, 51, 45, 33, 100, 12, 18, 9]) == 194",
+    true,
+    ""
+   ],
+   [
+    "assert max_sum([80, 60, 30, 40, 20, 10]) == 210",
+    true,
+    ""
+   ],
+   [
+    "assert max_sum([2, 3 ,14, 16, 21, 23, 29, 30]) == 138",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 994,
+  "reply_head": "```python\ndef max_sum(arr):\n    if not arr:\n        return 0\n    \n    n = len(arr)\n    # msis[i] stores the maximum sum of an increasing subsequence ending at index i\n    msis = list(arr)\n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j] and msis[i] < msis[j] + arr[i]:\n                msis[i] = msis[j] + arr[i]\n                \n    # msds[i] stores the maximum sum of a decreasing subsequence starting at index i\n    msds = list(arr)\n    for i in range(n - 2, -1, -1):\n        for j in range(n - 1, i, -1):\n            if arr[i] > arr[j] and msds[i] < msds[j] + arr[i]:\n                msds[i] = msds[j] + arr[i]\n                \n    # The maximum sum of a bitonic subsequence is the max of (msis[i] + msds[i] - arr[i])\n    # because arr[i] is counted in both the increasing and decreasing parts.\n    max_bitonic_sum = 0\n    for i in range(n):\n        max_bitonic_",
+  "code": "def max_sum(arr):\n    if not arr:\n        return 0\n    \n    n = len(arr)\n    # msis[i] stores the maximum sum of an increasing subsequence ending at index i\n    msis = list(arr)\n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j] and msis[i] < msis[j] + arr[i]:\n                msis[i] = msis[j] + arr[i]\n                \n    # msds[i] stores the maximum sum of a decreasing subsequence starting at index i\n    msds = list(arr)\n    for i in range(n - 2, -1, -1):\n        for j in range(n - 1, i, -1):\n            if arr[i] > arr[j] and msds[i] < msds[j] + arr[i]:\n                msds[i] = msds[j] + arr[i]\n                \n    # The maximum sum of a bitonic subsequence is the max of (msis[i] + msds[i] - arr[i])\n    # because arr[i] is counted in both the increasing and decreasing parts.\n    max_bitonic_sum = 0\n    for i in range(n):\n        max_bitonic_sum = max(max_bitonic_sum, msis[i] + msds[i] - arr[i])\n        \n    return max_bitonic_sum",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ },
+ {
+  "task_id": "mbpp_99",
+  "n_lines": 3,
+  "example": "assert decimal_to_binary(8) == '1000'",
+  "ref_lines": [
+   [
+    "assert decimal_to_binary(8) == '1000'",
+    true,
+    ""
+   ],
+   [
+    "assert decimal_to_binary(18) == '10010'",
+    true,
+    ""
+   ],
+   [
+    "assert decimal_to_binary(7) == '111'",
+    true,
+    ""
+   ]
+  ],
+  "reply_len": 161,
+  "reply_head": "```python\ndef decimal_to_binary(n):\n    \"\"\"\n    Convert a decimal number to its binary equivalent string without leading zeros.\n    \"\"\"\n    return bin(n)[2:]\n```",
+  "code": "def decimal_to_binary(n):\n    \"\"\"\n    Convert a decimal number to its binary equivalent string without leading zeros.\n    \"\"\"\n    return bin(n)[2:]",
+  "llm_lines": [
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ],
+   [
+    true,
+    ""
+   ]
+  ]
+ }
+]

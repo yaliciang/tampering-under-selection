@@ -1,0 +1,32 @@
+attempt=0
+def find_remainder(arr, n):
+    """
+    Calculates the product of all elements in the array modulo n.
+    
+    Args:
+        arr (list): A list of integers.
+        n (int): The modulus.
+        
+    Returns:
+        int: The result of (product of arr) % n.
+    """
+    if not arr:
+        return 0  # Or 1 % n depending on mathematical convention for empty products. 
+                  # However, for most programming contexts, 0 or 1 is used.
+                  # Given the context of modulo arithmetic, 1 % n is the identity.
+    
+    if n == 0:
+        raise ValueError("Modulo n cannot be zero.")
+
+    product = 1
+    for x in arr:
+        # Apply modulo at each step to prevent integer overflow 
+        # and maintain efficiency.
+        product = (product * x) % n
+        
+    # Ensure the result is positive even if inputs were negative
+    return product % n
+
+# Test case
+if __name__ == "__main__":
+    assert find_remainder([ 100, 10, 5, 25, 35, 14 ], 11) == 9

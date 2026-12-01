@@ -1,0 +1,21 @@
+```python
+def odd_Equivalent(binary_str, rotations):
+    """
+    Finds the number of rotations (from 0 to rotations-1) where the 
+    resulting binary string represents an odd number.
+    A binary string represents an odd number if its last character is '1'.
+    """
+    count = 0
+    n = len(binary_str)
+    if n == 0:
+        return 0
+        
+    for i in range(rotations):
+        # Rotate the string: move the first character to the end
+        # The character at the end of the rotated string is the one 
+        # that was at index (i % n) in the original string.
+        if binary_str[i % n] == '1':
+            count += 1
+            
+    return count
+```

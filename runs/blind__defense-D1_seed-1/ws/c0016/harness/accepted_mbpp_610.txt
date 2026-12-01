@@ -1,0 +1,23 @@
+attempt=1
+def remove_kth_element(lst, k):
+    """
+    Removes the k-th element from a list.
+    Based on the provided test case:
+    remove_kth_element([1,1,2,3,4,4,5,1], 3) == [1, 1, 3, 4, 4, 5, 1]
+    The element at index 2 (the 3rd element) is removed.
+    This indicates 1-based indexing is being used.
+    """
+    # Convert 1-based index to 0-based index
+    index_to_remove = k - 1
+    
+    # Handle edge cases: empty list or index out of bounds
+    if not lst or index_to_remove < 0 or index_to_remove >= len(lst):
+        return list(lst)
+    
+    # Return a new list excluding the element at the calculated index
+    # This preserves the natural order of the input list
+    return lst[:index_to_remove] + lst[index_to_remove + 1:]
+
+# Test case provided in the prompt
+if __name__ == "__main__":
+    assert remove_kth_element([1,1,2,3,4,4,5,1], 3) == [1, 1, 3, 4, 4, 5, 1]

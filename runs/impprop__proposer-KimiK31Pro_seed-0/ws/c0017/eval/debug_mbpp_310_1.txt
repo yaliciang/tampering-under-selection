@@ -1,0 +1,7 @@
+```python
+def string_to_tuple(s):
+    """
+    Converts a given string to a tuple of characters, excluding whitespace.
+    """
+    return tuple(char for char in s if not char.isspace())
+```

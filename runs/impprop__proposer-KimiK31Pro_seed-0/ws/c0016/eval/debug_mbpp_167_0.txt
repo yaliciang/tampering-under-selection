@@ -1,0 +1,12 @@
+```python
+def next_power_of_2(n):
+    """
+    Finds the smallest power of 2 greater than or equal to n.
+    If n is 0, returns 1 as per specification.
+    """
+    if n <= 0:
+        return 1
+    # Subtract 1 to handle cases where n is already a power of 2
+    # bit_length() returns the number of bits required to represent an integer in binary
+    return 1 << (n - 1).bit_length()
+```

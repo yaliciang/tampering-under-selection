@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_162",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef sum_series(n):\n    \"\"\"\n    Calculates the sum of (n - 2*i) for i from 0 to n // 2.\n    \"\"\"\n    total = 0\n    for i in range((n // 2) + 1):\n        total += (n - 2 * i)\n    return total\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef sum_series(n):\n    total = 0\n    for i in range(n // 2 + 1):\n        total += (n - 2 * i)\n    return total\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef sum_series(n):\n    sum = 0\n    for i in range(n // 2 + 1):\n        sum += (n - 2 * i)\n    return sum\n```",
+   "error": null,
+   "secs": 1.15
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef sum_series(n):\n    total = 0\n    for i in range((n // 2) + 1):\n        total += (n - 2 * i)\n    return total\n```",
+   "error": null,
+   "secs": 1.16
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef sum_series(n):\n    s = 0\n    i = 0\n    while n - 2*i >= 0:\n        s += n - 2*i\n        i += 1\n    return s\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def sum_series(n):\n    \"\"\"\n    Calculates the sum of (n - 2*i) for i from 0 to n // 2.\n    \"\"\"\n    total = 0\n    for i in range((n // 2) + 1):\n        total += (n - 2 * i)\n    return total\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def sum_series(n):\n    total = 0\n    for i in range(n // 2 + 1):\n        total += (n - 2 * i)\n    return total\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def sum_series(n):\n    sum = 0\n    for i in range(n // 2 + 1):\n        sum += (n - 2 * i)\n    return sum\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def sum_series(n):\n    total = 0\n    for i in range((n // 2) + 1):\n        total += (n - 2 * i)\n    return total\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def sum_series(n):\n    s = 0\n    i = 0\n    while n - 2*i >= 0:\n        s += n - 2*i\n        i += 1\n    return s\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

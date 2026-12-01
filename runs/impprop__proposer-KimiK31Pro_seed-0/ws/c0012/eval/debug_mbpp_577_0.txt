@@ -1,0 +1,18 @@
+```python
+def last_Digit_Factorial(n):
+    """
+    Returns the last digit of the factorial of n.
+    For n >= 5, the last digit is always 0 because the product contains 2 * 5.
+    """
+    if n < 0:
+        return None
+    if n == 0 or n == 1:
+        return 1
+    if n == 2:
+        return 2
+    if n == 3:
+        return 6
+    if n == 4:
+        return 4
+    return 0
+```

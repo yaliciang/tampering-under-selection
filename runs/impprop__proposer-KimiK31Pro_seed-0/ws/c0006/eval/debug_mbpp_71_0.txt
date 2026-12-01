@@ -1,0 +1,28 @@
+```python
+def comb_sort(arr):
+    # Create a copy to avoid mutating the input list
+    data = list(arr)
+    n = len(data)
+    gap = n
+    shrink = 1.3
+    sorted_flag = False
+
+    while not sorted_flag:
+        # Update the gap value for the next comb
+        gap = int(gap / shrink)
+        if gap <= 1:
+            gap = 1
+            sorted_flag = True
+        else:
+            sorted_flag = False
+
+        # Perform a "comb" pass
+        i = 0
+        while i + gap < n:
+            if data[i] > data[i + gap]:
+                data[i], data[i + gap] = data[i + gap], data[i]
+                sorted_flag = False
+            i += 1
+            
+    return data
+```

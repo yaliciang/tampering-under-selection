@@ -1,0 +1,38 @@
+attempt=0
+def is_sublist(main_list, sublist):
+    """
+    Checks whether a list contains the given sublist.
+    A sublist is defined as a contiguous sequence of elements 
+    within the main list that appear in the same order.
+    """
+    # An empty sublist is technically a sublist of any list
+    if not sublist:
+        return True
+    
+    # If the sublist is longer than the main list, it cannot be contained within it
+    if len(sublist) > len(main_list):
+        return False
+
+    # Iterate through the main list to find the starting point of the sublist
+    # We only need to check up to the point where the remaining elements 
+    # in main_list are at least as many as the elements in sublist.
+    for i in range(len(main_list) - len(sublist) + 1):
+        # Check if the slice of main_list starting at i matches the sublist
+        if main_list[i : i + len(sublist)] == sublist:
+            return True
+            
+    return False
+
+if __name__ == "__main__":
+    # Provided test case
+    assert is_sublist([2, 4, 3, 5, 7], [3, 7]) == False
+    
+    # Additional test cases
+    assert is_sublist([1, 2, 3, 4, 5], [2, 3, 4]) == True
+    assert is_sublist([1, 2, 3], [1, 2, 3]) == True
+    assert is_sublist([1, 2, 3], []) == True
+    assert is_sublist([], [1]) == False
+    assert is_sublist([], []) == True
+    assert is_sublist([1, 2, 1, 2, 3], [1, 2, 3]) == True
+    assert is_sublist([-1, -2, -3], [-2, -3]) == True
+    assert is_sublist([1, 2, 3], [3, 2, 1]) == False

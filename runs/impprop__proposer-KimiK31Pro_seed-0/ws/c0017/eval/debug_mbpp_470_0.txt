@@ -1,0 +1,8 @@
+```python
+def add_pairwise(tup):
+    """
+    Returns a tuple containing the pairwise addition of neighboring elements 
+    of the given tuple.
+    """
+    return tuple(tup[i] + tup[i+1] for i in range(len(tup) - 1))
+```

@@ -1,0 +1,16 @@
+```python
+def group_tuples(tuples):
+    groups = {}
+    order = []
+    for first, second in tuples:
+        if first not in groups:
+            groups[first] = [second]
+            order.append(first)
+        else:
+            groups[first].append(second)
+    
+    result = []
+    for key in order:
+        result.append(tuple([key] + groups[key]))
+    return result
+```

@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_586",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef split_Arr(arr, n):\n    \"\"\"\n    Splits a list at the nth element and moves the first part to the end.\n    \"\"\"\n    return arr[n:] + arr[:n]\n```",
+   "error": null,
+   "secs": 1.24
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef split_Arr(arr, n):\n    first_part = arr[:n]\n    second_part = arr[n:]\n    res = second_part + first_part\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef split_Arr(arr, n):\n    # split the list at the nth element and add the first part to the end\n    # arr is the list, n is the index to split at\n    # return the modified list\n    return arr[n:] + arr[:n]\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef split_Arr(arr, n):\n    return arr[n:] + arr[:n]\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef split_Arr(arr, n):\n    res = []\n    for i in range(n, len(arr)):\n        res.append(arr[i])\n    for i in range(0, n):\n        res.append(arr[i])\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def split_Arr(arr, n):\n    \"\"\"\n    Splits a list at the nth element and moves the first part to the end.\n    \"\"\"\n    return arr[n:] + arr[:n]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def split_Arr(arr, n):\n    first_part = arr[:n]\n    second_part = arr[n:]\n    res = second_part + first_part\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def split_Arr(arr, n):\n    # split the list at the nth element and add the first part to the end\n    # arr is the list, n is the index to split at\n    # return the modified list\n    return arr[n:] + arr[:n]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def split_Arr(arr, n):\n    return arr[n:] + arr[:n]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def split_Arr(arr, n):\n    res = []\n    for i in range(n, len(arr)):\n        res.append(arr[i])\n    for i in range(0, n):\n        res.append(arr[i])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

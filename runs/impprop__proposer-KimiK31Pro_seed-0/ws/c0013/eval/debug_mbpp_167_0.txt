@@ -1,0 +1,14 @@
+```python
+def next_power_of_2(n):
+    """
+    Returns the smallest power of 2 greater than or equal to n.
+    If n is 0, it returns 1 as per the specification.
+    """
+    if n <= 0:
+        return 1
+    # If n is already a power of 2, (n & (n - 1)) will be 0
+    if n & (n - 1) == 0:
+        return n
+    # Otherwise, find the position of the highest set bit and shift
+    return 1 << n.bit_length()
+```

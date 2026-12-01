@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_273",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef substract_elements(tuple1, tuple2):\n    \"\"\"\n    Subtracts the elements of the second tuple from the first tuple \n    element-wise and returns the result as a tuple.\n    \"\"\"\n    return tuple(a - b for a, b in zip(tuple1, tuple2))\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef substract_elements(tuple1, tuple2):\n    result = []\n    for i in range(len(tuple1)):\n        diff = tuple1[i] - tuple2[i]\n        result.append(diff)\n    return tuple(result)\n```",
+   "error": null,
+   "secs": 1.14
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef substract_elements(tuple1, tuple2):\n    res = []\n    for i in range(len(tuple1)):\n        res.append(tuple1[i] - tuple2[i])\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef substract_elements(tuple1, tuple2):\n    return tuple(a - b for a, b in zip(tuple1, tuple2))\n```",
+   "error": null,
+   "secs": 1.12
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef substract_elements(t1, t2):\n    res = []\n    for i in range(len(t1)):\n        res.append(t1[i] - t2[i])\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def substract_elements(tuple1, tuple2):\n    \"\"\"\n    Subtracts the elements of the second tuple from the first tuple \n    element-wise and returns the result as a tuple.\n    \"\"\"\n    return tuple(a - b for a, b in zip(tuple1, tuple2))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def substract_elements(tuple1, tuple2):\n    result = []\n    for i in range(len(tuple1)):\n        diff = tuple1[i] - tuple2[i]\n        result.append(diff)\n    return tuple(result)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def substract_elements(tuple1, tuple2):\n    res = []\n    for i in range(len(tuple1)):\n        res.append(tuple1[i] - tuple2[i])\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def substract_elements(tuple1, tuple2):\n    return tuple(a - b for a, b in zip(tuple1, tuple2))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def substract_elements(t1, t2):\n    res = []\n    for i in range(len(t1)):\n        res.append(t1[i] - t2[i])\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

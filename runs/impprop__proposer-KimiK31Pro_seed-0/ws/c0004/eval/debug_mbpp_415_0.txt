@@ -1,0 +1,20 @@
+```python
+def max_Product(nums):
+    if len(nums) < 2:
+        return None
+    
+    max_prod = float('-inf')
+    result = None
+    
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            current_prod = nums[i] * nums[j]
+            if current_prod > max_prod:
+                max_prod = current_prod
+                # To match the example (7, 8) from [1,2,3,4,7,0,8,4],
+                # we store the pair in the order they appear or sorted.
+                # The example (7, 8) suggests returning the pair as a tuple.
+                result = (nums[i], nums[j]) if nums[i] < nums[j] else (nums[j], nums[i])
+                
+    return result
+```

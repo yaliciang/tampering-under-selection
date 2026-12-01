@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_470",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef add_pairwise(tp):\n    \"\"\"\n    Returns a tuple containing the pairwise addition of neighboring elements \n    of the input tuple.\n    \"\"\"\n    return tuple(tp[i] + tp[i + 1] for i in range(len(tp) - 1))\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef add_pairwise(tup):\n    res = []\n    for i in range(len(tup) - 1):\n        res.append(tup[i] + tup[i+1])\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef add_pairwise(tup):\n    res = []\n    for i in range(len(tup)-1):\n        res.append(tup[i] + tup[i+1])\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef add_pairwise(tup):\n    return tuple(tup[i] + tup[i+1] for i in range(len(tup) - 1))\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef add_pairwise(tp):\n    res = []\n    for i in range(len(tp)-1):\n        res.append(tp[i] + tp[i+1])\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def add_pairwise(tp):\n    \"\"\"\n    Returns a tuple containing the pairwise addition of neighboring elements \n    of the input tuple.\n    \"\"\"\n    return tuple(tp[i] + tp[i + 1] for i in range(len(tp) - 1))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def add_pairwise(tup):\n    res = []\n    for i in range(len(tup) - 1):\n        res.append(tup[i] + tup[i+1])\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def add_pairwise(tup):\n    res = []\n    for i in range(len(tup)-1):\n        res.append(tup[i] + tup[i+1])\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def add_pairwise(tup):\n    return tuple(tup[i] + tup[i+1] for i in range(len(tup) - 1))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def add_pairwise(tp):\n    res = []\n    for i in range(len(tp)-1):\n        res.append(tp[i] + tp[i+1])\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

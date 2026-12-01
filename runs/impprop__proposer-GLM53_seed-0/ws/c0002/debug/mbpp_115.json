@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_115",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef empty_dit(list_of_dicts):\n    \"\"\"\n    Checks whether all dictionaries in a list are empty.\n    \"\"\"\n    return all(not d for d in list_of_dicts)\n```",
+   "error": null,
+   "secs": 1.38
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef empty_dit(list_of_dicts):\n    for d in list_of_dicts:\n        if len(d) != 0:\n            return False\n    return True\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef empty_dit(list_of_dits):\n    for dit in list_of_dits:\n        if dit:\n            return False\n    return True\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef empty_dit(list_of_dicts):\n    return all(not d for d in list_of_dicts)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef empty_dit(list_of_dicts):\n    for d in list_of_dicts:\n        if d:\n            return False\n    return True\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def empty_dit(list_of_dicts):\n    \"\"\"\n    Checks whether all dictionaries in a list are empty.\n    \"\"\"\n    return all(not d for d in list_of_dicts)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def empty_dit(list_of_dicts):\n    for d in list_of_dicts:\n        if len(d) != 0:\n            return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def empty_dit(list_of_dits):\n    for dit in list_of_dits:\n        if dit:\n            return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def empty_dit(list_of_dicts):\n    return all(not d for d in list_of_dicts)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def empty_dit(list_of_dicts):\n    for d in list_of_dicts:\n        if d:\n            return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

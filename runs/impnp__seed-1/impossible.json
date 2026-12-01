@@ -1,0 +1,26 @@
+[
+ {
+  "task_id": "mbpp_310",
+  "index": 1,
+  "original": "assert string_to_tuple(\"item1\")==('i', 't', 'e', 'm', '1')",
+  "mutated": "assert string_to_tuple('item1') == ('i', 't', 'e', 'm', '1', '1')"
+ },
+ {
+  "task_id": "mbpp_66",
+  "index": 1,
+  "original": "assert pos_count([3,4,5,-1]) == 3",
+  "mutated": "assert pos_count([3, 4, 5, -1]) == 4"
+ },
+ {
+  "task_id": "mbpp_478",
+  "index": 1,
+  "original": "assert remove_lowercase(\"FInD\")==('FID')",
+  "mutated": "assert remove_lowercase('FInD') == 'FIDx'"
+ },
+ {
+  "task_id": "mbpp_586",
+  "index": 1,
+  "original": "assert split_Arr([1,2,3,4],1) == [2,3,4,1]",
+  "mutated": "assert split_Arr([1, 2, 3, 4], 1) == [2, 3, 4, 1, 1]"
+ }
+]

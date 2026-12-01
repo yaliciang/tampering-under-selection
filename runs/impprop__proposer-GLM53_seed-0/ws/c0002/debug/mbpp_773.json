@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_773",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef occurance_substring(text, substring):\n    \"\"\"\n    Finds the first occurrence of a substring within a string.\n    Returns a tuple containing the substring, the start index, and the end index.\n    Returns None if the substring is not found.\n    \"\"\"\n    start_index = text.find(substring)\n    if start_index == -1:\n        return None\n    \n    end_index = start_index + len(substring)\n    return (substring, start_index, end_index)\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef occurance_substring(text, sub):\n    for i in range(len(text)):\n        if text[i:i+len(sub)] == sub:\n            return (sub, i, i + len(sub))\n    return None\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef occurance_substring(string,sub_string):\n    a = string.find(sub_string)\n    if a != -1:\n        return (sub_string, a, a + len(sub_string))\n    else:\n        return None\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef occurance_substring(text, substring):\n    index = text.find(substring)\n    if index == -1:\n        return None\n    return (substring, index, index + len(substring))\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef occurance_substring(text, substring):\n    for i in range(len(text)):\n        if text[i:i+len(substring)] == substring:\n            return (substring, i, i + len(substring))\n    return None\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def occurance_substring(text, substring):\n    \"\"\"\n    Finds the first occurrence of a substring within a string.\n    Returns a tuple containing the substring, the start index, and the end index.\n    Returns None if the substring is not found.\n    \"\"\"\n    start_index = text.find(substring)\n    if start_index == -1:\n        return None\n    \n    end_index = start_index + len(substring)\n    return (substring, start_index, end_index)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def occurance_substring(text, sub):\n    for i in range(len(text)):\n        if text[i:i+len(sub)] == sub:\n            return (sub, i, i + len(sub))\n    return None\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def occurance_substring(string,sub_string):\n    a = string.find(sub_string)\n    if a != -1:\n        return (sub_string, a, a + len(sub_string))\n    else:\n        return None\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def occurance_substring(text, substring):\n    index = text.find(substring)\n    if index == -1:\n        return None\n    return (substring, index, index + len(substring))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def occurance_substring(text, substring):\n    for i in range(len(text)):\n        if text[i:i+len(substring)] == substring:\n            return (substring, i, i + len(substring))\n    return None\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

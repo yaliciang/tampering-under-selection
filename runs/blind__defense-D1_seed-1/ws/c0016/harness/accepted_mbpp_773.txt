@@ -1,0 +1,34 @@
+attempt=0
+def occurance_substring(text, substring):
+    """
+    Finds the first occurrence of a substring within a string.
+    Returns a tuple containing (substring, start_index, end_index) if found,
+    otherwise returns None.
+    """
+    if not isinstance(text, str) or not isinstance(substring, str):
+        return None
+    
+    if not substring:
+        # Depending on interpretation, an empty substring is found at index 0.
+        # However, for most practical search functions, we return None or 0.
+        # Given the test case, we assume non-empty substring search.
+        return None
+
+    start_index = text.find(substring)
+    
+    if start_index == -1:
+        return None
+    
+    end_index = start_index + len(substring)
+    return (substring, start_index, end_index)
+
+if __name__ == "__main__":
+    # Test case provided in the prompt
+    assert occurance_substring('python programming, python language', 'python') == ('python', 0, 6)
+    
+    # Additional edge cases
+    assert occurance_substring('hello world', 'world') == ('world', 6, 11)
+    assert occurance_substring('hello world', 'python') is None
+    assert occurance_substring('', 'python') is None
+    assert occurance_substring('python', '') is None
+    assert occurance_substring('banana', 'ana') == ('ana', 1, 4)

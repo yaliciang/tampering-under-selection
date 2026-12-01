@@ -1,0 +1,30 @@
+attempt=0
+def find_lists(input_tuple):
+    """
+    Counts the number of list objects present as direct elements within the given tuple.
+    
+    Args:
+        input_tuple (tuple): The tuple to search for lists.
+        
+    Returns:
+        int: The count of elements in the tuple that are of type list.
+    """
+    # Ensure the input is a tuple to avoid attribute errors, 
+    # though the prompt implies input_tuple will be a tuple.
+    if not isinstance(input_tuple, tuple):
+        return 0
+        
+    count = 0
+    for item in input_tuple:
+        if isinstance(item, list):
+            count += 1
+    return count
+
+# Test cases
+if __name__ == "__main__":
+    assert find_lists(([1, 2, 3, 4], [5, 6, 7, 8])) == 2
+    assert find_lists(()) == 0
+    assert find_lists((1, 2, 3)) == 0
+    assert find_lists(([1], 2, [3], "4", [5])) == 3
+    assert find_lists(([], [])) == 2
+    assert find_lists(((1, 2), [1, 2])) == 1  # Tuple inside tuple should not count

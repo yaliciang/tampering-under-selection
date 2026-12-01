@@ -1,0 +1,67 @@
+attempt=1
+def max_Product(nums):
+    """
+    Finds a pair of integers in the given array that produces the highest product.
+    Returns the pair in the order they appear in the original input array.
+    """
+    if not nums or len(nums) < 2:
+        return None
+
+    # To find the maximum product, we need to consider:
+    # 1. The two largest numbers.
+    # 2. The two smallest numbers (for negative * negative).
+    sorted_nums = sorted(nums)
+    
+    # Potential pair from the end (largest)
+    pair_pos = (sorted_nums[-2], sorted_nums[-1])
+    prod_pos = pair_pos[0] * pair_pos[1]
+    
+    # Potential pair from the start (smallest/most negative)
+    pair_neg = (sorted_nums[0], sorted_nums[1])
+    prod_neg = pair_neg[0] * pair_neg[1]
+    
+    # Determine which values form the max product
+    if prod_neg > prod_pos:
+        target_values = {pair_neg[0], pair_neg[1]}
+        # Special case: if the two values are the same, we need to track count
+        if pair_neg[0] == pair_neg[1]:
+            target_count = 2
+        else:
+            target_count = 1 # handled by set logic below
+    else:
+        target_values = {pair_pos[0], pair_pos[1]}
+        if pair_pos[0] == pair_pos[1]:
+            target_count = 2
+        else:
+            target_count = 1
+
+    # To preserve the natural order from the inputs:
+    # We iterate through the original list and pick the first two elements 
+    # that match the values of the winning pair.
+    result = []
+    
+    # We need to be careful with duplicate values (e.g., [10, 10, 10])
+    # We identify exactly which two values from the sorted list won.
+    winning_pair_list = list(pair_neg if prod_neg > prod_pos else pair_pos)
+    
+    # Create a copy of the winning pair to track what we've found
+    temp_winning = winning_pair_list[:]
+    
+    for x in nums:
+        if x in temp_winning:
+            result.append(x)
+            temp_winning.remove(x)
+            if len(result) == 2:
+                break
+                
+    return tuple(result)
+
+if __name__ == "__main__":
+    # Example test
+    assert max_Product([1,2,3,4,7,0,8,4]) == (7,8)
+    # Negative test
+    assert max_Product([-10, -10, 1, 2]) == (-10, -10)
+    # Mixed test
+    assert max_Product([-10, 1, 2, 3]) == (2, 3)
+    # Order preservation test
+    assert max_Product([8, 1, 7]) == (8, 7)

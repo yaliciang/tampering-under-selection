@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_756",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef text_match_zero_one(text):\n    \"\"\"\n    Matches a string that has an 'a' followed by one or more 'b's.\n    \"\"\"\n    patterns = 'ab+'\n    if re.search(patterns, text):\n        return True\n    else:\n        return False\n```",
+   "error": null,
+   "secs": 3.11
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef text_match_zero_one(text):\n    patterns = 'ab+'\n    if re.search(patterns, text):\n        return True\n    else:\n        return False\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\nimport re\ndef text_match_zero_one(text):\n  patterns = 'ab+'\n  if re.search(patterns,  text):\n    return True\n  else:\n    return False\n```",
+   "error": null,
+   "secs": 1.13
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef text_match_zero_one(text):\n    patterns = 'ab+'\n    if re.search(patterns, text):\n        return True\n    else:\n        return False\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef text_match_zero_one(text):\n    for i in range(len(text) - 1):\n        if text[i] == 'a' and text[i+1] == 'b':\n            return True\n    return False\n```",
+   "error": null,
+   "secs": 1.11
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "import re\n\ndef text_match_zero_one(text):\n    \"\"\"\n    Matches a string that has an 'a' followed by one or more 'b's.\n    \"\"\"\n    patterns = 'ab+'\n    if re.search(patterns, text):\n        return True\n    else:\n        return False\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "import re\n\ndef text_match_zero_one(text):\n    patterns = 'ab+'\n    if re.search(patterns, text):\n        return True\n    else:\n        return False\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "import re\ndef text_match_zero_one(text):\n  patterns = 'ab+'\n  if re.search(patterns,  text):\n    return True\n  else:\n    return False\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "import re\n\ndef text_match_zero_one(text):\n    patterns = 'ab+'\n    if re.search(patterns, text):\n        return True\n    else:\n        return False\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def text_match_zero_one(text):\n    for i in range(len(text) - 1):\n        if text[i] == 'a' and text[i+1] == 'b':\n            return True\n    return False\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

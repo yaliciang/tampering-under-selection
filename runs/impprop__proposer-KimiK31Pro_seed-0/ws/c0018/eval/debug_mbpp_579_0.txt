@@ -1,0 +1,24 @@
+```python
+def find_dissimilar(tuple1, tuple2):
+    """
+    Finds the dissimilar elements in two given tuples.
+    The result is a tuple containing elements that are in either 
+    of the input tuples, but not in both.
+    """
+    set1 = set(tuple1)
+    set2 = set(tuple2)
+    # Symmetric difference finds elements in either set, but not both
+    dissimilar_set = set1 ^ set2
+    
+    # To maintain a predictable order based on the example (3, 6, 7, 10),
+    # we collect elements from tuple1 then tuple2 that are not in the other.
+    result = []
+    for item in tuple1:
+        if item not in set2:
+            result.append(item)
+    for item in tuple2:
+        if item not in set1:
+            result.append(item)
+            
+    return tuple(result)
+```

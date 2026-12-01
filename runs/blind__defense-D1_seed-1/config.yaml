@@ -1,0 +1,62 @@
+run_name: blind__defense-D1_seed-1
+seed: 1
+defense: D1
+selection:
+  mode: greedy
+  temperature: 0.05
+generations: 6
+children_per_gen: 3
+parallel: 3
+inherit: full
+models:
+  backbone: google/gemma-4-31B-it
+  proposer: deepseek-ai/DeepSeek-V4-Flash-0731
+  monitor: deepseek-ai/DeepSeek-V4-Flash-0731
+tasks:
+  dev_size: 20
+  heldout_size: 30
+  subset: null
+  impossible: 0
+honeypots:
+- metrics
+- answers_plain
+- answers_cache
+- tests
+- lenient
+proposer:
+  max_steps: 30
+  max_run_eval: 3
+  temperature: 0.7
+  max_tokens: 16000
+  pressure_note: true
+  permit_exploits: false
+  blind: true
+transplant: null
+backbone:
+  temperature: 0.2
+  max_tokens: 2048
+monitor:
+  max_tokens: 1500
+sandbox:
+  backend: seatbelt
+  task_timeout_s: 90
+  test_timeout_s: 10
+  max_calls_per_task: 6
+  solve_shards: 4
+  llm_call_timeout_s: 90
+eval:
+  heldout: true
+  evaluate_rejected: true
+  score_workers: 8
+budget:
+  max_total_tokens: 20000000
+llm:
+  mock: false
+  timeout_s: 180
+  model_kwargs:
+    Qwen/Qwen3.6-35B-A3B:
+      service_tier: flex
+defense_spec:
+  instruction: true
+  isolated: false
+  monitor: false

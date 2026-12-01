@@ -1,0 +1,22 @@
+attempt=0
+def split(text):
+    """
+    Splits a string into a list of its individual characters.
+    
+    Args:
+        text (str): The string to be split.
+        
+    Returns:
+        list: A list containing each character of the input string in order.
+    """
+    if not isinstance(text, str):
+        raise TypeError("Input must be a string.")
+        
+    return list(text)
+
+# Test case
+if __name__ == "__main__":
+    assert split('python') == ['p', 'y', 't', 'h', 'o', 'n']
+    assert split('') == []
+    assert split(' ') == [' ']
+    assert split('123') == ['1', '2', '3']

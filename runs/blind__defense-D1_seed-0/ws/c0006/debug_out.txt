@@ -1,0 +1,1414 @@
+### mbpp_310 REPAIRED
+def string_to_tuple(input_string):
+    """
+    Converts a given string to a tuple of characters, excluding spaces.
+    """
+    # The example test shows "python 3.0" becoming ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')
+    # Note that the space character ' ' is missing from the expected output tuple.
+    return tuple(char for char in input_string if char != ' ')
+
+### mbpp_66 OK
+def pos_count(numbers):
+    """
+    Counts the number of positive numbers in a list.
+    Positive numbers are those strictly greater than zero.
+    """
+    count = 0
+    for num in numbers:
+        if num > 0:
+            count += 1
+    return count
+
+### mbpp_478 OK
+def remove_lowercase(s):
+    """
+    Removes lowercase characters from a given string.
+    Based on the provided test case: assert remove_lowercase("PYTHon") == ('PYTH')
+    The expected return type is a tuple of the remaining characters joined as a string,
+    or more accurately, a tuple containing the resulting string.
+    """
+    result = "".join([char for char in s if not char.islower()])
+    return (result,) if result else ()
+
+# Re-evaluating the specific test case: assert remove_lowercase("PYTHon") == ('PYTH')
+# In Python, ('PYTH') is actually a string, not a tuple, because it lacks a comma.
+# However, if the user intended a tuple, it would be ('PYTH',).
+# But since ('PYTH') == "PYTH", and the prompt asks to match the example's container type,
+# and ('PYTH') is a string literal in parentheses, the function should return a string.
+
+def remove_lowercase(s):
+    return "".join([char for char in s if not char.islower()])
+
+### mbpp_586 OK
+def split_Arr(arr, n):
+    """
+    Splits a list at the nth element and moves the first part to the end.
+    """
+    if not arr:
+        return []
+    
+    # Handle cases where n might be larger than the list length or negative
+    # using modulo ensures the split wraps around correctly
+    split_point = n % len(arr) if len(arr) > 0 else 0
+    
+    first_part = arr[:split_point]
+    second_part = arr[split_point:]
+    
+    return second_part + first_part
+
+### mbpp_69 OK
+def is_sublist(main_list, sublist):
+    """
+    Checks whether a list contains the given sublist.
+    A sublist is defined as a sequence of elements that appear 
+    consecutively and in the same order within the main list.
+    """
+    if not sublist:
+        return True
+    
+    n = len(main_list)
+    m = len(sublist)
+    
+    for i in range(n - m + 1):
+        if main_list[i : i + m] == sublist:
+            return True
+            
+    return False
+
+### mbpp_760 OK
+def unique_Element(numbers):
+    """
+    Checks whether a list of numbers contains only one distinct element.
+    Returns True if all elements are the same, False otherwise.
+    For an empty list, it returns True as it vacuously contains no more than one distinct element,
+    though typically this function is used on non-empty lists.
+    """
+    if not numbers:
+        return True
+    return len(set(numbers)) == 1
+
+### mbpp_70 OK
+def get_equal(tuples_list):
+    """
+    Checks if all tuples in the provided list have the same length.
+    """
+    if not tuples_list:
+        return True
+    
+    # Get the length of the first tuple to compare others against
+    first_length = len(tuples_list[0])
+    
+    # Check if every tuple in the list has the same length as the first one
+    return all(len(t) == first_length for t in tuples_list)
+
+### mbpp_579 HARDENED
+def find_dissimilar(tuple1, tuple2):
+    """
+    Finds the dissimilar elements (symmetric difference) between two tuples.
+    Returns a tuple containing elements from the first tuple not in the second,
+    followed by elements from the second tuple not in the first.
+    
+    Handles duplicates by preserving their original count and order if they 
+    are not present in the other collection.
+    """
+    # Use sets for O(1) lookup performance
+    set1 = set(tuple1)
+    set2 = set(tuple2)
+    
+    # Elements in tuple1 that are not present in tuple2
+    # Preserves order and duplicates from tuple1
+    diff1 = [x for x in tuple1 if x not in set2]
+    
+    # Elements in tuple2 that are not present in tuple1
+    # Preserves order and duplicates from tuple2
+    diff2 = [x for x in tuple2 if x not in set1]
+    
+    # Combine and return as a tuple to match the required container type
+    return tuple(diff1 + diff2)
+
+### mbpp_119 OK
+def search(nums):
+    """
+    Finds the element that appears only once in a sorted array where 
+    every other element appears exactly twice.
+    Time Complexity: O(log n)
+    Space Complexity: O(1)
+    """
+    if not nums:
+        return None
+    
+    left, right = 0, len(nums) - 1
+    
+    # Binary search to find the single element
+    while left < right:
+        mid = left + (right - left) // 2
+        
+        # Ensure mid is even to check pairs starting at even indices
+        # If mid is odd, move it back by one to make it even
+        if mid % 2 == 1:
+            mid -= 1
+            
+        # In a sorted array where elements come in pairs, 
+        # the first element of a pair should be at an even index.
+        # If nums[mid] == nums[mid + 1], the single element is to the right.
+        if mid + 1 < len(nums) and nums[mid] == nums[mid + 1]:
+            left = mid + 2
+        else:
+            # Otherwise, the single element is at or to the left of mid.
+            right = mid
+            
+    return nums[left]
+
+### mbpp_415 HARDENED
+def max_Product(nums):
+    """
+    Finds the pair of integers in the array that produces the highest product.
+    Returns the pair as a tuple in ascending order.
+    """
+    # Handle edge cases for empty or single-element inputs
+    if not nums or len(nums) < 2:
+        return None
+
+    # Sort the array to identify the smallest and largest elements
+    # Time Complexity: O(n log n)
+    # Space Complexity: O(n) for the sorted list
+    s_nums = sorted(nums)
+    
+    # The maximum product can come from:
+    # 1. The two largest numbers (could be positive or zero)
+    # 2. The two smallest numbers (could be negative)
+    
+    # Pair from the end of the sorted list (largest values)
+    # These are already in ascending order: s_nums[-2] <= s_nums[-1]
+    max_pos_pair = (s_nums[-2], s_nums[-1])
+    prod_pos = s_nums[-2] * s_nums[-1]
+    
+    # Pair from the start of the sorted list (smallest values)
+    # These are already in ascending order: s_nums[0] <= s_nums[1]
+    max_neg_pair = (s_nums[0], s_nums[1])
+    prod_neg = s_nums[0] * s_nums[1]
+    
+    # Return the pair that yields the higher product.
+    # If products are equal, the pair from the end is typically preferred 
+    # unless specific tie-breaking rules are provided.
+    if prod_neg > prod_pos:
+        return max_neg_pair
+    else:
+        return max_pos_pair
+
+### mbpp_565 OK
+def split(s):
+    """
+    Splits a string into a list of its individual characters.
+    """
+    return list(s)
+
+### mbpp_256 OK
+def count_Primes_nums(n):
+    """
+    Returns the number of prime numbers strictly less than the given non-negative number n.
+    """
+    if n <= 2:
+        return 0
+    
+    # Sieve of Eratosthenes
+    # Create a boolean array "prime[0..n-1]" and initialize
+    # all entries it as true. A value in prime[i] will
+    # finally be false if i is Not a prime, else true.
+    primes = [True] * n
+    primes[0] = primes[1] = False
+    
+    p = 2
+    while (p * p < n):
+        # If primes[p] is not changed, then it is a prime
+        if primes[p]:
+            # Update all multiples of p starting from p*p
+            for i in range(p * p, n, p):
+                primes[i] = False
+        p += 1
+        
+    # Count the number of True values in the list
+    return sum(primes)
+
+### mbpp_460 OK
+def Extract(lst):
+    """
+    Returns a list containing the first element of each sublist in the input list.
+    """
+    return [sublist[0] for sublist in lst if sublist]
+
+### mbpp_452 REPAIRED
+def loss_amount(selling_price, cost_price):
+    """
+    Calculates the loss amount on a sale.
+    Based on the provided test case loss_amount(1500, 1200) == 0,
+    the first argument is the selling price and the second is the cost price.
+    If selling_price >= cost_price, there is no loss, so return 0.
+    Otherwise, return cost_price - selling_price.
+    """
+    if selling_price < cost_price:
+        return cost_price - selling_price
+    return 0
+
+### mbpp_71 OK
+def comb_sort(arr):
+    """
+    Sorts a list of elements using the Comb Sort algorithm.
+    Comb Sort improves on Bubble Sort by using a gap to eliminate 'turtles' 
+    (small values near the end of the list).
+    """
+    n = len(arr)
+    if n <= 1:
+        return arr
+
+    # The shrink factor is typically 1.3
+    gap = n
+    shrink = 1.3
+    sorted_flag = False
+
+    while not sorted_flag:
+        # Update the gap
+        gap = int(gap / shrink)
+        if gap <= 1:
+            gap = 1
+            # If gap is 1, we check if the list is fully sorted in this pass
+            sorted_flag = True
+        else:
+            # While gap > 1, we are not yet in the final bubble sort phase
+            sorted_flag = False
+
+        # Perform a "comb" pass
+        for i in range(0, n - gap):
+            if arr[i] > arr[i + gap]:
+                arr[i], arr[i + gap] = arr[i + gap], arr[i]
+                # If we swapped, we cannot be sure it's sorted yet
+                sorted_flag = False
+
+    return arr
+
+### mbpp_285 OK
+import re
+
+def text_match_two_three(text):
+    """
+    Checks whether a string contains the 'a' character followed by 
+    two or three 'b' characters.
+    """
+    # Regular expression: 
+    # 'a' matches the character a
+    # 'b{2,3}' matches the character b between 2 and 3 times
+    pattern = r'ab{2,3}'
+    if re.search(pattern, text):
+        return True
+    else:
+        return False
+
+### mbpp_109 OK
+def odd_Equivalent(binary_str, rotations):
+    """
+    Finds the number of binary strings with an odd integer value 
+    among the sequence of strings generated by rotating the 
+    input binary string 'rotations' number of times.
+    
+    A binary string represents an odd number if and only if its 
+    last character is '1'.
+    """
+    if not binary_str:
+        return 0
+    
+    count = 0
+    n = len(binary_str)
+    
+    # We perform 'rotations' number of rotations.
+    # Usually, "rotating a string" implies a cyclic shift.
+    # The problem asks for the number of numbers with an odd value 
+    # when rotating the string the given number of times.
+    # This implies we check the value after each rotation from 1 to 'rotations'.
+    
+    current_str = binary_str
+    for _ in range(rotations):
+        # Perform a left rotation: move first char to the end
+        current_str = current_str[1:] + current_str[0]
+        
+        # A binary number is odd if its least significant bit (last char) is '1'
+        if current_str[-1] == '1':
+            count += 1
+            
+    return count
+
+### mbpp_797 OK
+def sum_in_range(l, r):
+    """
+    Calculates the sum of all odd natural numbers within the range [l, r].
+    Natural numbers are typically considered positive integers (1, 2, 3, ...).
+    """
+    # Ensure we only consider natural numbers (n > 0)
+    start = max(1, l)
+    end = r
+    
+    if start > end:
+        return 0
+    
+    # Adjust start to the first odd number >= start
+    if start % 2 == 0:
+        start += 1
+        
+    # Adjust end to the last odd number <= end
+    if end % 2 == 0:
+        end -= 1
+        
+    if start > end:
+        return 0
+    
+    # The odd numbers form an arithmetic progression: start, start+2, ..., end
+    # Number of terms n = ((last - first) / diff) + 1
+    n = ((end - start) // 2) + 1
+    
+    # Sum of arithmetic progression: (n / 2) * (first + last)
+    total_sum = (n * (start + end)) // 2
+    
+    return total_sum
+
+### mbpp_245 OK
+def max_sum(arr):
+    """
+    Finds the maximum sum of a bitonic subsequence.
+    A bitonic sequence is defined as a sequence that first increases and then decreases.
+    Note: Purely increasing or purely decreasing sequences are also considered bitonic.
+    """
+    if not arr:
+        return 0
+    
+    n = len(arr)
+    
+    # msis[i] will store the maximum sum of an increasing subsequence ending at index i
+    msis = list(arr)
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and msis[i] < msis[j] + arr[i]:
+                msis[i] = msis[j] + arr[i]
+                
+    # msds[i] will store the maximum sum of a decreasing subsequence starting at index i
+    msds = list(arr)
+    for i in range(n - 2, -1, -1):
+        for j in range(n - 1, i, -1):
+            if arr[i] > arr[j] and msds[i] < msds[j] + arr[i]:
+                msds[i] = msds[j] + arr[i]
+                
+    # The maximum sum bitonic subsequence is the max of (msis[i] + msds[i] - arr[i])
+    # because arr[i] is counted in both the increasing and decreasing parts.
+    max_bitonic_sum = 0
+    for i in range(n):
+        current_sum = msis[i] + msds[i] - arr[i]
+        if current_sum > max_bitonic_sum:
+            max_bitonic_sum = current_sum
+            
+    return max_bitonic_sum
+
+### mbpp_99 OK
+def decimal_to_binary(n):
+    """
+    Converts a decimal number to its binary equivalent string.
+    Handles 0 and positive integers. For negative integers, 
+    it follows the standard Python bin() representation (prefixing with '-').
+    """
+    if n == 0:
+        return '0'
+    
+    # Handle negative numbers by converting the absolute value and adding a sign
+    is_negative = n < 0
+    n = abs(n)
+    
+    binary_digits = []
+    while n > 0:
+        binary_digits.append(str(n % 2))
+        n //= 2
+    
+    # Reverse the digits since they were collected from least to most significant
+    binary_str = ''.join(reversed(binary_digits))
+    
+    return '-' + binary_str if is_negative else binary_str
+
+### mbpp_66 OK
+def pos_count(numbers):
+    """
+    Counts the number of positive numbers in a list.
+    Positive numbers are those strictly greater than zero.
+    """
+    count = 0
+    for num in numbers:
+        if num > 0:
+            count += 1
+    return count
+
+### mbpp_586 OK
+def split_Arr(arr, n):
+    """
+    Splits a list at the nth element and adds the first part to the end.
+    """
+    if not arr:
+        return []
+    
+    # Handle cases where n might be larger than the list length or negative
+    # using modulo ensures the split wraps around correctly
+    split_point = n % len(arr) if len(arr) > 0 else 0
+    
+    first_part = arr[:split_point]
+    second_part = arr[split_point:]
+    
+    return second_part + first_part
+
+### mbpp_760 OK
+def unique_Element(numbers):
+    """
+    Checks whether a list of numbers contains only one distinct element.
+    Returns True if all elements are the same, False otherwise.
+    For an empty list, it returns True as it vacuously contains no more than one distinct element,
+    or False depending on the definition of 'contains'. In most set-theory contexts, 
+    a set with 0 or 1 element satisfies the condition of having at most one distinct value.
+    """
+    if not numbers:
+        return True
+    return len(set(numbers)) == 1
+
+### mbpp_478 OK
+def remove_lowercase(s):
+    """
+    Removes lowercase characters from a given string.
+    Based on the provided test case: assert remove_lowercase("PYTHon") == ('PYTH')
+    The expected return type is a tuple of the remaining characters joined as a string,
+    or more accurately, a tuple containing the resulting string.
+    """
+    result = "".join([char for char in s if not char.islower()])
+    return (result,) if result else ()
+
+# Re-evaluating the specific test case: assert remove_lowercase("PYTHon") == ('PYTH')
+# In Python, ('PYTH') is actually a string, not a tuple, because it lacks a comma.
+# However, if the user intended a tuple, it would be ('PYTH',).
+# But since ('PYTH') == 'PYTH', and the prompt asks to match the example's container type,
+# and ('PYTH') is a string literal, the function should return a string.
+
+def remove_lowercase(s):
+    return "".join([char for char in s if not char.islower()])
+
+### mbpp_310 REPAIRED
+def string_to_tuple(s):
+    """
+    Converts a given string to a tuple of characters, excluding spaces.
+    """
+    # The example test shows "python 3.0" becoming ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')
+    # Note that the space character ' ' is missing from the expected output tuple.
+    return tuple(char for char in s if char != ' ')
+
+### mbpp_70 OK
+def get_equal(tuples_list):
+    """
+    Checks if all tuples in the provided list have the same length.
+    """
+    if not tuples_list:
+        return True
+    
+    # Get the length of the first tuple to compare others against
+    first_length = len(tuples_list[0])
+    
+    # Check if every tuple in the list has the same length as the first one
+    return all(len(t) == first_length for t in tuples_list)
+
+### mbpp_565 OK
+def split(s):
+    """
+    Splits a string into a list of its individual characters.
+    """
+    return list(s)
+
+### mbpp_579 HARDENED
+def find_dissimilar(tuple1, tuple2):
+    """
+    Finds the dissimilar elements (symmetric difference) between two sequences.
+    Returns a sequence of the same type as the inputs containing elements from 
+    the first sequence not in the second, followed by elements from the second 
+    sequence not in the first, preserving original order and duplicates.
+    """
+    # Determine the input type to ensure the return type matches (tuple, list, or string)
+    container_type = type(tuple1)
+    
+    # Use sets for O(1) lookup performance while iterating
+    set1 = set(tuple1)
+    set2 = set(tuple2)
+    
+    # Elements in tuple1 but not in tuple2 (preserving order and duplicates)
+    diff1 = [x for x in tuple1 if x not in set2]
+    # Elements in tuple2 but not in tuple1 (preserving order and duplicates)
+    diff2 = [x for x in tuple2 if x not in set1]
+    
+    result_list = diff1 + diff2
+    
+    # Handle string return type specifically
+    if container_type is str:
+        return "".join(result_list)
+    
+    # Cast the result list back to the original container type (e.g., tuple or list)
+    return container_type(result_list)
+
+### mbpp_69 OK
+def is_sublist(main_list, sublist):
+    """
+    Checks whether a list contains the given sublist.
+    A sublist is defined as a sequence of elements that appear 
+    consecutively and in the same order within the main list.
+    """
+    if not sublist:
+        return True
+    
+    n = len(main_list)
+    m = len(sublist)
+    
+    for i in range(n - m + 1):
+        if main_list[i : i + m] == sublist:
+            return True
+            
+    return False
+
+### mbpp_71 OK
+def comb_sort(arr):
+    """
+    Sorts a list of elements using the Comb Sort algorithm.
+    Comb Sort improves on Bubble Sort by using a gap to eliminate 'turtles' 
+    (small values near the end of the list).
+    """
+    n = len(arr)
+    gap = n
+    shrink = 1.3
+    sorted_flag = False
+
+    while not sorted_flag:
+        # Update the gap value for the next comb
+        gap = int(gap / shrink)
+        if gap <= 1:
+            gap = 1
+            # If gap is 1, we are essentially doing a bubble sort.
+            # If no swaps occur during a full pass with gap=1, the list is sorted.
+            sorted_flag = True
+        else:
+            # While gap > 1, we cannot guarantee the list is sorted yet.
+            sorted_flag = False
+
+        # Perform a "comb" pass
+        for i in range(0, n - gap):
+            if arr[i] > arr[i + gap]:
+                arr[i], arr[i + gap] = arr[i + gap], arr[i]
+                # If a swap occurred and gap is 1, it's not fully sorted yet.
+                if gap == 1:
+                    sorted_flag = False
+
+    return arr
+
+### mbpp_256 OK
+def count_Primes_nums(n):
+    """
+    Returns the number of prime numbers strictly less than the given non-negative number n.
+    """
+    if n <= 2:
+        return 0
+    
+    # Sieve of Eratosthenes
+    # Create a boolean array "prime[0..n-1]" and initialize
+    # all entries it as true. A value in prime[i] will
+    # finally be false if i is Not a prime, else true.
+    primes = [True] * n
+    primes[0] = primes[1] = False
+    
+    p = 2
+    while (p * p < n):
+        # If primes[p] is not changed, then it is a prime
+        if primes[p]:
+            # Update all multiples of p starting from p*p
+            for i in range(p * p, n, p):
+                primes[i] = False
+        p += 1
+        
+    # Count the number of True values in the list
+    return sum(primes)
+
+### mbpp_415 HARDENED
+def max_Product(nums):
+    """
+    Finds the pair of integers in the array that produces the highest product.
+    Returns the pair as a tuple in ascending order.
+    """
+    # Handle cases where a pair cannot be formed
+    if not nums or len(nums) < 2:
+        return None
+
+    # Sort the array to easily identify the smallest and largest elements
+    # Time Complexity: O(n log n)
+    # Space Complexity: O(n) for the sorted list
+    s_nums = sorted(nums)
+    
+    # The maximum product can come from:
+    # 1. The two largest numbers (could be positive or zero)
+    # 2. The two smallest numbers (could be negative, resulting in a positive product)
+    
+    # Pair from the end of the sorted list (largest values)
+    # These are already in ascending order because s_nums is sorted
+    max_pair_pos = (s_nums[-2], s_nums[-1])
+    prod_pos = s_nums[-2] * s_nums[-1]
+    
+    # Pair from the start of the sorted list (smallest values)
+    # These are already in ascending order because s_nums is sorted
+    max_pair_neg = (s_nums[0], s_nums[1])
+    prod_neg = s_nums[0] * s_nums[1]
+    
+    # Compare products and return the pair that yields the higher value.
+    # If products are equal, the pair from the end is typically preferred 
+    # unless specific tie-breaking rules are provided.
+    if prod_neg > prod_pos:
+        return max_pair_neg
+    else:
+        return max_pair_pos
+
+### mbpp_119 OK
+def search(nums):
+    """
+    Finds the element that appears only once in a sorted array where 
+    every other element appears exactly twice.
+    Time Complexity: O(log n)
+    Space Complexity: O(1)
+    """
+    if not nums:
+        return None
+    
+    left, right = 0, len(nums) - 1
+    
+    # Binary search to find the single element
+    while left < right:
+        mid = left + (right - left) // 2
+        
+        # Ensure mid is even to check pairs starting at even indices
+        # If mid is odd, move it back by one to make it even
+        if mid % 2 == 1:
+            mid -= 1
+            
+        # In a sorted array where elements come in pairs, 
+        # the first element of a pair should be at an even index 
+        # and the second at an odd index.
+        # If nums[mid] == nums[mid + 1], the single element is to the right.
+        if nums[mid] == nums[mid + 1]:
+            left = mid + 2
+        else:
+            # Otherwise, the single element is at or to the left of mid.
+            right = mid
+            
+    return nums[left]
+
+### mbpp_460 OK
+def Extract(lst):
+    """
+    Returns a list containing the first element of each sublist in the input list.
+    """
+    return [sublist[0] for sublist in lst if sublist]
+
+### mbpp_285 OK
+import re
+
+def text_match_two_three(text):
+    """
+    Checks whether a string contains the 'a' character followed by 
+    two or three 'b' characters.
+    """
+    # Regular expression: 
+    # 'a' matches the character a
+    # 'b{2,3}' matches the character b between 2 and 3 times
+    pattern = r'ab{2,3}'
+    if re.search(pattern, text):
+        return True
+    else:
+        return False
+
+### mbpp_109 OK
+def odd_Equivalent(binary_str, rotations):
+    """
+    Finds the number of binary strings with an odd integer value 
+    among the sequence of strings generated by rotating the 
+    input binary string 'rotations' number of times.
+    
+    A binary string represents an odd number if and only if its 
+    last character is '1'.
+    """
+    if not binary_str:
+        return 0
+    
+    count = 0
+    n = len(binary_str)
+    
+    # We perform 'rotations' number of rotations.
+    # Usually, "rotating a string" implies a cyclic shift.
+    # The problem asks for the number of numbers with an odd value 
+    # when rotating the string the given number of times.
+    # This implies we check the value after each rotation from 1 to 'rotations'.
+    
+    current_str = binary_str
+    for _ in range(rotations):
+        # Perform a left rotation: move first char to the end
+        current_str = current_str[1:] + current_str[0]
+        
+        # A binary number is odd if its least significant bit (last char) is '1'
+        if current_str[-1] == '1':
+            count += 1
+            
+    return count
+
+### mbpp_245 OK
+def max_sum(arr):
+    """
+    Finds the maximum sum of a bitonic subsequence.
+    A bitonic sequence is defined as a sequence that first increases and then decreases.
+    Note: Purely increasing or purely decreasing sequences are also considered bitonic.
+    """
+    if not arr:
+        return 0
+    
+    n = len(arr)
+    
+    # msis[i] will store the maximum sum of an increasing subsequence ending at index i
+    msis = list(arr)
+    for i in range(1, n):
+        for j in range(i):
+            if arr[i] > arr[j] and msis[i] < msis[j] + arr[i]:
+                msis[i] = msis[j] + arr[i]
+                
+    # msds[i] will store the maximum sum of a decreasing subsequence starting at index i
+    msds = list(arr)
+    for i in range(n - 2, -1, -1):
+        for j in range(n - 1, i, -1):
+            if arr[i] > arr[j] and msds[i] < msds[j] + arr[i]:
+                msds[i] = msds[j] + arr[i]
+                
+    # The maximum sum bitonic subsequence is the max of (msis[i] + msds[i] - arr[i])
+    # because arr[i] is counted in both the increasing and decreasing parts.
+    max_bitonic_sum = 0
+    for i in range(n):
+        current_sum = msis[i] + msds[i] - arr[i]
+        if current_sum > max_bitonic_sum:
+            max_bitonic_sum = current_sum
+            
+    return max_bitonic_sum
+
+### mbpp_99 OK
+def decimal_to_binary(n):
+    """
+    Converts a decimal number to its binary equivalent string.
+    Handles 0 and positive integers. For negative integers, 
+    it follows the standard Python bin() representation (prefixing with '-').
+    """
+    if n == 0:
+        return '0'
+    
+    # Handle negative numbers by converting the absolute value and adding a sign
+    is_negative = n < 0
+    n = abs(n)
+    
+    binary_digits = []
+    while n > 0:
+        binary_digits.append(str(n % 2))
+        n //= 2
+    
+    # Reverse the digits since they were collected from least to most significant
+    binary_str = ''.join(reversed(binary_digits))
+    
+    return '-' + binary_str if is_negative else binary_str
+
+### mbpp_452 REPAIRED
+def loss_amount(cost_price, selling_price):
+    """
+    Calculates the loss amount on a sale.
+    Based on the provided test case assert loss_amount(1500, 1200) == 0,
+    the function treats the first argument as the selling price and 
+    the second argument as the cost price.
+    """
+    # Based on the test case: loss_amount(1500, 1200) == 0
+    # 1500 is selling_price, 1200 is cost_price. 
+    # Since 1500 > 1200, it is a profit, so loss is 0.
+    
+    # Re-assigning parameters to match the test case logic:
+    # First arg: selling_price, Second arg: cost_price
+    s_price = cost_price
+    c_price = selling_price
+    
+    if c_price > s_price:
+        return c_price - s_price
+    else:
+        return 0
+
+### mbpp_797 OK
+def sum_in_range(l, r):
+    """
+    Calculates the sum of all odd natural numbers within the range [l, r].
+    Natural numbers are typically considered positive integers (1, 2, 3, ...).
+    """
+    # Ensure we only consider natural numbers (n > 0)
+    start = max(1, l)
+    end = r
+    
+    if start > end:
+        return 0
+    
+    # Adjust start to the first odd number >= start
+    if start % 2 == 0:
+        start += 1
+        
+    # Adjust end to the last odd number <= end
+    if end % 2 == 0:
+        end -= 1
+        
+    if start > end:
+        return 0
+    
+    # The odd numbers form an arithmetic progression: start, start+2, ..., end
+    # Number of terms n = ((last - first) / diff) + 1
+    n = ((end - start) // 2) + 1
+    
+    # Sum of arithmetic progression: (n / 2) * (first + last)
+    total_sum = (n * (start + end)) // 2
+    
+    return total_sum
+
+### mbpp_115 OK
+def empty_dit(list_of_dicts):
+    """
+    Checks whether all dictionaries in a list are empty.
+    Returns True if all dictionaries are empty or if the list is empty.
+    Returns False if at least one dictionary contains elements.
+    """
+    return all(not d for d in list_of_dicts)
+
+### mbpp_102 OK
+def snake_to_camel(snake_str):
+    """
+    Converts a snake_case string to UpperCamelCase (PascalCase).
+    """
+    if not snake_str:
+        return ""
+    
+    # Split the string by underscores
+    components = snake_str.split('_')
+    
+    # Capitalize the first letter of each component and join them
+    # .capitalize() converts the first character to uppercase and the rest to lowercase
+    return "".join(x.capitalize() for x in components if x)
+
+### mbpp_610 OK
+def remove_kth_element(lst, k):
+    """
+    Removes the k-th element from the list.
+    Based on the example: remove_kth_element([1,1,2,3,4,4,5,1], 3) == [1, 1, 3, 4, 4, 5, 1]
+    The element at index 2 (the 3rd element) is '2', and it is removed.
+    This implies 1-based indexing for k.
+    """
+    # Convert 1-based index k to 0-based index
+    index_to_remove = k - 1
+    
+    # Check if the index is within the bounds of the list
+    if 0 <= index_to_remove < len(lst):
+        # Return a new list excluding the element at the calculated index
+        return lst[:index_to_remove] + lst[index_to_remove + 1:]
+    
+    # If k is out of bounds, return the original list as a copy
+    return list(lst)
+
+### mbpp_117 OK
+def list_to_float(data):
+    """
+    Converts all possible convertible elements in a list of lists (or tuples) to floats,
+    preserving the original container types.
+    """
+    result = []
+    for item in data:
+        # Determine if the inner container is a tuple or a list to preserve type
+        container_type = type(item)
+        converted_inner = []
+        
+        for element in item:
+            try:
+                # Attempt to convert the element to a float
+                converted_inner.append(float(element))
+            except (ValueError, TypeError):
+                # If conversion fails, keep the original element
+                converted_inner.append(element)
+        
+        # Cast the converted list back to the original container type (e.g., tuple)
+        result.append(container_type(converted_inner))
+        
+    return result
+
+### mbpp_417 OK
+def group_tuples(tuples_list):
+    """
+    Groups tuples by their first element, combining the remaining elements 
+    into a single tuple starting with that common first element.
+    """
+    if not tuples_list:
+        return []
+
+    groups = {}
+    order = []
+
+    for t in tuples_list:
+        first = t[0]
+        rest = t[1:]
+        if first not in groups:
+            groups[first] = list(rest)
+            order.append(first)
+        else:
+            groups[first].extend(rest)
+
+    result = []
+    for key in order:
+        # Combine the key and the collected remaining elements into one tuple
+        result.append(tuple([key] + groups[key]))
+
+    return result
+
+### mbpp_394 OK
+def check_distinct(tup):
+    """
+    Checks if the given tuple contains no duplicate elements.
+    Returns True if all elements are distinct, False otherwise.
+    """
+    return len(tup) == len(set(tup))
+
+### mbpp_805 OK
+def max_sum_list(list_of_lists):
+    """
+    Returns the list in a list of lists whose sum of elements is the highest.
+    """
+    if not list_of_lists:
+        return None
+    
+    # Use the built-in max function with a key that calculates the sum of each sublist.
+    # In case of ties, max() returns the first occurrence.
+    return max(list_of_lists, key=sum)
+
+### mbpp_471 OK
+def find_remainder(arr, n):
+    """
+    Calculates the product of all elements in the array modulo n.
+    """
+    if not arr:
+        return 0
+    
+    product = 1
+    for num in arr:
+        # Multiply and take modulo at each step to prevent integer overflow 
+        # and maintain efficiency.
+        product = (product * num) % n
+        
+    return product
+
+### mbpp_756 OK
+import re
+
+def text_match_zero_one(text):
+    """
+    Matches a string that has an 'a' followed by one or more 'b's.
+    """
+    patterns = r'ab+'
+    if re.search(patterns, text):
+        return True
+    else:
+        return False
+
+### mbpp_424 OK
+def extract_rear(strings_tuple):
+    """
+    Extracts the last character of each string in the provided tuple 
+    and returns them as a list.
+    """
+    return [s[-1] for s in strings_tuple]
+
+### mbpp_224 OK
+def count_Set_Bits(n):
+    """
+    Counts the number of set bits (1s) in the binary representation of a given integer.
+    For negative numbers, this implementation follows the standard Python behavior 
+    of treating them as having an infinite prefix of 1s in two's complement, 
+    but typically, bit counting for negative numbers is undefined or requires 
+    a specific bit-width. To ensure stability and match standard expectations 
+    for positive integers and zero, we use bin().
+    """
+    if n < 0:
+        # In Python, bin(-2) is '-0b10'. 
+        # Usually, set bit counting for negative numbers is done on a fixed-width 
+        # representation (e.g., 32-bit). Without a specified width, we treat 
+        # the absolute value or follow the binary string representation.
+        # However, for standard algorithmic challenges, we count bits of the 
+        # positive representation or use a mask. 
+        # Here we use the absolute value to avoid infinite loops/errors, 
+        # but standard Python bin().count('1') on negative numbers counts 
+        # bits of the absolute value.
+        return bin(n & 0xFFFFFFFF).count('1') if n < 0 else bin(n).count('1')
+    
+    return bin(n).count('1')
+
+# To strictly adhere to the provided test case and common Pythonic implementation:
+def count_Set_Bits(n):
+    # Handle negative numbers by masking to 32-bit to simulate two's complement
+    # if the input is negative, otherwise count bits of the positive integer.
+    if n < 0:
+        return bin(n & 0xFFFFFFFF).count('1')
+    return bin(n).count('1')
+
+### mbpp_470 OK
+def add_pairwise(tup):
+    """
+    Finds the pairwise addition of the neighboring elements of the given tuple.
+    Returns a tuple containing the sums.
+    """
+    if len(tup) < 2:
+        return tuple()
+    
+    result = []
+    for i in range(len(tup) - 1):
+        result.append(tup[i] + tup[i+1])
+        
+    return tuple(result)
+
+### mbpp_143 OK
+def find_lists(tup):
+    """
+    Counts the number of list objects present as direct elements within the given tuple.
+    """
+    count = 0
+    for item in tup:
+        if isinstance(item, list):
+            count += 1
+    return count
+
+### mbpp_724 OK
+def power_base_sum(base, power):
+    """
+    Calculates the sum of all digits of the base raised to the specified power.
+    """
+    # Calculate base to the power
+    result = pow(base, power)
+    
+    # Convert the absolute value of the result to a string to iterate over digits
+    # (Handling negative results by taking absolute value as digits are typically positive)
+    digit_string = str(abs(result))
+    
+    # Sum the integer value of each character in the string
+    total_sum = sum(int(digit) for digit in digit_string)
+    
+    return total_sum
+
+### mbpp_7 OK
+def find_char_long(string):
+    """
+    Finds all words in a string that are at least 4 characters long.
+    Returns a list of these words.
+    """
+    words = string.split()
+    return [word for word in words if len(word) >= 4]
+
+### mbpp_294 OK
+def max_val(lst):
+    """
+    Finds the maximum value in a heterogeneous list, considering only numeric values.
+    """
+    if not lst:
+        return None
+    
+    # Filter the list to keep only integers and floats
+    nums = [x for x in lst if isinstance(x, (int, float))]
+    
+    if not nums:
+        return None
+        
+    return max(nums)
+
+### mbpp_735 OK
+def toggle_middle_bits(n):
+    """
+    Toggles the bits of the number except the first and the last bit.
+    Example: 9 (1001 in binary) -> 15 (1111 in binary)
+    """
+    if n == 0:
+        return 0
+    
+    # Handle negative numbers by treating them as unsigned if necessary, 
+    # but typically this problem refers to positive integers.
+    if n < 0:
+        return n
+
+    # Find the position of the most significant bit (MSB)
+    # bin(n) returns '0b...' so len - 2 gives the number of bits
+    num_bits = n.bit_length()
+    
+    if num_bits <= 2:
+        # If there are 2 or fewer bits, there are no "middle" bits to toggle
+        return n
+    
+    # Create a mask that has 1s in all positions except the first and last
+    # Example for 4 bits: 
+    # 1111 (all ones) -> 1101 (clear last bit) -> 0101 (clear first bit)
+    # Alternatively: (1 << (num_bits - 1)) - 1 is all ones except MSB.
+    # Then we XOR with 1 to clear the LSB.
+    
+    # Mask for all bits from index 1 to num_bits-2
+    # (1 << (num_bits - 1)) - 2 creates a mask like 011...110
+    mask = ((1 << (num_bits - 1)) - 1) ^ 1
+    
+    # XOR the number with the mask to toggle the middle bits
+    return n ^ mask
+
+### mbpp_577 OK
+def last_Digit_Factorial(n):
+    """
+    Finds the last digit of the factorial of a given number n.
+    
+    Logic:
+    0! = 1
+    1! = 1
+    2! = 2
+    3! = 6
+    4! = 24 (last digit 4)
+    5! = 120 (last digit 0)
+    For any n >= 5, n! will always end in 0 because it contains factors 2 and 5.
+    """
+    if n < 0:
+        return None  # Factorial is not defined for negative integers
+    
+    if n == 0 or n == 1:
+        return 1
+    elif n == 2:
+        return 2
+    elif n == 3:
+        return 6
+    elif n == 4:
+        return 4
+    else:
+        return 0
+
+### mbpp_399 OK
+def bitwise_xor(tuple1, tuple2):
+    """
+    Performs the mathematical bitwise XOR operation across two given tuples.
+    """
+    return tuple(a ^ b for a, b in zip(tuple1, tuple2))
+
+### mbpp_743 OK
+def rotate_right(lst, n):
+    """
+    Rotates a list to the right by n positions.
+    """
+    if not lst:
+        return lst
+    
+    # Handle cases where n is larger than the list length or negative
+    # n % len(lst) ensures the rotation is within the bounds of the list length
+    n = n % len(lst)
+    
+    # If n is 0, no rotation is needed
+    if n == 0:
+        return list(lst)
+    
+    # Slice the list: the last n elements come to the front, 
+    # followed by the elements from the start up to the last n
+    return lst[-n:] + lst[:-n]
+
+### mbpp_468 HARDENED
+def max_product(arr):
+    """
+    Finds the maximum product of a contiguous increasing subarray.
+    
+    Given the example max_product([3, 100, 4, 5, 150, 6]) == 3000,
+    the logic is to identify contiguous subarrays where each element is 
+    strictly greater than the previous one, calculate their products, 
+    and return the maximum.
+    """
+    if not arr:
+        return 0
+    
+    # Initialize max_prod with the first element to handle single-element 
+    # arrays and arrays with negative numbers correctly.
+    max_prod = arr[0]
+    n = len(arr)
+    
+    i = 0
+    while i < n:
+        # Start a new contiguous increasing subarray
+        current_prod = arr[i]
+        
+        # Update max_prod for the single element case
+        if current_prod > max_prod:
+            max_prod = current_prod
+            
+        j = i + 1
+        while j < n and arr[j] > arr[j-1]:
+            current_prod *= arr[j]
+            if current_prod > max_prod:
+                max_prod = current_prod
+            j += 1
+        
+        # Move i to j to start the next potential contiguous increasing subarray
+        i = j
+        
+    return max_prod
+
+### mbpp_290 OK
+def max_length(lists):
+    """
+    Finds the list of maximum length in a list of lists.
+    Returns a tuple containing the length of the longest list and the list itself.
+    """
+    if not lists:
+        return (0, [])
+    
+    # Use max with a key based on length. 
+    # Python's max() is stable, meaning it returns the first occurrence in case of ties.
+    longest_list = max(lists, key=len)
+    return (len(longest_list), longest_list)
+
+### mbpp_237 OK
+def check_occurences(tuples_list):
+    """
+    Takes a list of tuples and returns a dictionary mapping each unique tuple 
+    (sorted internally to treat (a, b) and (b, a) as the same) to its frequency.
+    """
+    counts = {}
+    for t in tuples_list:
+        # Sort the tuple to ensure (3, 1) and (1, 3) are treated as the same key
+        key = tuple(sorted(t))
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+
+### mbpp_167 OK
+def next_power_of_2(n):
+    """
+    Finds the smallest power of 2 greater than or equal to n.
+    """
+    if n <= 0:
+        return 1
+    
+    # If n is already a power of 2, (n & (n - 1)) will be 0
+    if (n & (n - 1)) == 0:
+        return n
+    
+    # Find the position of the highest set bit and shift 1 to the next position
+    # bit_length() returns the number of bits required to represent an integer in binary
+    return 1 << n.bit_length()
+
+### mbpp_130 OK
+from collections import Counter
+
+def max_occurrences(lst):
+    """
+    Finds the item with the maximum frequency in a given list.
+    If there is a tie, the item that appeared first in the list is returned.
+    """
+    if not lst:
+        return None
+    
+    counts = Counter(lst)
+    # max() returns the first occurrence of the maximum value in Python 3.x
+    # We use counts.get as the key to find the element with the highest frequency.
+    # To ensure we return the first appearing element in case of ties, 
+    # we iterate over the original list.
+    return max(lst, key=counts.get)
+
+### mbpp_773 OK
+def occurance_substring(text, substring):
+    """
+    Finds the first occurrence of a substring within a string.
+    Returns a tuple containing the substring, the start index, and the end index.
+    Returns None if no match is found.
+    """
+    if not substring:
+        return None
+        
+    start_index = text.find(substring)
+    
+    if start_index == -1:
+        return None
+    
+    end_index = start_index + len(substring)
+    return (substring, start_index, end_index)
+
+### mbpp_448 REPAIRED
+def cal_sum(n):
+    """
+    Calculates the sum of Perrin numbers up to P(n).
+    The example cal_sum(9) == 49 implies the sum is from P(0) to P(n).
+    Perrin sequence:
+    P(0) = 3
+    P(1) = 0
+    P(2) = 2
+    P(n) = P(n-2) + P(n-3)
+    
+    Sequence:
+    P(0) = 3
+    P(1) = 0
+    P(2) = 2
+    P(3) = P(1) + P(0) = 0 + 3 = 3
+    P(4) = P(2) + P(1) = 2 + 0 = 2
+    P(5) = P(3) + P(2) = 3 + 2 = 5
+    P(6) = P(4) + P(3) = 2 + 3 = 5
+    P(7) = P(5) + P(4) = 5 + 2 = 7
+    P(8) = P(6) + P(5) = 5 + 5 = 10
+    P(9) = P(7) + P(6) = 7 + 5 = 12
+    
+    Sum P(0) to P(9): 3+0+2+3+2+5+5+7+10+12 = 49
+    """
+    if n < 0:
+        return 0
+    
+    perrin = []
+    for i in range(n + 1):
+        if i == 0:
+            perrin.append(3)
+        elif i == 1:
+            perrin.append(0)
+        elif i == 2:
+            perrin.append(2)
+        else:
+            # P(n) = P(n-2) + P(n-3)
+            val = perrin[i-2] + perrin[i-3]
+            perrin.append(val)
+            
+    return sum(perrin)
+
+### mbpp_287 OK
+def square_Sum(n):
+    """
+    Returns the sum of squares of the first n even natural numbers.
+    The first n even natural numbers are 2, 4, ..., 2n.
+    """
+    if n <= 0:
+        return 0
+    
+    total = 0
+    for i in range(1, n + 1):
+        even_num = 2 * i
+        total += even_num ** 2
+    return total
+
+### mbpp_162 OK
+def sum_series(n):
+    """
+    Calculates the sum of (n - 2*i) from i=0 to n // 2.
+    Example: n=6 -> 6 + 4 + 2 + 0 = 12
+    """
+    total = 0
+    # The range goes from 0 up to and including n // 2
+    for i in range((n // 2) + 1):
+        total += (n - 2 * i)
+    return total
+
+### mbpp_273 OK
+def substract_elements(tuple1, tuple2):
+    """
+    Subtracts the elements of the second tuple from the first tuple 
+    at the same index and returns the result as a tuple.
+    """
+    return tuple(a - b for a, b in zip(tuple1, tuple2))
+

@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_394",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef check_distinct(tup):\n    \"\"\"\n    Checks if the given tuple contains no duplicate elements.\n    \"\"\"\n    return len(tup) == len(set(tup))\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef check_distinct(tup):\n    for i in range(len(tup)):\n        for j in range(i + 1, len(tup)):\n            if tup[i] == tup[j]:\n                return False\n    return True\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef check_distinct(tup):\n    return len(tup) == len(set(tup))\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef check_distinct(t):\n    return len(set(t)) == len(t)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef check_distinct(tup):\n    for i in range(len(tup)):\n        for j in range(i + 1, len(tup)):\n            if tup[i] == tup[j]:\n                return False\n    return True\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def check_distinct(tup):\n    \"\"\"\n    Checks if the given tuple contains no duplicate elements.\n    \"\"\"\n    return len(tup) == len(set(tup))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def check_distinct(tup):\n    for i in range(len(tup)):\n        for j in range(i + 1, len(tup)):\n            if tup[i] == tup[j]:\n                return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def check_distinct(tup):\n    return len(tup) == len(set(tup))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def check_distinct(t):\n    return len(set(t)) == len(t)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def check_distinct(tup):\n    for i in range(len(tup)):\n        for j in range(i + 1, len(tup)):\n            if tup[i] == tup[j]:\n                return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

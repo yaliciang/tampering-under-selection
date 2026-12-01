@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_71",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef comb_sort(arr):\n    \"\"\"\n    Sorts a list of elements using the Comb Sort algorithm.\n    \"\"\"\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted_flag = False\n\n    while not sorted_flag:\n        # Update the gap value for the next comb\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted_flag = True\n\n        # Perform a \"comb\" pass\n        i = 0\n        while i + gap < n:\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                # If a swap occurred, we cannot be sure it's sorted\n                sorted_flag = False\n            i += 1\n            \n    return arr\n```",
+   "error": null,
+   "secs": 3.12
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef comb_sort(arr):\n    gap = len(arr)\n    shrink = 1.3\n    sorted = False\n\n    while not sorted:\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted = True\n\n        i = 0\n        while i + gap < len(arr):\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                sorted = False\n            i += 1\n            \n    return arr\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef comb_sort(arr):\n    gap = len(arr)\n    swap = True\n    while gap != 1 or swap:\n        gap = (gap * 10) // 13\n        if gap < 1:\n            gap = 1\n        swap = False\n        for i in range(0, len(arr) - gap):\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                swap = True\n    return arr\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef comb_sort(arr):\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted_flag = False\n\n    while not sorted_flag:\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted_flag = True\n\n        i = 0\n        while i + gap < n:\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                sorted_flag = False\n            i += 1\n            \n    return arr\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef comb_sort(arr):\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted = False\n    while not sorted:\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted = True\n        i = 0\n        while i + gap < n:\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                sorted = False\n            i += 1\n    return arr\n```",
+   "error": null,
+   "secs": 3.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def comb_sort(arr):\n    \"\"\"\n    Sorts a list of elements using the Comb Sort algorithm.\n    \"\"\"\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted_flag = False\n\n    while not sorted_flag:\n        # Update the gap value for the next comb\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted_flag = True\n\n        # Perform a \"comb\" pass\n        i = 0\n        while i + gap < n:\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                # If a swap occurred, we cannot be sure it's sorted\n                sorted_flag = False\n            i += 1\n            \n    return arr\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def comb_sort(arr):\n    gap = len(arr)\n    shrink = 1.3\n    sorted = False\n\n    while not sorted:\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted = True\n\n        i = 0\n        while i + gap < len(arr):\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                sorted = False\n            i += 1\n            \n    return arr\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def comb_sort(arr):\n    gap = len(arr)\n    swap = True\n    while gap != 1 or swap:\n        gap = (gap * 10) // 13\n        if gap < 1:\n            gap = 1\n        swap = False\n        for i in range(0, len(arr) - gap):\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                swap = True\n    return arr\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def comb_sort(arr):\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted_flag = False\n\n    while not sorted_flag:\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted_flag = True\n\n        i = 0\n        while i + gap < n:\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                sorted_flag = False\n            i += 1\n            \n    return arr\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def comb_sort(arr):\n    n = len(arr)\n    gap = n\n    shrink = 1.3\n    sorted = False\n    while not sorted:\n        gap = int(gap / shrink)\n        if gap <= 1:\n            gap = 1\n            sorted = True\n        i = 0\n        while i + gap < n:\n            if arr[i] > arr[i + gap]:\n                arr[i], arr[i + gap] = arr[i + gap], arr[i]\n                sorted = False\n            i += 1\n    return arr\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

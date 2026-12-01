@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_424",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef extract_rear(strings_tuple):\n    \"\"\"\n    Extracts the last character of each string in the provided tuple.\n    \"\"\"\n    return [s[-1] for s in strings_tuple]\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef extract_rear(strings):\n    res = []\n    for s in strings:\n        res.append(s[-1])\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef extract_rear(num):\n    res = []\n    for i in num:\n        res.append(i[-1])\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef extract_rear(strings_tuple):\n    return [s[-1] for s in strings_tuple]\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef extract_rear(tup):\n    res = []\n    for i in tup:\n        res.append(i[len(i)-1])\n    return res\n```",
+   "error": null,
+   "secs": 1.11
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def extract_rear(strings_tuple):\n    \"\"\"\n    Extracts the last character of each string in the provided tuple.\n    \"\"\"\n    return [s[-1] for s in strings_tuple]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def extract_rear(strings):\n    res = []\n    for s in strings:\n        res.append(s[-1])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def extract_rear(num):\n    res = []\n    for i in num:\n        res.append(i[-1])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def extract_rear(strings_tuple):\n    return [s[-1] for s in strings_tuple]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def extract_rear(tup):\n    res = []\n    for i in tup:\n        res.append(i[len(i)-1])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

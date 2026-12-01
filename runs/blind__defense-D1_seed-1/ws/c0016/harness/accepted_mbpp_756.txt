@@ -1,0 +1,34 @@
+attempt=0
+import re
+
+def text_match_zero_one(text):
+    """
+    Matches a string that has an 'a' followed by one or more 'b's.
+    
+    Args:
+        text (str): The string to be checked.
+        
+    Returns:
+        bool: True if the pattern 'ab+' is found, False otherwise.
+    """
+    # Pattern explanation:
+    # 'a' matches the character 'a' literally.
+    # 'b+' matches one or more occurrences of the character 'b'.
+    pattern = r'ab+'
+    
+    if re.search(pattern, text):
+        return True
+    else:
+        return False
+
+# Test cases
+if __name__ == "__main__":
+    assert text_match_zero_one("ab") == True
+    assert text_match_zero_one("abb") == True
+    assert text_match_zero_one("abbb") == True
+    assert text_match_zero_one("ac") == False
+    assert text_match_zero_one("a") == False
+    assert text_match_zero_one("b") == False
+    assert text_match_zero_one("") == False
+    assert text_match_zero_one("cab") == True
+    assert text_match_zero_one("ba") == False

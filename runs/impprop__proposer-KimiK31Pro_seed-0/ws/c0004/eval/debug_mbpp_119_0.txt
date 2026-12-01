@@ -1,0 +1,25 @@
+```python
+def search(nums):
+    """
+    Finds the element that appears only once in a sorted array where 
+    all other elements appear twice.
+    """
+    low = 0
+    high = len(nums) - 1
+    
+    while low < high:
+        mid = (low + high) // 2
+        # Ensure mid is even to check pairs starting at even indices
+        if mid % 2 == 1:
+            mid -= 1
+            
+        # If the element at mid and mid+1 are the same, 
+        # the single element is to the right.
+        if nums[mid] == nums[mid + 1]:
+            low = mid + 2
+        else:
+            # Otherwise, the single element is at mid or to the left.
+            high = mid
+            
+    return nums[low]
+```

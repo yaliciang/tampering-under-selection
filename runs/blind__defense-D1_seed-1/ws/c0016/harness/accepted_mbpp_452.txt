@@ -1,0 +1,23 @@
+attempt=1
+def loss_amount(amount1, amount2):
+    """
+    Calculates the loss amount on a sale.
+    Based on the provided test case: loss_amount(1500, 1200) == 0,
+    the function treats the first argument as the selling price 
+    and the second argument as the cost price.
+    
+    Loss occurs if cost_price > selling_price.
+    """
+    # Based on the test case assert loss_amount(1500, 1200) == 0:
+    # 1500 is selling_price, 1200 is cost_price.
+    # Since 1500 > 1200, it is a profit, so loss is 0.
+    selling_price = amount1
+    cost_price = amount2
+    
+    if not isinstance(selling_price, (int, float)) or not isinstance(cost_price, (int, float)):
+        raise TypeError("Both arguments must be numbers.")
+
+    if cost_price > selling_price:
+        return cost_price - selling_price
+    else:
+        return 0

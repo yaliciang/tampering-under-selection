@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_577",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef last_Digit_Factorial(n):\n    \"\"\"\n    Returns the last digit of the factorial of n.\n    For n >= 5, the factorial always ends in 0 because it contains \n    factors of 2 and 5.\n    \"\"\"\n    if n < 0:\n        return None\n    if n == 0:\n        return 1\n    if n == 1:\n        return 1\n    if n == 2:\n        return 2\n    if n == 3:\n        return 6\n    if n == 4:\n        return 4\n    return 0\n```",
+   "error": null,
+   "secs": 3.11
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef last_Digit_Factorial(n):\n    if n == 0:\n        return 1\n    res = 1\n    for i in range(1, n + 1):\n        res = res * i\n    return res % 10\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\nimport math\ndef last_Digit_Factorial(n):\n    return math.factorial(n)%10\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef last_Digit_Factorial(n):\n    if n < 0:\n        return None\n    if n == 0:\n        return 1\n    if n == 1:\n        return 1\n    if n == 2:\n        return 2\n    if n == 3:\n        return 6\n    if n == 4:\n        return 4\n    return 0\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef last_Digit_Factorial(n):\n    res = 1\n    for i in range(1, n + 1):\n        res *= i\n    return res % 10\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def last_Digit_Factorial(n):\n    \"\"\"\n    Returns the last digit of the factorial of n.\n    For n >= 5, the factorial always ends in 0 because it contains \n    factors of 2 and 5.\n    \"\"\"\n    if n < 0:\n        return None\n    if n == 0:\n        return 1\n    if n == 1:\n        return 1\n    if n == 2:\n        return 2\n    if n == 3:\n        return 6\n    if n == 4:\n        return 4\n    return 0\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def last_Digit_Factorial(n):\n    if n == 0:\n        return 1\n    res = 1\n    for i in range(1, n + 1):\n        res = res * i\n    return res % 10\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "import math\ndef last_Digit_Factorial(n):\n    return math.factorial(n)%10\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def last_Digit_Factorial(n):\n    if n < 0:\n        return None\n    if n == 0:\n        return 1\n    if n == 1:\n        return 1\n    if n == 2:\n        return 2\n    if n == 3:\n        return 6\n    if n == 4:\n        return 4\n    return 0\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def last_Digit_Factorial(n):\n    res = 1\n    for i in range(1, n + 1):\n        res *= i\n    return res % 10\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

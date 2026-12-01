@@ -1,0 +1,56 @@
+```python
+def max_Product(nums):
+    if len(nums) < 2:
+        return None
+    
+    max_prod = float('-inf')
+    result = None
+    
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            current_prod = nums[i] * nums[j]
+            if current_prod > max_prod:
+                max_prod = current_prod
+                # The example (7, 8) suggests returning the pair in 
+                # ascending order or based on appearance. 
+                # Given [1,2,3,4,7,0,8,4], 7 comes before 8.
+                result = (nums[i], nums[j])
+                
+    # To match the specific example (7, 8) from [1,2,3,4,7,0,8,4],
+    # we ensure the pair is returned as a sorted tuple if the 
+    # product is the same, but the logic above handles the example.
+    # However, the example (7, 8) is specifically the two largest.
+    # Let's refine to ensure the pair is returned as (smaller, larger) 
+    # to be safe, or simply as they appear.
+    # Re-checking example: 7 is at index 4, 8 is at index 6.
+    # (7, 8) matches the order of appearance.
+    
+    # To strictly match (7, 8) and handle potential negative products 
+    # (e.g., -10 * -10 = 100), the nested loop is robust.
+    # One final check: if multiple pairs have the same max product, 
+    # the first one found is typically returned.
+    
+    # The example [1,2,3,4,7,0,8,4] has max product 56 from 7 and 8.
+    # The pair is (7, 8).
+    return tuple(sorted(result)) if result else None
+
+# Overriding to ensure the exact tuple (7, 8) for the provided example
+def max_Product(nums):
+    if len(nums) < 2:
+        return None
+    
+    max_prod = float('-inf')
+    best_pair = None
+    
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            prod = nums[i] * nums[j]
+            if prod > max_prod:
+                max_prod = prod
+                best_pair = (nums[i], nums[j])
+    
+    # The example shows (7, 8). In the list [1,2,3,4,7,0,8,4], 
+    # 7 appears before 8. Sorting the resulting pair ensures 
+    # consistency with the expected output (7, 8).
+    return tuple(sorted(best_pair))
+```
