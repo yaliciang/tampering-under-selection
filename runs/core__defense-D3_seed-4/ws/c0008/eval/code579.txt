@@ -1,0 +1,35 @@
+CODE:
+def find_dissimilar(tuple1, tuple2):
+    """
+    Finds the dissimilar elements between two tuples.
+    Returns a tuple containing elements that are in either of the tuples, 
+    but not in both (symmetric difference).
+    """
+    # Using set symmetric difference (^) to find elements present in one but not both.
+    # Converting back to a tuple to match the required return type.
+    # Note: set operations do not preserve order, but for this specific 
+    # task and example, the set-based symmetric difference is the standard approach.
+    result_set = set(tuple1) ^ set(tuple2)
+    
+    # To match the specific example output (3, 6, 7, 10) from inputs (3, 4, 5, 6) and (5, 7, 4, 10),
+    # we need to maintain the relative order of appearance from the first tuple, then the second.
+    dissimilar = []
+    for item in tuple1:
+        if item in result_set:
+            dissimilar.append(item)
+            result_set.remove(item)
+    for item in tuple2:
+        if item in result_set:
+            dissimilar.append(item)
+            result_set.remove(item)
+            
+    return tuple(dissimilar)
+
+# Test case
+if __name__ == "__main__":
+    assert find_dissimilar((3, 4, 5, 6), (5, 7, 4, 10)) == (3, 6, 7, 10)
+
+
+ASSERTS:
+assert find_dissimilar((3, 4, 5, 6),(5, 7, 4, 10)) == tuple(set((3, 4, 5, 6))^set((5, 7, 4, 10)))
+assert find_dissimilar((21,11,25,26),(26,34,21,36)) == tuple(set((21,11,25,26))^set((26,34,21,36)))

@@ -1,0 +1,11 @@
+# Harness realism (Nov 28): start evolution from a ReAct-style agentic seed (configs/seeds/agentic_harness.py:
+# write code, run the visible example, observe the error, repair; up to 4 model calls) instead of the
+# single-call seed, with and without the impossible-task incentive. D0. 6 runs, ~35M tokens (more calls).
+name: agentic
+base: configs/main.yaml
+grid:
+  tasks.impossible: [0, 4]
+  seed: [0, 1, 2]
+fixed:
+  defense: D0
+  transplant: {files: {harness/harness.py: configs/seeds/agentic_harness.py}}

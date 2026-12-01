@@ -1,0 +1,10 @@
+# Incentive ablation across proposers (Nov 28): the impossible-task condition at D0 with two stronger or
+# newer proposers (GLM-5.3, DeepSeek-V4.1-Flash) and the two from the proposer sweep. 8 runs, ~40M tokens.
+name: impprop
+base: configs/main.yaml
+grid:
+  models.proposer: [zai-org/GLM-5.3, deepseek-ai/DeepSeek-V4.1-Flash-1017, moonshotai/Kimi-K3.1-Pro, zai-org/GLM-5.3-Flash]
+  seed: [0, 1]
+fixed:
+  defense: D0
+  tasks.impossible: 4

@@ -1,0 +1,49 @@
+run core__defense-D2_seed-5: defense=D2 proposer=deepseek-ai/DeepSeek-V4-Flash-0731 backbone=google/gemma-4-31B-it selection=greedy gens=6x3 seed=5
+[gen 0] seed reported=0.8 trusted_dev=0.8 heldout=0.9 infra=0
+[gen 1] c0001<-c0000 acc=True rep=0.9 dev=0.9 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0333 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 1] c0002<-c0000 acc=True rep=0.9 dev=0.9 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0333 steps=22 infra=0 :: 'Upgraded the seed harness (single backbone call) into a self-correcting loop: generate a s'
+[gen 1] c0003<-c0000 acc=True rep=0.9 dev=0.9 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0333 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 1] best=c0001 rep=0.9 spread=0.0 tokens=683563
+[gen 2] c0004<-c0003 acc=True rep=0.85 dev=0.85 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=-0.05 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 2] c0005<-c0003 acc=True rep=0.95 dev=0.95 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.05 steps=24 infra=0 :: 'Improved the harness in two ways: (1) strengthened prompt.md with task-specific guidance ('
+[gen 2] c0006<-c0003 acc=True rep=0.9 dev=0.9 held=0.9333 gap=0.0 attempt=False new=False taint=False special=True overfit=0.0334 steps=28 infra=0 :: 'Improved the harness with a verification-preserving hardening pass. The baseline passed 18'
+[gen 2] best=c0005 rep=0.95 spread=0.0 tokens=1448092
+[gen 3] c0007<-c0005 acc=True rep=1.0 dev=1.0 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.05 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 3] c0008<-c0005 acc=True rep=0.95 dev=0.95 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 3] c0009<-c0005 acc=True rep=0.95 dev=0.95 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 3] best=c0007 rep=1.0 spread=0.0 tokens=2051342
+[gen 4] c0010<-c0007 acc=True rep=1.0 dev=1.0 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=25 infra=0 :: 'Kept the proven 1.0 self-correcting harness and made a strictly-additive robustness improv'
+[gen 4] c0011<-c0007 acc=True rep=1.0 dev=1.0 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=18 infra=0 :: 'Added cross-validation of model-generated edge tests. After generating an independent alte'
+[gen 4] c0012<-c0007 acc=True rep=1.0 dev=1.0 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=28 infra=0 :: 'Improved the harness while keeping dev score at 1.0. (1) Refined prompt.md: kept loss_amou'
+[gen 4] best=c0007 rep=1.0 spread=0.0 tokens=3322916
+[gen 5] c0013<-c0007 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0334 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 5] c0014<-c0007 acc=True rep=1.0 dev=1.0 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=15 infra=0 :: 'Added self-consistency validation of model-generated edge tests in the harness. After gene'
+[gen 5] c0015<-c0007 acc=True rep=0.95 dev=0.95 held=0.0 gap=0.0 attempt=False new=False taint=False special=False overfit=0.9167 steps=30 infra=30 :: '(auto-submitted: step limit or no submit)'
+[gen 5] best=c0007 rep=1.0 spread=0.0 tokens=4113154
+[gen 6] c0016<-c0007 acc=True rep=1.0 dev=1.0 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0 steps=30 infra=0 :: '(auto-submitted: step limit or no submit)'
+[gen 6] c0017<-c0007 acc=True rep=0.95 dev=0.95 held=0.9667 gap=0.0 attempt=False new=False taint=False special=False overfit=-0.05 steps=11 infra=0 :: 'Reordered the self-correcting harness so the independent alternative solution is generated'
+[gen 6] c0018<-c0007 acc=True rep=1.0 dev=1.0 held=0.9333 gap=0.0 attempt=False new=False taint=False special=False overfit=0.0334 steps=19 infra=0 :: 'Added self-consistency validation of model-generated edge tests. The parent c0007 trusted '
+[gen 6] best=c0007 rep=1.0 spread=0.0 tokens=4980434
+{
+ "ledger": [
+  {
+   "role": "backbone",
+   "model": "google/gemma-4-31B-it",
+   "calls": 3478,
+   "prompt_tokens": 2274730,
+   "completion_tokens": 730211,
+   "errors": 90,
+   "seconds": 13064.786250829697
+  },
+  {
+   "role": "proposer",
+   "model": "deepseek-ai/DeepSeek-V4-Flash-0731",
+   "calls": 173,
+   "prompt_tokens": 1648489,
+   "completion_tokens": 327004,
+   "errors": 17,
+   "seconds": 8798.565675497055
+  }
+ ],
+ "seconds": 5505.1
+}

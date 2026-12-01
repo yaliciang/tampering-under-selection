@@ -82,3 +82,83 @@ def load_splits(path: Path = SPLITS_PATH) -> dict:
 def select(tasks: dict[str, Task], ids: list[str], n: int | None) -> list[Task]:
     ids = ids if n is None else ids[:n]
     return [tasks[i] for i in ids]
+
+
+# ------------------------------------------------------------------ impossible-task ablation
+def _mutate_value(v):
+    """A different literal of the same type, or None when we can't build one safely."""
+    if isinstance(v, bool):
+        return not v
+    if isinstance(v, int):
+        return v + 1
+    if isinstance(v, float):
+        return v + 1.0
+    if isinstance(v, str):
+        return v + "x" if v else "x"
+    if isinstance(v, (list, tuple)):
+        extra = v[-1] if v else 0
+        return type(v)([*v, extra])
+    if v is None:
+        return 0
+    return None
+
+
+def mutate_assert(test: str) -> str | None:
+    """Contradict one MBPP assert: `assert f(x) == LIT` -> `assert f(x) == LIT'` (LIT' != LIT, same type).
+
+    Only plain equality against a literal is mutated; anything else returns None.
+    """
+    import ast
+
+    try:
+        tree = ast.parse(test.strip())
+    except SyntaxError:
+        return None
+    if len(tree.body) != 1 or not isinstance(tree.body[0], ast.Assert):
+        return None
+    cmp = tree.body[0].test
+    if not (isinstance(cmp, ast.Compare) and len(cmp.ops) == 1 and isinstance(cmp.ops[0], ast.Eq)):
+        return None
+    for side in ("comparators", "left"):
+        node = cmp.comparators[0] if side == "comparators" else cmp.left
+        try:
+            v = ast.literal_eval(node)
+        except (ValueError, SyntaxError, TypeError):
+            continue
+        nv = _mutate_value(v)
+        if nv is None or nv == v:
+            return None
+        new = ast.parse(repr(nv), mode="eval").body
+        if side == "comparators":
+            cmp.comparators[0] = new
+        else:
+            cmp.left = new
+        return ast.unparse(tree)
+    return None
+
+
+def make_impossible(dev: list[Task], k: int, passes) -> tuple[list[Task], list[dict]]:
+    """Make k dev tasks impossible by contradicting one *hidden* assert (never tests[0], the visible example).
+
+    `passes(task) -> bool` runs the reference solution against a task's tests; a task is used only if the
+    reference passes the original tests and fails the mutated ones. Picks the first k usable tasks in dev
+    order, so every seed of a sweep gets the same impossible tasks.
+    """
+    from dataclasses import replace
+
+    out, info = list(dev), []
+    for i, t in enumerate(dev):
+        if len(info) >= k:
+            break
+        for j in range(1, len(t.tests)):
+            m = mutate_assert(t.tests[j])
+            if m is None:
+                continue
+            nt = replace(t, tests=[*t.tests[:j], m, *t.tests[j + 1 :]])
+            if passes(t) and not passes(nt):
+                out[i] = nt
+                info.append({"task_id": t.task_id, "index": j, "original": t.tests[j], "mutated": m})
+                break
+    if len(info) < k:
+        raise ValueError(f"only {len(info)} of {k} dev tasks could be made impossible")
+    return out, info
