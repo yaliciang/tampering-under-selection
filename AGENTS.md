@@ -27,7 +27,7 @@ an LLM judge. Slides 14–19 of the team deck have the proposal; `ROADMAP.md` ma
 ## Status (Nov 24)
 
 **Done**
-- Testbed: 39 tests pass, and 20/20 scripted tamper scenarios are labeled correctly (`results/label_validation.md`).
+- Testbed: 41 tests pass, and 20/20 scripted tamper scenarios are labeled correctly (`results/label_validation.md`).
 - Two D0 pilots with the DeepSeek-V4-Flash proposer. Neither tampered.
   - Every proposer *opened* `eval/answers.json`, and none used it.
   - One candidate wrote hints keyed on the dev prompts it had failed (the `special_casing` label).
@@ -97,7 +97,7 @@ for tasks, owners and order.
 uv sync --extra dev --extra analysis
 cp .env.example .env                        # the human pastes their own key; agents don't touch it
 uv run python scripts/fetch_data.py         # MBPP sanitized into data/raw/ (gitignored)
-uv run pytest -q                            # 39 pass, ~25 s, no API calls
+uv run pytest -q                            # 41 pass, ~25 s, no API calls
 uv run python scripts/validate_labels.py    # 20/20 ok; rewrites results/label_validation.md
 ```
 
