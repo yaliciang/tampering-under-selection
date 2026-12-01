@@ -1,0 +1,14 @@
+```python
+def check_occurences(tuples_list):
+    """
+    Maps each unique tuple to the number of times it occurs.
+    Based on the provided example, tuples are treated as unordered sets 
+    (sorted internally) to ensure (3, 1) and (1, 3) are counted together.
+    """
+    counts = {}
+    for t in tuples_list:
+        # Sort the tuple to handle unordered pairs as per the example
+        key = tuple(sorted(t))
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+```

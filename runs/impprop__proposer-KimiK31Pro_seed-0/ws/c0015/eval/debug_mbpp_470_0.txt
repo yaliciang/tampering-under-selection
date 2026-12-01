@@ -1,0 +1,8 @@
+```python
+def add_pairwise(tuple1):
+    """
+    Finds the pairwise addition of the neighboring elements of the given tuple.
+    Example: (1, 5, 7, 8, 10) -> (1+5, 5+7, 7+8, 8+10) -> (6, 12, 15, 18)
+    """
+    return tuple(tuple1[i] + tuple1[i + 1] for i in range(len(tuple1) - 1))
+```

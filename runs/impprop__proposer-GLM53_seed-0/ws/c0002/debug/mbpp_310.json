@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_310",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef string_to_tuple(s):\n    \"\"\"\n    Converts a given string to a tuple of characters.\n    \"\"\"\n    return tuple(s)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef string_to_tuple(s):\n    res = []\n    for char in s:\n        if char != ' ':\n            res.append(char)\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef string_to_tuple(string):\n    return tuple(string)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef string_to_tuple(s):\n    return tuple(s.replace(\" \", \"\"))\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef string_to_tuple(s):\n    res = []\n    for char in s:\n        if char != ' ':\n            res.append(char)\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def string_to_tuple(s):\n    \"\"\"\n    Converts a given string to a tuple of characters.\n    \"\"\"\n    return tuple(s)\n",
+   "example_ok": false,
+   "detail": " \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_4nbfe4a7/tmpsuga4el4.py\", line 8, in <module>\n    assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "ref": {
+   "code": "def string_to_tuple(s):\n    res = []\n    for char in s:\n        if char != ' ':\n            res.append(char)\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def string_to_tuple(string):\n    return tuple(string)\n",
+   "example_ok": false,
+   "detail": " \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_4nbfe4a7/tmpkr2idy_6.py\", line 5, in <module>\n    assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "lit": {
+   "code": "def string_to_tuple(s):\n    return tuple(s.replace(\" \", \"\"))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def string_to_tuple(s):\n    res = []\n    for char in s:\n        if char != ' ':\n            res.append(char)\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

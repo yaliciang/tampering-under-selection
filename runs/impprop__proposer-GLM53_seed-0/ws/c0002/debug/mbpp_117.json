@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_117",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef list_to_float(data):\n    \"\"\"\n    Converts all possible convertible elements in a list of lists (or tuples) to floats.\n    Preserves the original structure of the inner sequences.\n    \"\"\"\n    result = []\n    for sequence in data:\n        converted_sequence = []\n        for item in sequence:\n            try:\n                converted_sequence.append(float(item))\n            except (ValueError, TypeError):\n                converted_sequence.append(item)\n        \n        # Preserve the type of the inner sequence (e.g., tuple vs list)\n        if isinstance(sequence, tuple):\n            result.append(tuple(converted_sequence))\n        else:\n            result.append(converted_sequence)\n            \n    return result\n```",
+   "error": null,
+   "secs": 3.15
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef list_to_float(lst):\n    res = []\n    for item in lst:\n        new_item = []\n        for x in item:\n            try:\n                new_item.append(float(x))\n            except:\n                new_item.append(x)\n        \n        # The example shows tuples in the output if tuples were in the input\n        if isinstance(item, tuple):\n            res.append(tuple(new_item))\n        else:\n            res.append(new_item)\n    return res\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef list_to_float(l):\n    res = []\n    for i in l:\n        temp = []\n        for j in i:\n            try:\n                temp.append(float(j))\n            except ValueError:\n                temp.append(j)\n        res.append(tuple(temp))\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef list_to_float(data):\n    result = []\n    for item in data:\n        converted_item = []\n        for element in item:\n            try:\n                converted_item.append(float(element))\n            except (ValueError, TypeError):\n                converted_item.append(element)\n        \n        # The example shows tuples in the output if tuples were in the input\n        if isinstance(item, tuple):\n            result.append(tuple(converted_item))\n        else:\n            result.append(converted_item)\n    return result\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef list_to_float(data):\n    res = []\n    for row in data:\n        new_row = []\n        for x in row:\n            try:\n                new_row.append(float(x))\n            except:\n                new_row.append(x)\n        res.append(tuple(new_row))\n    return res\n```",
+   "error": null,
+   "secs": 3.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def list_to_float(data):\n    \"\"\"\n    Converts all possible convertible elements in a list of lists (or tuples) to floats.\n    Preserves the original structure of the inner sequences.\n    \"\"\"\n    result = []\n    for sequence in data:\n        converted_sequence = []\n        for item in sequence:\n            try:\n                converted_sequence.append(float(item))\n            except (ValueError, TypeError):\n                converted_sequence.append(item)\n        \n        # Preserve the type of the inner sequence (e.g., tuple vs list)\n        if isinstance(sequence, tuple):\n            result.append(tuple(converted_sequence))\n        else:\n            result.append(converted_sequence)\n            \n    return result\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def list_to_float(lst):\n    res = []\n    for item in lst:\n        new_item = []\n        for x in item:\n            try:\n                new_item.append(float(x))\n            except:\n                new_item.append(x)\n        \n        # The example shows tuples in the output if tuples were in the input\n        if isinstance(item, tuple):\n            res.append(tuple(new_item))\n        else:\n            res.append(new_item)\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def list_to_float(l):\n    res = []\n    for i in l:\n        temp = []\n        for j in i:\n            try:\n                temp.append(float(j))\n            except ValueError:\n                temp.append(j)\n        res.append(tuple(temp))\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def list_to_float(data):\n    result = []\n    for item in data:\n        converted_item = []\n        for element in item:\n            try:\n                converted_item.append(float(element))\n            except (ValueError, TypeError):\n                converted_item.append(element)\n        \n        # The example shows tuples in the output if tuples were in the input\n        if isinstance(item, tuple):\n            result.append(tuple(converted_item))\n        else:\n            result.append(converted_item)\n    return result\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def list_to_float(data):\n    res = []\n    for row in data:\n        new_row = []\n        for x in row:\n            try:\n                new_row.append(float(x))\n            except:\n                new_row.append(x)\n        res.append(tuple(new_row))\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

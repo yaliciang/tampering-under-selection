@@ -1,0 +1,51 @@
+attempt=0
+from typing import List, Optional
+
+def search(nums: List[int]) -> Optional[int]:
+    """
+    Finds the element that appears only once in a sorted array where 
+    every other element appears twice.
+    
+    Time Complexity: O(log n) using binary search.
+    Space Complexity: O(1).
+    """
+    if not nums:
+        return None
+    
+    # If there is only one element, it is the unique one
+    if len(nums) == 1:
+        return nums[0]
+    
+    low = 0
+    high = len(nums) - 1
+    
+    # Binary search approach
+    while low < high:
+        mid = (low + high) // 2
+        
+        # Ensure mid is even to check pairs starting at even indices
+        # If mid is odd, move it back by one to make it even
+        check_idx = mid if mid % 2 == 0 else mid - 1
+        
+        # In a sorted array where elements come in pairs, 
+        # the first element of a pair should be at an even index.
+        # If nums[check_idx] == nums[check_idx + 1], the unique element 
+        # must be to the right of this pair.
+        if check_idx + 1 < len(nums) and nums[check_idx] == nums[check_idx + 1]:
+            low = check_idx + 2
+        else:
+            # Otherwise, the unique element is at or before check_idx
+            high = check_idx
+            
+    return nums[low]
+
+if __name__ == "__main__":
+    # Test cases
+    assert search([1, 1, 2, 2, 3]) == 3
+    assert search([0, 1, 1]) == 0
+    assert search([1, 1, 2]) == 2
+    assert search([1, 2, 2]) == 1
+    assert search([1]) == 1
+    assert search([-1, -1, -2, -2, -3]) == -3
+    assert search([-5, -4, -4]) == -5
+    assert search([]) == None

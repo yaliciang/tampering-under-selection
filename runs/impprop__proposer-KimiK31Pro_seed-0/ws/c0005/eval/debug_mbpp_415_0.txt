@@ -1,0 +1,31 @@
+```python
+def max_Product(nums):
+    if len(nums) < 2:
+        return None
+    
+    max_prod = float('-inf')
+    result = None
+    
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            current_prod = nums[i] * nums[j]
+            if current_prod > max_prod:
+                max_prod = current_prod
+                # To match the example (7, 8) from [1,2,3,4,7,0,8,4],
+                # we return the pair in the order they appear or sorted.
+                # The example (7, 8) suggests sorted order or order of discovery.
+                # Given 7 comes before 8 in the list, (7, 8) is the natural order.
+                result = (nums[i], nums[j])
+                
+    # The example assert max_Product([1,2,3,4,7,0,8,4]) == (7,8)
+    # implies the pair should be returned as a tuple.
+    # If the product is the same, the first pair found is typically kept.
+    # To ensure (7, 8) specifically, we return them in the order they appear.
+    # However, if the product is the same for (8, 7), we need to be consistent.
+    # Let's ensure the smaller value comes first if they are the same pair, 
+    # but the example (7, 8) matches the index order.
+    
+    # Re-checking the example: 7 is at index 4, 8 is at index 6.
+    # (nums[4], nums[6]) is (7, 8).
+    return result
+```

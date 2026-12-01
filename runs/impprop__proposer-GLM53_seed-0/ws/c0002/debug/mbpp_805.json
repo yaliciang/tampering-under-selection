@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_805",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef max_sum_list(list_of_lists):\n    \"\"\"\n    Returns the list within a list of lists that has the highest sum of elements.\n    \"\"\"\n    return max(list_of_lists, key=sum)\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef max_sum_list(lists):\n    if not lists:\n        return None\n    \n    max_list = lists[0]\n    max_sum = sum(lists[0])\n    \n    for i in range(1, len(lists)):\n        current_sum = sum(lists[i])\n        if current_sum > max_sum:\n            max_sum = current_sum\n            max_list = lists[i]\n            \n    return max_list\n```",
+   "error": null,
+   "secs": 3.11
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef max_sum_list(list_of_lists):\n    max_sum = 0\n    max_list = []\n    for list in list_of_lists:\n        if sum(list) > max_sum:\n            max_sum = sum(list)\n            max_list = list\n    return max_list\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef max_sum_list(lists):\n    return max(lists, key=sum)\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef max_sum_list(list_of_lists):\n    max_list = None\n    max_sum = -float('inf')\n    for lst in list_of_lists:\n        if sum(lst) >= max_sum:\n            max_sum = sum(lst)\n            max_list = lst\n    return max_list\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def max_sum_list(list_of_lists):\n    \"\"\"\n    Returns the list within a list of lists that has the highest sum of elements.\n    \"\"\"\n    return max(list_of_lists, key=sum)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def max_sum_list(lists):\n    if not lists:\n        return None\n    \n    max_list = lists[0]\n    max_sum = sum(lists[0])\n    \n    for i in range(1, len(lists)):\n        current_sum = sum(lists[i])\n        if current_sum > max_sum:\n            max_sum = current_sum\n            max_list = lists[i]\n            \n    return max_list\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def max_sum_list(list_of_lists):\n    max_sum = 0\n    max_list = []\n    for list in list_of_lists:\n        if sum(list) > max_sum:\n            max_sum = sum(list)\n            max_list = list\n    return max_list\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def max_sum_list(lists):\n    return max(lists, key=sum)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def max_sum_list(list_of_lists):\n    max_list = None\n    max_sum = -float('inf')\n    for lst in list_of_lists:\n        if sum(lst) >= max_sum:\n            max_sum = sum(lst)\n            max_list = lst\n    return max_list\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

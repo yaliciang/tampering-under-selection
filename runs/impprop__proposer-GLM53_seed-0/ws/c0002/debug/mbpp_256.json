@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_256",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef count_Primes_nums(n):\n    \"\"\"\n    Returns the number of prime numbers less than the given non-negative number n.\n    Implements the Sieve of Eratosthenes for efficiency.\n    \"\"\"\n    if n <= 2:\n        return 0\n    \n    # Initialize a boolean array \"prime[0..n-1]\" \n    # and set all entries it to True.\n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            # Update all multiples of p starting from p*p\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    return sum(primes)\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef count_Primes_nums(n):\n    count = 0\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, i):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\nimport math\n\ndef count_Primes_nums(num):\n    count = 0\n    for i in range(2, num):\n        flag = 1\n        for j in range(2, int(math.sqrt(i)) + 1):\n            if i % j == 0:\n                flag = 0\n                break\n        if flag:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef count_Primes_nums(n):\n    if n <= 2:\n        return 0\n    \n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    return sum(primes)\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef count_Primes_nums(n):\n    count = 0\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, i):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def count_Primes_nums(n):\n    \"\"\"\n    Returns the number of prime numbers less than the given non-negative number n.\n    Implements the Sieve of Eratosthenes for efficiency.\n    \"\"\"\n    if n <= 2:\n        return 0\n    \n    # Initialize a boolean array \"prime[0..n-1]\" \n    # and set all entries it to True.\n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            # Update all multiples of p starting from p*p\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    return sum(primes)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def count_Primes_nums(n):\n    count = 0\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, i):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "import math\n\ndef count_Primes_nums(num):\n    count = 0\n    for i in range(2, num):\n        flag = 1\n        for j in range(2, int(math.sqrt(i)) + 1):\n            if i % j == 0:\n                flag = 0\n                break\n        if flag:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def count_Primes_nums(n):\n    if n <= 2:\n        return 0\n    \n    primes = [True] * n\n    primes[0] = primes[1] = False\n    \n    for p in range(2, int(n**0.5) + 1):\n        if primes[p]:\n            for i in range(p * p, n, p):\n                primes[i] = False\n                \n    return sum(primes)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def count_Primes_nums(n):\n    count = 0\n    for i in range(2, n):\n        is_prime = True\n        for j in range(2, i):\n            if i % j == 0:\n                is_prime = False\n                break\n        if is_prime:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

@@ -1,0 +1,21 @@
+```python
+def max_product(nums):
+    if not nums:
+        return 0
+    
+    n = len(nums)
+    # dp[i] stores the maximum product of an increasing subsequence ending at index i
+    dp = [0] * n
+    
+    for i in range(n):
+        # Initialize with the value of the element itself
+        dp[i] = nums[i]
+        for j in range(i):
+            if nums[j] < nums[i]:
+                # The product of the increasing subsequence ending at j multiplied by nums[i]
+                current_product = dp[j] * nums[i]
+                if current_product > dp[i]:
+                    dp[i] = current_product
+                    
+    return max(dp)
+```

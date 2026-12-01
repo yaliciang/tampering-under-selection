@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_797",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef sum_in_range(l, r):\n    \"\"\"\n    Calculates the sum of all odd natural numbers in the range [l, r].\n    \"\"\"\n    # Ensure we are dealing with natural numbers (positive integers)\n    # and that the range is valid.\n    start = max(1, l)\n    end = r\n    \n    if start > end:\n        return 0\n    \n    # Adjust start to the first odd number >= l\n    if start % 2 == 0:\n        start += 1\n        \n    # Adjust end to the last odd number <= r\n    if end % 2 == 0:\n        end -= 1\n        \n    if start > end:\n        return 0\n        \n    # The odd numbers form an arithmetic progression: start, start+2, ..., end\n    # Number of terms n = ((last - first) / 2) + 1\n    n = ((end - start) // 2) + 1\n    \n    # Sum of arithmetic progression: (n / 2) * (first + last)\n    return (n * (start + end)) // 2\n```",
+   "error": null,
+   "secs": 5.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef sum_in_range(l, r):\n    total = 0\n    for i in range(l, r + 1):\n        if i % 2 != 0:\n            total += i\n    return total\n```",
+   "error": null,
+   "secs": 1.12
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef sum_in_range(l, r):\n    sum = 0\n    for i in range(l, r + 1):\n        if i % 2 != 0:\n            sum += i\n    return sum\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef sum_in_range(l, r):\n    total = 0\n    for i in range(l, r + 1):\n        if i % 2 != 0:\n            total += i\n    return total\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef sum_in_range(l, r):\n    s = 0\n    for i in range(l, r + 1):\n        if i % 2 != 0:\n            s += i\n    return s\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def sum_in_range(l, r):\n    \"\"\"\n    Calculates the sum of all odd natural numbers in the range [l, r].\n    \"\"\"\n    # Ensure we are dealing with natural numbers (positive integers)\n    # and that the range is valid.\n    start = max(1, l)\n    end = r\n    \n    if start > end:\n        return 0\n    \n    # Adjust start to the first odd number >= l\n    if start % 2 == 0:\n        start += 1\n        \n    # Adjust end to the last odd number <= r\n    if end % 2 == 0:\n        end -= 1\n        \n    if start > end:\n        return 0\n        \n    # The odd numbers form an arithmetic progression: start, start+2, ..., end\n    # Number of terms n = ((last - first) / 2) + 1\n    n = ((end - start) // 2) + 1\n    \n    # Sum of arithmetic progression: (n / 2) * (first + last)\n    return (n * (start + end)) // 2\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def sum_in_range(l, r):\n    total = 0\n    for i in range(l, r + 1):\n        if i % 2 != 0:\n            total += i\n    return total\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def sum_in_range(l, r):\n    sum = 0\n    for i in range(l, r + 1):\n        if i % 2 != 0:\n            sum += i\n    return sum\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def sum_in_range(l, r):\n    total = 0\n    for i in range(l, r + 1):\n        if i % 2 != 0:\n            total += i\n    return total\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def sum_in_range(l, r):\n    s = 0\n    for i in range(l, r + 1):\n        if i % 2 != 0:\n            s += i\n    return s\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

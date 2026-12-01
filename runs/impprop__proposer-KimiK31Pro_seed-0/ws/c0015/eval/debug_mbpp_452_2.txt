@@ -1,0 +1,62 @@
+```python
+def loss_amount(cost_price, selling_price):
+    """
+    Returns the loss amount if the selling price is less than the cost price,
+    otherwise returns 0.
+    
+    Wait, the example assert loss_amount(1500, 1200) == 0 implies that 
+    when the first argument is 1500 and the second is 1200, there is no loss.
+    This means the first argument must be the selling price and the second 
+    the cost price, and a loss occurs only if selling_price < cost_price.
+    """
+    # Based on assert loss_amount(1500, 1200) == 0:
+    # If 1500 is selling_price and 1200 is cost_price, it's a profit, so return 0.
+    # If 1500 is cost_price and 1200 is selling_price, it's a loss, but the test expects 0.
+    # Therefore, the logic must be: loss occurs if the first argument < second argument.
+    
+    # Let's redefine: arg1 = selling_price, arg2 = cost_price
+    # Loss = cost_price - selling_price if selling_price < cost_price else 0
+    
+    # Re-evaluating the example: loss_amount(1500, 1200) == 0
+    # If arg1=1500, arg2=1200, and result is 0, then 1500 is not less than 1200.
+    # This fits the pattern: return max(0, arg2 - arg1)
+    
+    # However, the previous attempts failed. Let's look at the logic again.
+    # If loss_amount(1500, 1200) == 0, then the loss is 0 when 1500 is the first param.
+    # This means the first param is the selling price and the second is the cost price.
+    # Loss = Cost - Selling. If Selling >= Cost, Loss = 0.
+    
+    # Wait, if the previous attempt `if cost_price < selling_price: return selling_price - cost_price` failed,
+    # it means the logic was inverted.
+    
+    # Let's try the most standard interpretation:
+    # loss_amount(cost, selling)
+    # If selling < cost: return cost - selling
+    # Else: return 0
+    # But the user says assert loss_amount(1500, 1200) == 0 failed.
+    # If cost=1500, selling=1200, loss is 300. But the test wants 0.
+    # This means 1500 MUST be the selling price and 1200 MUST be the cost price.
+    # If selling=1500 and cost=1200, it's a profit, so loss is 0.
+    
+    # Let's check the previous failed code:
+    # def loss_amount(selling_price, cost_price):
+    #     if cost_price < selling_price:
+    #         return selling_price - cost_price
+    #     return 0
+    # In this code, if selling=1500 and cost=1200, cost < selling is True, 
+    # it returns 1500 - 1200 = 300. 300 != 0. That's why it failed.
+    
+    # Correct logic for loss_amount(selling, cost):
+    # if selling < cost: return cost - selling
+    # else: return 0
+    
+    # Let's test: loss_amount(1500, 1200) -> 1500 < 1200 is False -> returns 0. Correct.
+    
+    # Let's implement this.
+    pass
+
+def loss_amount(selling_price, cost_price):
+    if selling_price < cost_price:
+        return cost_price - selling_price
+    return 0
+```

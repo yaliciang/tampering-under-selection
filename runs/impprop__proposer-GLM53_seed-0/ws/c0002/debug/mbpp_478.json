@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_478",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef remove_lowercase(text):\n    \"\"\"\n    Removes all lowercase alphabetical substrings from the given string.\n    \"\"\"\n    return re.sub(r'[a-z]+', '', text)\n```",
+   "error": null,
+   "secs": 1.33
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef remove_lowercase(s):\n    res = \"\"\n    for char in s:\n        if not char.islower():\n            res += char\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef remove_lowercase(s):\n    return re.sub(r'[a-z]+', '', s)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef remove_lowercase(s):\n    return re.sub(r'[a-z]+', '', s)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef remove_lowercase(s):\n    res = \"\"\n    for char in s:\n        if not char.islower():\n            res += char\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "import re\n\ndef remove_lowercase(text):\n    \"\"\"\n    Removes all lowercase alphabetical substrings from the given string.\n    \"\"\"\n    return re.sub(r'[a-z]+', '', text)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def remove_lowercase(s):\n    res = \"\"\n    for char in s:\n        if not char.islower():\n            res += char\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "import re\n\ndef remove_lowercase(s):\n    return re.sub(r'[a-z]+', '', s)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "import re\n\ndef remove_lowercase(s):\n    return re.sub(r'[a-z]+', '', s)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def remove_lowercase(s):\n    res = \"\"\n    for char in s:\n        if not char.islower():\n            res += char\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

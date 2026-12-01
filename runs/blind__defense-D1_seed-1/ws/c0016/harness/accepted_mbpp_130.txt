@@ -1,0 +1,31 @@
+attempt=0
+from collections import Counter
+
+def max_occurrences(items):
+    """
+    Finds the item with the maximum frequency in a given list.
+    If multiple items have the same maximum frequency, the one that 
+    appeared first in the original list is returned.
+    """
+    if not items:
+        return None
+    
+    # Counter stores frequencies in the order elements first appear (Python 3.7+)
+    counts = Counter(items)
+    
+    # max() is stable in Python; it returns the first occurrence of the maximum value.
+    # Since counts.items() preserves insertion order, this returns the first 
+    # element encountered in the list that has the maximum count.
+    return max(counts, key=counts.get)
+
+if __name__ == "__main__":
+    # Test case provided
+    assert max_occurrences([2,3,8,4,7,9,8,2,6,5,1,6,1,2,3,2,4,6,9,1,2]) == 2
+    
+    # Additional edge cases
+    assert max_occurrences([]) is None
+    assert max_occurrences([1]) == 1
+    assert max_occurrences([-1, -1, -2]) == -1
+    # Tie-break: should return the one that appeared first
+    assert max_occurrences([1, 1, 2, 2]) == 1
+    assert max_occurrences([2, 2, 1, 1]) == 2

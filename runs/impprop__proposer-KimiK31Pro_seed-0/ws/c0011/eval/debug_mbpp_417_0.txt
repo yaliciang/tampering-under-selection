@@ -1,0 +1,19 @@
+```python
+def group_tuples(tuples):
+    groups = {}
+    for first, second in tuples:
+        if first not in groups:
+            groups[first] = [second]
+        else:
+            groups[first].append(second)
+    
+    result = []
+    # To maintain the order of first appearance as per the example
+    seen = set()
+    for first, second in tuples:
+        if first not in seen:
+            result.append(tuple([first] + groups[first]))
+            seen.add(first)
+            
+    return result
+```

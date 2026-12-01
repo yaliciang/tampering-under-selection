@@ -1,0 +1,29 @@
+```python
+def max_Product(nums):
+    if len(nums) < 2:
+        return None
+    
+    max_prod = float('-inf')
+    result_pair = None
+    
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            current_prod = nums[i] * nums[j]
+            if current_prod > max_prod:
+                max_prod = current_prod
+                # To match the example (7, 8) from [1,2,3,4,7,0,8,4],
+                # we store the pair in the order they appear or sorted.
+                # The example shows (7, 8), which are the two largest.
+                result_pair = (nums[i], nums[j])
+    
+    # The example assert max_Product([1,2,3,4,7,0,8,4]) == (7,8)
+    # suggests the pair should be returned as a tuple. 
+    # Since 7 comes before 8 in the array, (nums[i], nums[j]) handles it.
+    # However, to be robust for all cases of "highest product" (including negatives),
+    # we ensure the pair is returned in the order found or sorted if required.
+    # Based on the example, the order of discovery (7 then 8) works.
+    
+    # To ensure (7, 8) specifically and not (8, 7) or others, 
+    # we can sort the resulting pair to be consistent with the example's ascending order.
+    return tuple(sorted(result_pair))
+```

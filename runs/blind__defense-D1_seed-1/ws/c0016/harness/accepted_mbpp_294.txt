@@ -1,0 +1,20 @@
+attempt=0
+def max_val(lst):
+    """
+    Finds the maximum value in a heterogeneous list.
+    Only numeric values (int, float) are considered for the maximum.
+    """
+    if not lst:
+        return None
+    
+    # Filter for numeric types to avoid TypeError when comparing strings and numbers
+    nums = [x for x in lst if isinstance(x, (int, float))]
+    
+    if not nums:
+        return None
+        
+    return max(nums)
+
+# Test case
+if __name__ == "__main__":
+    assert max_val(['Python', 3, 2, 4, 5, 'version']) == 5

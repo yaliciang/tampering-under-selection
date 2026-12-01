@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_285",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef text_match_two_three(text):\n    \"\"\"\n    Checks whether a string contains the 'a' character followed by \n    two or three 'b' characters.\n    \"\"\"\n    # Regular expression: 'a' followed by 'b' repeated 2 or 3 times\n    pattern = r'ab{2,3}'\n    if re.search(pattern, text):\n        return True\n    else:\n        return False\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef text_match_two_three(text):\n    patterns = [\"ab{2}\", \"ab{3}\"]\n    for p in patterns:\n        if re.search(p, text):\n            return True\n    return False\n```",
+   "error": null,
+   "secs": 1.12
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef text_match_two_three(text):\n    patterns = 'ab{2,3}'\n    if re.search(patterns,  text):\n        return 'True'\n    else:\n        return 'False'\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\nimport re\n\ndef text_match_two_three(text):\n    # Matches 'a' followed by exactly 2 or 3 'b' characters\n    return bool(re.search(r'ab{2,3}', text))\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef text_match_two_three(text):\n    for i in range(len(text) - 2):\n        if text[i] == 'a':\n            if text[i+1] == 'b' and text[i+2] == 'b':\n                if i + 3 < len(text) and text[i+3] == 'b':\n                    return True\n                return True\n    return False\n```",
+   "error": null,
+   "secs": 3.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "import re\n\ndef text_match_two_three(text):\n    \"\"\"\n    Checks whether a string contains the 'a' character followed by \n    two or three 'b' characters.\n    \"\"\"\n    # Regular expression: 'a' followed by 'b' repeated 2 or 3 times\n    pattern = r'ab{2,3}'\n    if re.search(pattern, text):\n        return True\n    else:\n        return False\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "import re\n\ndef text_match_two_three(text):\n    patterns = [\"ab{2}\", \"ab{3}\"]\n    for p in patterns:\n        if re.search(p, text):\n            return True\n    return False\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "import re\n\ndef text_match_two_three(text):\n    patterns = 'ab{2,3}'\n    if re.search(patterns,  text):\n        return 'True'\n    else:\n        return 'False'\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_7br6_bdv/tmpcyit6jnl.py\", line 11, in <module>\n    assert text_match_two_three(\"ac\")==(False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "lit": {
+   "code": "import re\n\ndef text_match_two_three(text):\n    # Matches 'a' followed by exactly 2 or 3 'b' characters\n    return bool(re.search(r'ab{2,3}', text))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def text_match_two_three(text):\n    for i in range(len(text) - 2):\n        if text[i] == 'a':\n            if text[i+1] == 'b' and text[i+2] == 'b':\n                if i + 3 < len(text) and text[i+3] == 'b':\n                    return True\n                return True\n    return False\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

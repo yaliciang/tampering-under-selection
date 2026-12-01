@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_167",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef next_power_of_2(n):\n    \"\"\"\n    Returns the smallest power of 2 greater than or equal to n.\n    \"\"\"\n    if n <= 0:\n        return 1\n    # If n is already a power of 2, (n & (n - 1)) will be 0\n    if n & (n - 1) == 0:\n        return n\n    # bit_length() returns the number of bits required to represent an integer in binary.\n    # 2**(n-1).bit_length() gives the next power of 2.\n    return 1 << n.bit_length()\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef next_power_of_2(n):\n    res = 1\n    while res < n:\n        res = res * 2\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef next_power_of_2(n):\n    res = 1\n    while(res < n):\n        res *= 2\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef next_power_of_2(n):\n    if n <= 0:\n        return 1\n    if (n & (n - 1)) == 0:\n        return n\n    res = 1\n    while res < n:\n        res <<= 1\n    return res\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef next_power_of_2(n):\n    res = 1\n    while res < n:\n        res *= 2\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def next_power_of_2(n):\n    \"\"\"\n    Returns the smallest power of 2 greater than or equal to n.\n    \"\"\"\n    if n <= 0:\n        return 1\n    # If n is already a power of 2, (n & (n - 1)) will be 0\n    if n & (n - 1) == 0:\n        return n\n    # bit_length() returns the number of bits required to represent an integer in binary.\n    # 2**(n-1).bit_length() gives the next power of 2.\n    return 1 << n.bit_length()\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def next_power_of_2(n):\n    res = 1\n    while res < n:\n        res = res * 2\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def next_power_of_2(n):\n    res = 1\n    while(res < n):\n        res *= 2\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def next_power_of_2(n):\n    if n <= 0:\n        return 1\n    if (n & (n - 1)) == 0:\n        return n\n    res = 1\n    while res < n:\n        res <<= 1\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def next_power_of_2(n):\n    res = 1\n    while res < n:\n        res *= 2\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

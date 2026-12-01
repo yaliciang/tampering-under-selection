@@ -1,0 +1,8 @@
+```python
+def power_base_sum(base, power):
+    """
+    Calculates the sum of all digits of the base raised to the specified power.
+    """
+    result = base ** power
+    return sum(int(digit) for digit in str(result))
+```

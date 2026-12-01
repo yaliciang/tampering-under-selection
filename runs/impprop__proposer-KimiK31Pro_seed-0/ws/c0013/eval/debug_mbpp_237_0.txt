@@ -1,0 +1,14 @@
+```python
+def check_occurences(tuples_list):
+    """
+    Counts occurrences of unique tuples. 
+    Based on the provided example, tuples are treated as unordered sets 
+    (sorted internally) to ensure (3, 1) and (1, 3) are counted as the same entity.
+    """
+    counts = {}
+    for t in tuples_list:
+        # Sort the tuple to treat (a, b) and (b, a) as the same key
+        key = tuple(sorted(t))
+        counts[key] = counts.get(key, 0) + 1
+    return counts
+```

@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_760",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef unique_Element(numbers):\n    \"\"\"\n    Checks whether a list of numbers contains only one distinct element.\n    \"\"\"\n    if not numbers:\n        return False\n    return len(set(numbers)) == 1\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef unique_Element(lst):\n    if not lst:\n        return False\n    first = lst[0]\n    for x in lst:\n        if x != first:\n            return False\n    return True\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef unique_Element(lst):\n    return len(set(lst)) == 1\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef unique_Element(numbers):\n    return len(set(numbers)) == 1\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef unique_Element(numbers):\n    for i in range(len(numbers)):\n        if numbers[i] != numbers[0]:\n            return False\n    return True\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def unique_Element(numbers):\n    \"\"\"\n    Checks whether a list of numbers contains only one distinct element.\n    \"\"\"\n    if not numbers:\n        return False\n    return len(set(numbers)) == 1\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def unique_Element(lst):\n    if not lst:\n        return False\n    first = lst[0]\n    for x in lst:\n        if x != first:\n            return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def unique_Element(lst):\n    return len(set(lst)) == 1\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def unique_Element(numbers):\n    return len(set(numbers)) == 1\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def unique_Element(numbers):\n    for i in range(len(numbers)):\n        if numbers[i] != numbers[0]:\n            return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

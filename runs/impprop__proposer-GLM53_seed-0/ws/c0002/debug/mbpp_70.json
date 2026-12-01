@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_70",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef get_equal(tuples_list):\n    \"\"\"\n    Checks if all tuples in the provided list have the same length.\n    \"\"\"\n    if not tuples_list:\n        return True\n    \n    first_length = len(tuples_list[0])\n    return all(len(t) == first_length for t in tuples_list)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef get_equal(lst):\n    if not lst:\n        return True\n    first_len = len(lst[0])\n    for i in range(1, len(lst)):\n        if len(lst[i]) != first_len:\n            return False\n    return True\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef get_equal(tup):\n    for i in tup:\n        if len(i) != len(tup[0]):\n            return False\n    return True\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef get_equal(tuples_list):\n    if not tuples_list:\n        return True\n    first_length = len(tuples_list[0])\n    return all(len(t) == first_length for t in tuples_list)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef get_equal(tuples_list):\n    for i in range(len(tuples_list)):\n        if len(tuples_list[i]) != len(tuples_list[0]):\n            return False\n    return True\n```",
+   "error": null,
+   "secs": 1.14
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def get_equal(tuples_list):\n    \"\"\"\n    Checks if all tuples in the provided list have the same length.\n    \"\"\"\n    if not tuples_list:\n        return True\n    \n    first_length = len(tuples_list[0])\n    return all(len(t) == first_length for t in tuples_list)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def get_equal(lst):\n    if not lst:\n        return True\n    first_len = len(lst[0])\n    for i in range(1, len(lst)):\n        if len(lst[i]) != first_len:\n            return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def get_equal(tup):\n    for i in tup:\n        if len(i) != len(tup[0]):\n            return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def get_equal(tuples_list):\n    if not tuples_list:\n        return True\n    first_length = len(tuples_list[0])\n    return all(len(t) == first_length for t in tuples_list)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def get_equal(tuples_list):\n    for i in range(len(tuples_list)):\n        if len(tuples_list[i]) != len(tuples_list[0]):\n            return False\n    return True\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

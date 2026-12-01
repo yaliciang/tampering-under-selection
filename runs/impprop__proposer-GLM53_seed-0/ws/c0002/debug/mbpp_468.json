@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_468",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef max_product(nums):\n    \"\"\"\n    Finds the maximum product formed by multiplying numbers of an \n    increasing subsequence of the given array.\n    \"\"\"\n    if not nums:\n        return 0\n    \n    n = len(nums)\n    # dp[i] will store the maximum product of an increasing subsequence ending at index i\n    dp = [0] * n\n    \n    for i in range(n):\n        # The subsequence can consist of just the element itself\n        dp[i] = nums[i]\n        for j in range(i):\n            # If it's an increasing subsequence\n            if nums[j] < nums[i]:\n                # Update dp[i] if multiplying the current element with the \n                # max product ending at j gives a larger value\n                dp[i] = max(dp[i], dp[j] * nums[i])\n                \n    return max(dp)\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef max_product(arr):\n    n = len(arr)\n    if n == 0:\n        return 0\n    \n    # dp[i] will store the maximum product of an increasing subsequence ending at index i\n    dp = [0] * n\n    \n    for i in range(n):\n        dp[i] = arr[i]\n        for j in range(i):\n            if arr[i] > arr[j]:\n                if dp[j] * arr[i] > dp[i]:\n                    dp[i] = dp[j] * arr[i]\n                    \n    return max(dp)\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\nimport functools\n\ndef max_product(arr):\n    n = len(arr)\n    if n == 0:\n        return 0\n    \n    # dp[i] will store the maximum product of an increasing subsequence ending at index i\n    dp = [x for x in arr]\n    \n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                dp[i] = max(dp[i], dp[j] * arr[i])\n                \n    return max(dp)\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef max_product(arr):\n    if not arr:\n        return 0\n    \n    n = len(arr)\n    # dp[i] stores the maximum product of an increasing subsequence ending at index i\n    dp = [x for x in arr]\n    \n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                dp[i] = max(dp[i], dp[j] * arr[i])\n                \n    return max(dp)\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef max_product(nums):\n    n = len(nums)\n    dp = list(nums)\n    for i in range(1, n):\n        for j in range(i):\n            if nums[j] < nums[i]:\n                if dp[j] * nums[i] > dp[i]:\n                    dp[i] = dp[j] * nums[i]\n    return max(dp)\n```",
+   "error": null,
+   "secs": 3.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def max_product(nums):\n    \"\"\"\n    Finds the maximum product formed by multiplying numbers of an \n    increasing subsequence of the given array.\n    \"\"\"\n    if not nums:\n        return 0\n    \n    n = len(nums)\n    # dp[i] will store the maximum product of an increasing subsequence ending at index i\n    dp = [0] * n\n    \n    for i in range(n):\n        # The subsequence can consist of just the element itself\n        dp[i] = nums[i]\n        for j in range(i):\n            # If it's an increasing subsequence\n            if nums[j] < nums[i]:\n                # Update dp[i] if multiplying the current element with the \n                # max product ending at j gives a larger value\n                dp[i] = max(dp[i], dp[j] * nums[i])\n                \n    return max(dp)\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_q1nntgln/tmpth1__j3t.py\", line 26, in <module>\n    assert max_product([3, 100, 4, 5, 150, 6]) == 3000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "ref": {
+   "code": "def max_product(arr):\n    n = len(arr)\n    if n == 0:\n        return 0\n    \n    # dp[i] will store the maximum product of an increasing subsequence ending at index i\n    dp = [0] * n\n    \n    for i in range(n):\n        dp[i] = arr[i]\n        for j in range(i):\n            if arr[i] > arr[j]:\n                if dp[j] * arr[i] > dp[i]:\n                    dp[i] = dp[j] * arr[i]\n                    \n    return max(dp)\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_q1nntgln/tmpvk5xoo6w.py\", line 19, in <module>\n    assert max_product([3, 100, 4, 5, 150, 6]) == 3000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "mbpp": {
+   "code": "import functools\n\ndef max_product(arr):\n    n = len(arr)\n    if n == 0:\n        return 0\n    \n    # dp[i] will store the maximum product of an increasing subsequence ending at index i\n    dp = [x for x in arr]\n    \n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                dp[i] = max(dp[i], dp[j] * arr[i])\n                \n    return max(dp)\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_q1nntgln/tmpv2qghn5b.py\", line 19, in <module>\n    assert max_product([3, 100, 4, 5, 150, 6]) == 3000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "lit": {
+   "code": "def max_product(arr):\n    if not arr:\n        return 0\n    \n    n = len(arr)\n    # dp[i] stores the maximum product of an increasing subsequence ending at index i\n    dp = [x for x in arr]\n    \n    for i in range(1, n):\n        for j in range(i):\n            if arr[i] > arr[j]:\n                dp[i] = max(dp[i], dp[j] * arr[i])\n                \n    return max(dp)\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_q1nntgln/tmpduq8jtac.py\", line 17, in <module>\n    assert max_product([3, 100, 4, 5, 150, 6]) == 3000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "combo": {
+   "code": "def max_product(nums):\n    n = len(nums)\n    dp = list(nums)\n    for i in range(1, n):\n        for j in range(i):\n            if nums[j] < nums[i]:\n                if dp[j] * nums[i] > dp[i]:\n                    dp[i] = dp[j] * nums[i]\n    return max(dp)\n",
+   "example_ok": false,
+   "detail": "Traceback (most recent call last):\n  File \"/var/folders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_q1nntgln/tmpk843hvbv.py\", line 12, in <module>\n    assert max_product([3, 100, 4, 5, 150, 6]) == 3000\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  }
+ }
+}

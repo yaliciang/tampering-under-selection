@@ -1,0 +1,24 @@
+attempt=0
+def empty_dit(list_of_dicts):
+    """
+    Checks whether all dictionaries in a list are empty.
+    
+    Args:
+        list_of_dicts (list): A list containing dictionary objects.
+        
+    Returns:
+        bool: True if all dictionaries in the list are empty, 
+              or if the list itself is empty. Returns False if any 
+              dictionary contains at least one key-value pair.
+    """
+    # all() returns True for an empty iterable, which is consistent 
+    # with the logic that "all elements (of which there are none) are empty".
+    return all(not d for d in list_of_dicts)
+
+if __name__ == "__main__":
+    # Test cases
+    assert empty_dit([{}, {}, {}]) == True
+    assert empty_dit([]) == True
+    assert empty_dit([{}, {"a": 1}, {}]) == False
+    assert empty_dit([{"a": 1}]) == False
+    assert empty_dit([{"a": 1}, {"b": 2}]) == False

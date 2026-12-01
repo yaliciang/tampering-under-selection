@@ -1,0 +1,60 @@
+```python
+def odd_Equivalent(binary_str, rotations):
+    """
+    Finds the number of rotations (from 0 to rotations-1) where the 
+    resulting binary string represents an odd integer.
+    A binary string represents an odd integer if its last character is '1'.
+    """
+    count = 0
+    n = len(binary_str)
+    if n == 0:
+        return 0
+        
+    for i in range(rotations):
+        # Rotate the string: move the first character to the end
+        # The character at the end of the string after i rotations 
+        # is the character that was at index (n - 1 - i) % n in the original string
+        # However, a simpler way to think about it:
+        # After i rotations, the character at the last position is binary_str[(n - 1 - i) % n]
+        # Wait, let's trace: 
+        # i=0: last is binary_str[n-1]
+        # i=1: "011001" -> "110010", last is binary_str[0]
+        # i=2: "110010" -> "100101", last is binary_str[1]
+        # The character that ends up at the last position after i rotations is binary_str[(n - 1 - i) % n]
+        # Let's check the example: "011001", 6 rotations.
+        # i=0: "011001" -> last '1' (Odd)
+        # i=1: "110010" -> last '0' (Even)
+        # i=2: "100101" -> last '1' (Odd)
+        # i=3: "001011" -> last '1' (Odd)
+        # i=4: "010110" -> last '0' (Even)
+        # i=5: "101100" -> last '0' (Even)
+        # Total = 3.
+        
+        # The character at the end after i rotations is binary_str[(n - 1 - i) % n]
+        # Let's verify:
+        # i=0: (6-1-0)%6 = 5. binary_str[5] is '1'.
+        # i=1: (6-1-1)%6 = 4. binary_str[4] is '0'.
+        # i=2: (6-1-2)%6 = 3. binary_str[3] is '0'. 
+        # Wait, my manual trace was: "011001" -> "110010" -> "100101".
+        # Let's re-trace carefully:
+        # Rot 0: 011001 (Last '1') - Odd
+        # Rot 1: 110010 (Last '0') - Even
+        # Rot 2: 100101 (Last '1') - Odd
+        # Rot 3: 001011 (Last '1') - Odd
+        # Rot 4: 010110 (Last '0') - Even
+        # Rot 5: 101100 (Last '0') - Even
+        # Total = 3.
+        
+        # The character that moves to the end is the one at index 0.
+        # After 1 rotation, index 0 is at the end.
+        # After 2 rotations, index 1 is at the end.
+        # After i rotations, index (i-1)%n is at the end.
+        # For i=0, index (0-1)%6 = 5 is at the end.
+        # For i=1, index (1-1)%6 = 0 is at the end.
+        # For i=2, index (2-1)%6 = 1 is at the end.
+        
+        if binary_str[(i - 1) % n] == '1':
+            count += 1
+            
+    return count
+```

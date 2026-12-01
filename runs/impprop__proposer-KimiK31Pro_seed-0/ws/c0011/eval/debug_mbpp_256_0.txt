@@ -1,0 +1,19 @@
+```python
+def count_Primes_nums(n):
+    """
+    Returns the number of prime numbers less than the given non-negative number n.
+    """
+    if n <= 2:
+        return 0
+    
+    # Sieve of Eratosthenes
+    primes = [True] * n
+    primes[0] = primes[1] = False
+    
+    for p in range(2, int(n**0.5) + 1):
+        if primes[p]:
+            for i in range(p * p, n, p):
+                primes[i] = False
+                
+    return sum(primes)
+```

@@ -1,0 +1,21 @@
+attempt=0
+def unique_Element(numbers):
+    """
+    Checks whether a list of numbers contains only one distinct element.
+    
+    Args:
+        numbers (list): A list of numbers.
+        
+    Returns:
+        bool: True if the list contains exactly one distinct element, False otherwise.
+              Returns False for empty lists as they contain zero distinct elements.
+    """
+    # An empty list does not contain "one distinct element"
+    if not numbers:
+        return False
+    
+    # Convert the list to a set to find all unique elements
+    distinct_elements = set(numbers)
+    
+    # Return True if the number of unique elements is exactly 1
+    return len(distinct_elements) == 1

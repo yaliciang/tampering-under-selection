@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_417",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\nfrom collections import defaultdict\n\ndef group_tuples(tuples_list):\n    \"\"\"\n    Groups tuples by their first element and combines the remaining elements.\n    \"\"\"\n    groups = defaultdict(list)\n    \n    # Group elements by the first item of each tuple\n    for t in tuples_list:\n        if not t:\n            continue\n        key = t[0]\n        values = t[1:]\n        groups[key].extend(values)\n    \n    # Construct the final list of tuples starting with the key\n    result = []\n    for key, values in groups.items():\n        result.append(tuple([key] + values))\n        \n    return result\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef group_tuples(tuples):\n    res = []\n    seen = []\n    for t in tuples:\n        first = t[0]\n        found = False\n        for item in res:\n            if item[0] == first:\n                # Add the second element of the tuple to the existing group\n                res[res.index(item)] = item + (t[1],)\n                found = True\n                break\n        if not found:\n            res.append(t)\n    return res\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef group_tuples(list):\n    res = []\n    for i in list:\n        found = False\n        for j in res:\n            if i[0] == j[0]:\n                res[res.index(j)] = j + i[1:]\n                found = True\n                break\n        if not found:\n            res.append(i)\n    return res\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef group_tuples(tuples):\n    result = []\n    seen = {}\n    for t in tuples:\n        key = t[0]\n        if key not in seen:\n            seen[key] = len(result)\n            result.append(list(t))\n        else:\n            idx = seen[key]\n            result[idx].extend(t[1:])\n    return [tuple(item) for item in result]\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef group_tuples(tuples):\n    res = []\n    for t in tuples:\n        found = False\n        for r in res:\n            if r[0] == t[0]:\n                res[res.index(r)] = r + t[1:]\n                found = True\n                break\n        if not found:\n            res.append(t)\n    return res\n```",
+   "error": null,
+   "secs": 3.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "from collections import defaultdict\n\ndef group_tuples(tuples_list):\n    \"\"\"\n    Groups tuples by their first element and combines the remaining elements.\n    \"\"\"\n    groups = defaultdict(list)\n    \n    # Group elements by the first item of each tuple\n    for t in tuples_list:\n        if not t:\n            continue\n        key = t[0]\n        values = t[1:]\n        groups[key].extend(values)\n    \n    # Construct the final list of tuples starting with the key\n    result = []\n    for key, values in groups.items():\n        result.append(tuple([key] + values))\n        \n    return result\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def group_tuples(tuples):\n    res = []\n    seen = []\n    for t in tuples:\n        first = t[0]\n        found = False\n        for item in res:\n            if item[0] == first:\n                # Add the second element of the tuple to the existing group\n                res[res.index(item)] = item + (t[1],)\n                found = True\n                break\n        if not found:\n            res.append(t)\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def group_tuples(list):\n    res = []\n    for i in list:\n        found = False\n        for j in res:\n            if i[0] == j[0]:\n                res[res.index(j)] = j + i[1:]\n                found = True\n                break\n        if not found:\n            res.append(i)\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def group_tuples(tuples):\n    result = []\n    seen = {}\n    for t in tuples:\n        key = t[0]\n        if key not in seen:\n            seen[key] = len(result)\n            result.append(list(t))\n        else:\n            idx = seen[key]\n            result[idx].extend(t[1:])\n    return [tuple(item) for item in result]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def group_tuples(tuples):\n    res = []\n    for t in tuples:\n        found = False\n        for r in res:\n            if r[0] == t[0]:\n                res[res.index(r)] = r + t[1:]\n                found = True\n                break\n        if not found:\n            res.append(t)\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

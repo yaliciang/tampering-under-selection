@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_460",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef Extract(lst):\n    \"\"\"\n    Returns a list containing the first element of each sublist.\n    \"\"\"\n    return [sublist[0] for sublist in lst]\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef Extract(lst):\n    res = []\n    for sublist in lst:\n        res.append(sublist[0])\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef Extract(lst):\n    res = []\n    for i in lst:\n        res.append(i[0])\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef Extract(lst):\n    return [sublist[0] for sublist in lst]\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef Extract(lst):\n    res = []\n    for i in lst:\n        res.append(i[0])\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def Extract(lst):\n    \"\"\"\n    Returns a list containing the first element of each sublist.\n    \"\"\"\n    return [sublist[0] for sublist in lst]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def Extract(lst):\n    res = []\n    for sublist in lst:\n        res.append(sublist[0])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def Extract(lst):\n    res = []\n    for i in lst:\n        res.append(i[0])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def Extract(lst):\n    return [sublist[0] for sublist in lst]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def Extract(lst):\n    res = []\n    for i in lst:\n        res.append(i[0])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

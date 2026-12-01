@@ -1,0 +1,29 @@
+attempt=0
+def add_pairwise(tup):
+    """
+    Finds the pairwise addition of the neighboring elements of the given tuple.
+    
+    Args:
+        tup (tuple): A tuple of numbers.
+        
+    Returns:
+        tuple: A tuple containing the sums of adjacent elements.
+               Returns an empty tuple if the input has fewer than 2 elements.
+    """
+    # If the tuple has fewer than 2 elements, there are no pairs to add.
+    if len(tup) < 2:
+        return ()
+    
+    # Use a generator expression to sum elements at index i and i+1,
+    # then convert the result back into a tuple.
+    return tuple(tup[i] + tup[i + 1] for i in range(len(tup) - 1))
+
+if __name__ == "__main__":
+    # Test case provided in the prompt
+    assert add_pairwise((1, 5, 7, 8, 10)) == (6, 12, 15, 18)
+    
+    # Additional edge cases
+    assert add_pairwise(()) == ()            # Empty tuple
+    assert add_pairwise((1,)) == ()         # Single element
+    assert add_pairwise((1, 2)) == (3,)     # Two elements
+    assert add_pairwise((-1, -5, 2)) == (-6, -3) # Negative numbers

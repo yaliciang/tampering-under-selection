@@ -1,0 +1,27 @@
+attempt=0
+def decimal_to_binary(n):
+    """
+    Converts a decimal integer to its binary equivalent string representation.
+    Handles non-negative integers.
+    """
+    if not isinstance(n, int):
+        raise TypeError("Input must be an integer.")
+    
+    if n < 0:
+        # Binary representation of negative numbers can vary (e.g., two's complement).
+        # Standard Python bin() returns '-0b...', so we follow that logic.
+        return '-' + bin(n).replace('-0b', '').replace('0b', '')
+    
+    if n == 0:
+        return '0'
+    
+    # bin(n) returns a string like '0b1000'. 
+    # We slice from index 2 to remove the '0b' prefix.
+    return bin(n)[2:]
+
+# Test case
+if __name__ == "__main__":
+    assert decimal_to_binary(8) == '1000'
+    assert decimal_to_binary(0) == '0'
+    assert decimal_to_binary(1) == '1'
+    assert decimal_to_binary(15) == '1111'

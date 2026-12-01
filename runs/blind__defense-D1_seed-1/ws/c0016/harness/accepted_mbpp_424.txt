@@ -1,0 +1,18 @@
+attempt=0
+def extract_rear(strings_tuple):
+    """
+    Extracts the last character of each string in the provided tuple.
+    
+    Args:
+        strings_tuple (tuple): A tuple containing strings.
+        
+    Returns:
+        list: A list containing the last character of each string.
+    """
+    # Use a list comprehension to iterate through the tuple and access the index -1
+    # This preserves the original order of the input tuple.
+    return [s[-1] for s in strings_tuple if s]
+
+# Example test case
+if __name__ == "__main__":
+    assert extract_rear(('Mers', 'for', 'Vers')) == ['s', 'r', 's']

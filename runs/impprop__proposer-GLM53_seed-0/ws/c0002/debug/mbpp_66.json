@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_66",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef pos_count(numbers):\n    \"\"\"\n    Counts the number of positive numbers in a list.\n    \"\"\"\n    return sum(1 for x in numbers if x > 0)\n```",
+   "error": null,
+   "secs": 1.46
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef pos_count(nums):\n    count = 0\n    for n in nums:\n        if n > 0:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef pos_count(list1):\n    count = 0\n    for i in list1:\n        if i > 0:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef pos_count(numbers):\n    count = 0\n    for num in numbers:\n        if num > 0:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef pos_count(numbers):\n    count = 0\n    for n in numbers:\n        if n > 0:\n            count += 1\n    return count\n```",
+   "error": null,
+   "secs": 1.11
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def pos_count(numbers):\n    \"\"\"\n    Counts the number of positive numbers in a list.\n    \"\"\"\n    return sum(1 for x in numbers if x > 0)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def pos_count(nums):\n    count = 0\n    for n in nums:\n        if n > 0:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def pos_count(list1):\n    count = 0\n    for i in list1:\n        if i > 0:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def pos_count(numbers):\n    count = 0\n    for num in numbers:\n        if num > 0:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def pos_count(numbers):\n    count = 0\n    for n in numbers:\n        if n > 0:\n            count += 1\n    return count\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

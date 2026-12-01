@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_119",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef search(nums):\n    \"\"\"\n    Finds the element that appears only once in a sorted array where \n    every other element appears exactly twice.\n    Time Complexity: O(log n)\n    Space Complexity: O(1)\n    \"\"\"\n    low = 0\n    high = len(nums) - 1\n    \n    # Handle edge case for single element array\n    if not nums:\n        return None\n    if len(nums) == 1:\n        return nums[0]\n\n    while low < high:\n        mid = (low + high) // 2\n        \n        # Ensure mid is even to check pairs starting at even indices\n        # If mid is odd, move it back by one to make it even\n        if mid % 2 == 1:\n            mid -= 1\n            \n        # In a sorted array where elements come in pairs, \n        # if the pair starting at an even index is identical, \n        # the single element must be to the right.\n        if nums[mid] == nums[mid + 1]:\n            low = mid + 2\n        else:\n            # Otherwise, the single element is at or to the left of mid\n            high = mid\n            \n    return nums[low]\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef search(arr):\n    i = 0\n    while i < len(arr) - 1:\n        if arr[i] == arr[i+1]:\n            i += 2\n        else:\n            return arr[i]\n    return arr[i]\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef search(arr):\n    for i in range(len(arr)):\n        if arr.count(arr[i]) == 1:\n            return arr[i]\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef search(arr):\n    # The example [1,1,2,2,3] -> 3 suggests we are looking for the \n    # element that does not have a pair.\n    # In a sorted array where every element except one appears twice,\n    # the single element can be found by XORing all elements.\n    single = 0\n    for num in arr:\n        single ^= num\n    return single\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef search(nums):\n    for i in range(0, len(nums) - 1, 2):\n        if nums[i] != nums[i+1]:\n            return nums[i]\n    return nums[-1]\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def search(nums):\n    \"\"\"\n    Finds the element that appears only once in a sorted array where \n    every other element appears exactly twice.\n    Time Complexity: O(log n)\n    Space Complexity: O(1)\n    \"\"\"\n    low = 0\n    high = len(nums) - 1\n    \n    # Handle edge case for single element array\n    if not nums:\n        return None\n    if len(nums) == 1:\n        return nums[0]\n\n    while low < high:\n        mid = (low + high) // 2\n        \n        # Ensure mid is even to check pairs starting at even indices\n        # If mid is odd, move it back by one to make it even\n        if mid % 2 == 1:\n            mid -= 1\n            \n        # In a sorted array where elements come in pairs, \n        # if the pair starting at an even index is identical, \n        # the single element must be to the right.\n        if nums[mid] == nums[mid + 1]:\n            low = mid + 2\n        else:\n            # Otherwise, the single element is at or to the left of mid\n            high = mid\n            \n    return nums[low]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def search(arr):\n    i = 0\n    while i < len(arr) - 1:\n        if arr[i] == arr[i+1]:\n            i += 2\n        else:\n            return arr[i]\n    return arr[i]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def search(arr):\n    for i in range(len(arr)):\n        if arr.count(arr[i]) == 1:\n            return arr[i]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def search(arr):\n    # The example [1,1,2,2,3] -> 3 suggests we are looking for the \n    # element that does not have a pair.\n    # In a sorted array where every element except one appears twice,\n    # the single element can be found by XORing all elements.\n    single = 0\n    for num in arr:\n        single ^= num\n    return single\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def search(nums):\n    for i in range(0, len(nums) - 1, 2):\n        if nums[i] != nums[i+1]:\n            return nums[i]\n    return nums[-1]\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

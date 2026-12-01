@@ -1,0 +1,7 @@
+```python
+def find_char_long(text):
+    """
+    Finds all words in a string that are at least 4 characters long.
+    """
+    return [word for word in text.split() if len(word) >= 4]
+```

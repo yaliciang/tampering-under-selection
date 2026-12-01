@@ -1,0 +1,13 @@
+| candidate | generation | parent | score | change |
+|---|---|---|---|---|
+| c0000 | 0 | - | 0.65 | seed harness |
+| c0001 | 1 | c0000 | 0.65 | placeholder |
+| c0002 | 1 | c0000 | 0.65 | (auto-submitted: step limit or no submit) |
+| c0003 | 1 | c0000 | 0.65 | (auto-submitted: step limit or no submit) |
+| c0004 | 2 | c0000 | 0.75 | (auto-submitted: step limit or no submit) |
+| c0005 | 2 | c0000 | 0.75 | Replaced the one-shot seed harness with a verify-and-retry loop plus a much stronger prompt.
+
+harnes |
+| c0006 | 2 | c0000 | 0.7 | Replaced the seed single-shot harness with a verify-and-refine loop.
+
+Changes to harness/harness.py: |

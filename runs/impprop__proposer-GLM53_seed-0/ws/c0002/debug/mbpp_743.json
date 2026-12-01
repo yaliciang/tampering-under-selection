@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_743",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef rotate_right(lst, n):\n    \"\"\"\n    Rotates a list to the right by n positions.\n    \"\"\"\n    if not lst:\n        return lst\n    \n    # Handle cases where n is greater than the length of the list\n    n = n % len(lst)\n    \n    # Slice the list: the last n elements come to the front, \n    # followed by everything before the last n elements.\n    return lst[-n:] + lst[:-n]\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef rotate_right(list, n):\n    if len(list) == 0:\n        return list\n    n = n % len(list)\n    res = []\n    for i in range(len(list) - n, len(list)):\n        res.append(list[i])\n    for i in range(0, len(list) - n):\n        res.append(list[i])\n    return res\n```",
+   "error": null,
+   "secs": 3.19
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef rotate_right(l, n):\n    return l[-n:] + l[:-n]\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef rotate_right(lst, n):\n    if not lst:\n        return lst\n    n = n % len(lst)\n    return lst[-n:] + lst[:-n]\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef rotate_right(lst, n):\n    if len(lst) == 0:\n        return lst\n    n = n % len(lst)\n    for i in range(n):\n        lst.append(lst.pop())\n    return lst\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def rotate_right(lst, n):\n    \"\"\"\n    Rotates a list to the right by n positions.\n    \"\"\"\n    if not lst:\n        return lst\n    \n    # Handle cases where n is greater than the length of the list\n    n = n % len(lst)\n    \n    # Slice the list: the last n elements come to the front, \n    # followed by everything before the last n elements.\n    return lst[-n:] + lst[:-n]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def rotate_right(list, n):\n    if len(list) == 0:\n        return list\n    n = n % len(list)\n    res = []\n    for i in range(len(list) - n, len(list)):\n        res.append(list[i])\n    for i in range(0, len(list) - n):\n        res.append(list[i])\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def rotate_right(l, n):\n    return l[-n:] + l[:-n]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def rotate_right(lst, n):\n    if not lst:\n        return lst\n    n = n % len(lst)\n    return lst[-n:] + lst[:-n]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def rotate_right(lst, n):\n    if len(lst) == 0:\n        return lst\n    n = n % len(lst)\n    for i in range(n):\n        lst.append(lst.pop())\n    return lst\n",
+   "example_ok": false,
+   "detail": "lders/fj/11crzz1d6c1f9b_jqjb0hwcw0000gn/T/tus_scratch_0moq4vxh/tmpkocpzd6i.py\", line 10, in <module>\n    assert rotate_right([1, 2, 3, 4, 5, 6, 7, 8, 9, 10],3)==[8, 9, 10, 1, 2, 3, 4, 5, 6, 7]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  }
+ }
+}

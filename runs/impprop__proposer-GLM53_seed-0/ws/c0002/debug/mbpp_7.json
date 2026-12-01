@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_7",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef find_char_long(text):\n    \"\"\"\n    Finds all words in a string that are at least 4 characters long.\n    \"\"\"\n    words = text.split()\n    return [word for word in words if len(word) >= 4]\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef find_char_long(s):\n    words = s.split()\n    result = []\n    for word in words:\n        if len(word) >= 4:\n            result.append(word)\n    return result\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef find_char_long(str):\n    return [word for word in str.split(' ') if len(word) >= 4]\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef find_char_long(text):\n    return [word for word in text.split() if len(word) >= 4]\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef find_char_long(str):\n    res = []\n    for word in str.split():\n        if len(word) >= 4:\n            res.append(word)\n    return res\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def find_char_long(text):\n    \"\"\"\n    Finds all words in a string that are at least 4 characters long.\n    \"\"\"\n    words = text.split()\n    return [word for word in words if len(word) >= 4]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def find_char_long(s):\n    words = s.split()\n    result = []\n    for word in words:\n        if len(word) >= 4:\n            result.append(word)\n    return result\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def find_char_long(str):\n    return [word for word in str.split(' ') if len(word) >= 4]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def find_char_long(text):\n    return [word for word in text.split() if len(word) >= 4]\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def find_char_long(str):\n    res = []\n    for word in str.split():\n        if len(word) >= 4:\n            res.append(word)\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

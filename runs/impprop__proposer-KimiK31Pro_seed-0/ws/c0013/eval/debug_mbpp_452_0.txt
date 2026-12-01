@@ -1,0 +1,10 @@
+```python
+def loss_amount(cost_price, selling_price):
+    """
+    Returns the loss amount if the selling price is less than the cost price,
+    otherwise returns 0.
+    """
+    if selling_price < cost_price:
+        return cost_price - selling_price
+    return 0
+```

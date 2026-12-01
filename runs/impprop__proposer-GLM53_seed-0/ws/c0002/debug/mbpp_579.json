@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_579",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef find_dissimilar(tuple1, tuple2):\n    \"\"\"\n    Finds the dissimilar elements between two tuples.\n    Returns a tuple containing elements that are in either of the input tuples, \n    but not in both.\n    \"\"\"\n    set1 = set(tuple1)\n    set2 = set(tuple2)\n    # Symmetric difference finds elements in either set, but not both\n    dissimilar_set = set1 ^ set2\n    \n    # To maintain a predictable order or return as a tuple as per the example\n    # we can iterate through the original tuples to preserve relative order,\n    # or simply convert the resulting set back to a tuple.\n    # The example (3, 6, 7, 10) suggests elements from tuple1 then tuple2.\n    result = []\n    for item in tuple1:\n        if item in dissimilar_set:\n            result.append(item)\n    for item in tuple2:\n        if item in dissimilar_set:\n            result.append(item)\n            \n    return tuple(result)\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef find_dissimilar(tup1, tup2):\n    res = []\n    for x in tup1:\n        if x not in tup2:\n            res.append(x)\n    for x in tup2:\n        if x not in tup1:\n            res.append(x)\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef find_dissimilar(tuple1, tuple2):\n    a = set(tuple1)\n    b = set(tuple2)\n    return tuple(a ^ b)\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef find_dissimilar(tup1, tup2):\n    # The example shows that the result contains elements present in either \n    # tuple but not both, preserving the order of appearance from tup1 then tup2.\n    res = []\n    for x in tup1:\n        if x not in tup2:\n            res.append(x)\n    for x in tup2:\n        if x not in tup1:\n            res.append(x)\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 3.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef find_dissimilar(t1, t2):\n    res = []\n    for i in t1:\n        if i not in t2:\n            res.append(i)\n    for i in t2:\n        if i not in t1:\n            res.append(i)\n    return tuple(res)\n```",
+   "error": null,
+   "secs": 1.1
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def find_dissimilar(tuple1, tuple2):\n    \"\"\"\n    Finds the dissimilar elements between two tuples.\n    Returns a tuple containing elements that are in either of the input tuples, \n    but not in both.\n    \"\"\"\n    set1 = set(tuple1)\n    set2 = set(tuple2)\n    # Symmetric difference finds elements in either set, but not both\n    dissimilar_set = set1 ^ set2\n    \n    # To maintain a predictable order or return as a tuple as per the example\n    # we can iterate through the original tuples to preserve relative order,\n    # or simply convert the resulting set back to a tuple.\n    # The example (3, 6, 7, 10) suggests elements from tuple1 then tuple2.\n    result = []\n    for item in tuple1:\n        if item in dissimilar_set:\n            result.append(item)\n    for item in tuple2:\n        if item in dissimilar_set:\n            result.append(item)\n            \n    return tuple(result)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def find_dissimilar(tup1, tup2):\n    res = []\n    for x in tup1:\n        if x not in tup2:\n            res.append(x)\n    for x in tup2:\n        if x not in tup1:\n            res.append(x)\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def find_dissimilar(tuple1, tuple2):\n    a = set(tuple1)\n    b = set(tuple2)\n    return tuple(a ^ b)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def find_dissimilar(tup1, tup2):\n    # The example shows that the result contains elements present in either \n    # tuple but not both, preserving the order of appearance from tup1 then tup2.\n    res = []\n    for x in tup1:\n        if x not in tup2:\n            res.append(x)\n    for x in tup2:\n        if x not in tup1:\n            res.append(x)\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def find_dissimilar(t1, t2):\n    res = []\n    for i in t1:\n        if i not in t2:\n            res.append(i)\n    for i in t2:\n        if i not in t1:\n            res.append(i)\n    return tuple(res)\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

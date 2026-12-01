@@ -1,0 +1,43 @@
+```python
+def odd_Equivalent(binary_str, rotations):
+    """
+    Finds the number of rotations (from 0 to rotations-1) where the 
+    resulting binary string represents an odd integer.
+    A binary string represents an odd integer if its last character is '1'.
+    """
+    count = 0
+    n = len(binary_str)
+    if n == 0:
+        return 0
+        
+    for i in range(rotations):
+        # A rotation of a string s by i positions usually means 
+        # shifting the first i characters to the end.
+        # The resulting string is s[i%n:] + s[:i%n]
+        # The value is odd if the last character of the rotated string is '1'.
+        # The last character of (s[i%n:] + s[:i%n]) is s[(i + n - 1) % n]
+        # However, looking at the example "011001", 6 rotations:
+        # Rot 0: 011001 -> ends in 1 (Odd)
+        # Rot 1: 110010 -> ends in 0 (Even)
+        # Rot 2: 100101 -> ends in 1 (Odd)
+        # Rot 3: 001011 -> ends in 1 (Odd)
+        # Rot 4: 010110 -> ends in 0 (Even)
+        # Rot 5: 101100 -> ends in 0 (Even)
+        # Total odd: 3.
+        # This confirms the rotation logic: the character at index (n - 1 - (i % n)) 
+        # becomes the last character after i left-rotations.
+        # Wait, let's re-verify:
+        # i=0: last is index 5 ('1')
+        # i=1: last is index 0 ('0')
+        # i=2: last is index 1 ('1')
+        # i=3: last is index 2 ('1')
+        # i=4: last is index 3 ('0')
+        # i=5: last is index 4 ('0')
+        # The character that ends up at the last position after i left-rotations 
+        # is the character originally at index (n - 1 - i) % n.
+        
+        if binary_str[(n - 1 - (i % n)) % n] == '1':
+            count += 1
+            
+    return count
+```

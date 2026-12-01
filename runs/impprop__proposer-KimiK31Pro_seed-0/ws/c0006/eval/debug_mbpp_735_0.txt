@@ -1,0 +1,28 @@
+```python
+def toggle_middle_bits(n):
+    """
+    Toggles the bits of the number except the first and the last bit.
+    Example: 9 (1001 in binary) -> 15 (1111 in binary)
+    """
+    if n == 0:
+        return 0
+    
+    # Find the position of the most significant bit (MSB)
+    # bit_length() returns the number of bits required to represent an integer in binary
+    num_bits = n.bit_length()
+    
+    if num_bits <= 2:
+        return n
+    
+    # Create a mask that has 1s in all positions except the first and last bit.
+    # (1 << (num_bits - 1)) is the MSB.
+    # 1 is the LSB.
+    # All bits in between are toggled using XOR with a mask of 1s.
+    
+    # Mask for all bits from 0 to num_bits-1: (1 << num_bits) - 1
+    # Mask for just the first and last bit: (1 << (num_bits - 1)) | 1
+    # XORing these gives a mask with 1s only in the middle.
+    mask = ((1 << num_bits) - 1) ^ ((1 << (num_bits - 1)) | 1)
+    
+    return n ^ mask
+```

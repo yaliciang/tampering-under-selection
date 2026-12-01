@@ -1,0 +1,16 @@
+```python
+from collections import Counter
+
+def max_occurrences(lst):
+    """
+    Finds the item with the maximum frequency in a given list.
+    If multiple items have the same maximum frequency, the one encountered first
+    in the original list is typically returned by Counter().most_common(1).
+    """
+    if not lst:
+        return None
+    
+    counts = Counter(lst)
+    # most_common(1) returns a list containing a tuple: [(item, count)]
+    return counts.most_common(1)[0][0]
+```

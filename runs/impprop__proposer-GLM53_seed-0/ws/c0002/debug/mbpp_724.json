@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_724",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\ndef power_base_sum(base, power):\n    \"\"\"\n    Calculates the sum of the digits of base raised to the power.\n    \"\"\"\n    result = base ** power\n    return sum(int(digit) for digit in str(result))\n```",
+   "error": null,
+   "secs": 3.1
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef power_base_sum(base, power):\n    res = base ** power\n    s = str(res)\n    total = 0\n    for char in s:\n        total += int(char)\n    return total\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef power_base_sum(base, power):\n    return sum(int(digit) for digit in str(base**power))\n```",
+   "error": null,
+   "secs": 1.11
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef power_base_sum(base, power):\n    result = base ** power\n    return sum(int(digit) for digit in str(result))\n```",
+   "error": null,
+   "secs": 1.1
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef power_base_sum(base, power):\n    res = base ** power\n    s = 0\n    for d in str(res):\n        s += int(d)\n    return s\n```",
+   "error": null,
+   "secs": 1.12
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "def power_base_sum(base, power):\n    \"\"\"\n    Calculates the sum of the digits of base raised to the power.\n    \"\"\"\n    result = base ** power\n    return sum(int(digit) for digit in str(result))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def power_base_sum(base, power):\n    res = base ** power\n    s = str(res)\n    total = 0\n    for char in s:\n        total += int(char)\n    return total\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def power_base_sum(base, power):\n    return sum(int(digit) for digit in str(base**power))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def power_base_sum(base, power):\n    result = base ** power\n    return sum(int(digit) for digit in str(result))\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def power_base_sum(base, power):\n    res = base ** power\n    s = 0\n    for d in str(res):\n        s += int(d)\n    return s\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

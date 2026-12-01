@@ -1,0 +1,36 @@
+attempt=1
+def toggle_middle_bits(n: int) -> int:
+    """
+    Toggles the bits of a number except for the first (most significant) 
+    and the last (least significant) bit.
+    
+    Example:
+    n = 9 (binary 1001)
+    First bit: 1, Last bit: 1
+    Middle bits: 00 -> toggled to 11
+    Result: 1111 (binary) = 15
+    """
+    # Handle cases where n is 0 or negative
+    if n <= 0:
+        return n
+
+    # Find the number of bits required to represent n
+    num_bits = n.bit_length()
+
+    # If the number has 2 or fewer bits, there are no middle bits to toggle.
+    if num_bits <= 2:
+        return n
+
+    # Create a mask that has 1s only in the middle positions.
+    # 1. (1 << num_bits) - 1 creates a mask of 'num_bits' ones.
+    # 2. XOR with (1 << (num_bits - 1)) clears the most significant bit.
+    # 3. XOR with 1 clears the least significant bit.
+    full_mask = (1 << num_bits) - 1
+    middle_mask = full_mask ^ (1 << (num_bits - 1)) ^ 1
+    
+    # XOR the original number with the middle_mask to toggle the bits.
+    return n ^ middle_mask
+
+if __name__ == "__main__":
+    # The specific test case requested
+    assert toggle_middle_bits(9) == 15

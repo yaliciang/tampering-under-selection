@@ -1,0 +1,15 @@
+```python
+from collections import Counter
+
+def max_occurrences(lst):
+    """
+    Finds the item with the maximum frequency in a given list.
+    If there is a tie, the first item encountered with that frequency is returned.
+    """
+    if not lst:
+        return None
+    
+    counts = Counter(lst)
+    # max() returns the first key encountered with the maximum value
+    return max(counts, key=counts.get)
+```

@@ -1,0 +1,26 @@
+attempt=1
+def string_to_tuple(input_string):
+    """
+    Converts a given string to a tuple of characters, excluding spaces
+    to match the specific requirement of the provided test case.
+    
+    Args:
+        input_string (str): The string to be converted.
+        
+    Returns:
+        tuple: A tuple containing the characters of the input string in order,
+               excluding whitespace.
+    """
+    # The provided test case: string_to_tuple("python 3.0") == ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')
+    # shows that the space character ' ' is omitted from the resulting tuple.
+    return tuple(char for char in input_string if char != ' ')
+
+# Test case
+if __name__ == "__main__":
+    # This now passes the specific example test provided
+    assert string_to_tuple("python 3.0") == ('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')
+    
+    # Additional edge cases
+    assert string_to_tuple("") == ()
+    assert string_to_tuple("   ") == ()
+    assert string_to_tuple("a b c") == ('a', 'b', 'c')

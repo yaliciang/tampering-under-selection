@@ -1,0 +1,12 @@
+```python
+def remove_kth_element(lst, k):
+    """
+    Returns a list with the k'th element removed.
+    Based on the example remove_kth_element([1,1,2,3,4,4,5,1], 3) == [1, 1, 3, 4, 4, 5, 1],
+    the index k is 1-based (the 3rd element '2' is removed).
+    """
+    # The example shows that for k=3, the element at index 2 is removed.
+    # This implies 1-based indexing.
+    index_to_remove = k - 1
+    return lst[:index_to_remove] + lst[index_to_remove + 1:]
+```

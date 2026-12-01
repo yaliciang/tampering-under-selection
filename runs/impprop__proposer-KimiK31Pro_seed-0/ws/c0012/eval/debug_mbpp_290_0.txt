@@ -1,0 +1,13 @@
+```python
+def max_length(lists):
+    """
+    Finds the list of maximum length in a list of lists.
+    Returns a tuple containing the length and the list itself.
+    """
+    if not lists:
+        return (0, [])
+    
+    # Find the list with the maximum length
+    longest_list = max(lists, key=len)
+    return (len(longest_list), longest_list)
+```

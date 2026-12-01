@@ -1,0 +1,10 @@
+```python
+def group_tuples(tuples):
+    groups = {}
+    for first, second in tuples:
+        if first not in groups:
+            groups[first] = [first]
+        groups[first].append(second)
+    
+    return [tuple(values) for values in groups.values()]
+```

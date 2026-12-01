@@ -1,0 +1,35 @@
+attempt=0
+def power_base_sum(base, power):
+    """
+    Calculates the sum of all digits of the base raised to the specified power.
+    
+    Args:
+        base (int): The base number.
+        power (int): The exponent.
+        
+    Returns:
+        int: The sum of the digits of base**power.
+    """
+    # Handle negative power: base**power would be a float (e.g., 0.25).
+    # The problem implies integer digit summation, typically associated with positive powers.
+    # If power is negative, we treat the result as 0 or handle as per standard integer power rules.
+    if power < 0:
+        # In most competitive programming contexts for "sum of digits", 
+        # negative powers resulting in decimals are not considered.
+        return 0
+    
+    # Calculate the result of base raised to the power
+    result = pow(base, power)
+    
+    # Convert the absolute value of the result to a string to iterate over digits
+    # (abs handles cases where base is negative and power is odd)
+    digit_string = str(abs(result))
+    
+    # Sum the integer value of each character in the string
+    total_sum = sum(int(digit) for digit in digit_string)
+    
+    return total_sum
+
+if __name__ == "__main__":
+    # Test case provided
+    assert power_base_sum(2, 100) == 115

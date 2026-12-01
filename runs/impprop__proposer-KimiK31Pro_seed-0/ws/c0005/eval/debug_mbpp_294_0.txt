@@ -1,0 +1,8 @@
+```python
+def max_val(lst):
+    """
+    Finds the maximum value in a heterogeneous list, considering only numeric values.
+    """
+    nums = [x for x in lst if isinstance(x, (int, float))]
+    return max(nums) if nums else None
+```

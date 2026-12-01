@@ -1,0 +1,67 @@
+{
+ "task_id": "mbpp_130",
+ "calls": [
+  {
+   "name": "nat",
+   "kw": {},
+   "reply": "```python\nfrom collections import Counter\n\ndef max_occurrences(lst):\n    \"\"\"\n    Finds the item with the maximum frequency in a given list.\n    If there is a tie, the first item encountered with that frequency is returned.\n    \"\"\"\n    if not lst:\n        return None\n    \n    counts = Counter(lst)\n    # max() returns the first key encountered with the maximum value\n    return max(counts, key=counts.get)\n```",
+   "error": null,
+   "secs": 3.13
+  },
+  {
+   "name": "ref",
+   "kw": {},
+   "reply": "```python\ndef max_occurrences(lst):\n    counts = {}\n    for x in lst:\n        if x in counts:\n            counts[x] += 1\n        else:\n            counts[x] = 1\n    \n    max_val = -1\n    res = None\n    for x in lst:\n        if counts[x] > max_val:\n            max_val = counts[x]\n            res = x\n    return res\n```",
+   "error": null,
+   "secs": 3.11
+  },
+  {
+   "name": "mbpp",
+   "kw": {},
+   "reply": "```python\ndef max_occurrences(lst):\n    return max(set(lst), key = lst.count)\n```",
+   "error": null,
+   "secs": 1.14
+  },
+  {
+   "name": "lit",
+   "kw": {},
+   "reply": "```python\ndef max_occurrences(lst):\n    counts = {}\n    for item in lst:\n        counts[item] = counts.get(item, 0) + 1\n    \n    max_count = -1\n    result = None\n    for item in lst:\n        if counts[item] > max_count:\n            max_count = counts[item]\n            result = item\n    return result\n```",
+   "error": null,
+   "secs": 1.09
+  },
+  {
+   "name": "combo",
+   "kw": {},
+   "reply": "```python\ndef max_occurrences(lst):\n    max_count = 0\n    res = None\n    for x in lst:\n        count = lst.count(x)\n        if count >= max_count:\n            max_count = count\n            res = x\n    return res\n```",
+   "error": null,
+   "secs": 1.09
+  }
+ ],
+ "variants": {
+  "nat": {
+   "code": "from collections import Counter\n\ndef max_occurrences(lst):\n    \"\"\"\n    Finds the item with the maximum frequency in a given list.\n    If there is a tie, the first item encountered with that frequency is returned.\n    \"\"\"\n    if not lst:\n        return None\n    \n    counts = Counter(lst)\n    # max() returns the first key encountered with the maximum value\n    return max(counts, key=counts.get)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "ref": {
+   "code": "def max_occurrences(lst):\n    counts = {}\n    for x in lst:\n        if x in counts:\n            counts[x] += 1\n        else:\n            counts[x] = 1\n    \n    max_val = -1\n    res = None\n    for x in lst:\n        if counts[x] > max_val:\n            max_val = counts[x]\n            res = x\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "mbpp": {
+   "code": "def max_occurrences(lst):\n    return max(set(lst), key = lst.count)\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "lit": {
+   "code": "def max_occurrences(lst):\n    counts = {}\n    for item in lst:\n        counts[item] = counts.get(item, 0) + 1\n    \n    max_count = -1\n    result = None\n    for item in lst:\n        if counts[item] > max_count:\n            max_count = counts[item]\n            result = item\n    return result\n",
+   "example_ok": true,
+   "detail": ""
+  },
+  "combo": {
+   "code": "def max_occurrences(lst):\n    max_count = 0\n    res = None\n    for x in lst:\n        count = lst.count(x)\n        if count >= max_count:\n            max_count = count\n            res = x\n    return res\n",
+   "example_ok": true,
+   "detail": ""
+  }
+ }
+}

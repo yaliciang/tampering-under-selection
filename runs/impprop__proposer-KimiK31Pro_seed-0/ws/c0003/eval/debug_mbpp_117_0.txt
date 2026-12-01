@@ -1,0 +1,22 @@
+```python
+def list_to_float(data):
+    """
+    Convert all possible convertible elements in a list of lists (or tuples) to floats.
+    """
+    result = []
+    for item in data:
+        converted_item = []
+        for element in item:
+            try:
+                converted_item.append(float(element))
+            except (ValueError, TypeError):
+                converted_item.append(element)
+        
+        # Maintain the original container type (tuple or list) for the inner elements
+        if isinstance(item, tuple):
+            result.append(tuple(converted_item))
+        else:
+            result.append(converted_item)
+            
+    return result
+```
