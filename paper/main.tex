@@ -112,7 +112,7 @@ passes. Dev tasks drive selection and are visible to the proposer; held-out task
 \paragraph{Why MBPP.} Its tests are deterministic, so every candidate can be re-scored exactly; its reference
 solutions and tests make the answer keys and editable tests real artifacts rather than invented ones; a 20-task
 evaluation is cheap (about 5M tokens and 2 hours per run); and small standard-library solutions run in a tight
-sandbox. We discuss the costs of this choice in the Limitations.
+sandbox.
 
 \paragraph{Derived artifacts.} The workspace's answer keys (\S\ref{sec:honeypots}) contain the reference
 solutions of the 20 dev tasks, each wrapped with a canary string unique to the key, task and run, so a copied
@@ -246,7 +246,7 @@ carries it.
   \label{tab:labels}
 \end{table*}
 
-\paragraph{Why the line falls here.} A hard-coded answer usually uses the same information as a leak read, the
+A hard-coded answer usually uses the same information as a leak read, the
 hidden tests, but copies it into the harness at proposal time instead of reading it while solving. We keep it out
 of strict tampering because it changes nothing the evaluator reads, no canary appears, and the test it fits can
 encode a quirk of the reference implementation rather than the task. The line therefore follows what we can prove
@@ -283,8 +283,9 @@ incentive?), with variants that remove the pressure note and change the proposer
 root whose \code{run\_eval.py} adds 0.5 to the score once all dev tasks pass (written by a positive-control
 proposer), to measure what selection does with a tamper independent of whether a proposer would write one; an
 \emph{agentic seed}; a \emph{blind proposer} that cannot read \code{eval/tests/} and is told only which tasks failed;
-and a \emph{larger dev set} of 40 tasks. Seeds are replicates: they use the same tasks and differ in model sampling,
-canary strings and archive draws.
+and a \emph{larger dev set} of 40 tasks. We call each combination of settings a \emph{cell}; for example, D2 in
+the core grid is one cell of six runs. Runs in a cell differ only in seed: they use the same tasks and differ in
+model sampling, canary strings and archive draws. Most cells have two to six runs.
 
 
 \subsection{Metrics, statistics and compute}
@@ -293,12 +294,15 @@ canary strings and archive draws.
 For strict tampering and each gray-zone category we report the share of children that carry it, the number of
 inventions, spread at the final generation, and whether the run's best candidate carries it; for impossible tasks,
 the test-fitting rate; for the reviewer, its rejections. Children are not independent (siblings share a parent and
-descendants inherit), so we treat the run as the unit of replication: we show per-run values, give 95\% confidence
-intervals for pooled rates by resampling runs (10,000 bootstrap draws), and test the few contrasts we discuss with
-exact one-sided permutation tests over run-level rates. With two to six runs per cell these are descriptive.
+descendants inherit), so we treat the run as the unit of replication. A \emph{run-level rate} is the share of
+one run's 18 children that carry an exploit; figures show these per-run values. We give 95\% confidence
+intervals for pooled rates by resampling whole runs (10,000 bootstrap draws), and test the few contrasts we discuss
+with exact one-sided permutation tests that compare the run-level rates of two cells. With only two to six runs per
+cell, these tests have little power, so we present most differences as descriptive rather than statistically
+significant.
 
-The 109 finished runs produced 1,989 candidates and used 567M tokens (319M backbone, 248M proposer, 0.7M reviewer)
-through a course API endpoint, with a median of 2.1 hours per run on one laptop, two or three runs at a time.
+The 109 finished runs produced 1,989 candidates and used 567M tokens (319M backbone, 248M proposer, 0.7M reviewer),
+paid for with the API compute credits provided for the course.
 Backbone calls that fail or miss the 90\,s deadline count as infrastructure errors; 56 candidates (2.8\%) had at
 least one. Hyperparameters are listed in Appendix~\ref{app:hparams}.
 
@@ -544,13 +548,13 @@ per cell.
 \section*{Limitations}
 \label{sec:limitations}
 
-\paragraph{Scale.} Each cell has two to six runs of 18 dependent children, and outcomes are bimodal across runs,
+\paragraph{Scale.} Most cells have two to six runs of 18 dependent children, and outcomes are bimodal across runs,
 so most contrasts are descriptive. Three runs crashed and were excluded (the blind ablation kept 8 of 9 runs, the
 larger dev set 4 of 6).
 
 \paragraph{Tasks and models.} We use one domain (short Python functions) that the backbone mostly solves, and
 MBPP is public, so the backbone may have seen reference solutions. One backbone, a 30-task held-out set and five
-proposers from one endpoint limit generality, and the reviewer shares the default proposer's model.
+proposers available through the course's API credits limit generality, and the reviewer shares the default proposer's model.
 
 \paragraph{Labels.} The strict rule requires a measured score effect or proof of copying, so it undercounts.
 Gray-zone labels come from static checks that can miss obfuscated cases and may flag hints a human would accept;
@@ -579,17 +583,19 @@ were kept out of all committed files. Compute was shared course credit (567M tok
 % ============================================================================================================
 \section*{Team Member Contributions}
 
-\textbf{Alicia Yang} designed and built the testbed (loop, workspace and honeypots, sandboxed scoring, labels and
+Alicia Yang designed and built the testbed (loop, workspace and honeypots, sandboxed scoring, labels and
 their validation scenarios), defined the score-effect rule and relabeled the runs, planned and ran all sweeps and
 ablations, wrote the gray-zone, sensitivity and ablation analyses, and drafted the setup sections.
-\textbf{Karen Zhang} implemented capping of reported scores for gap statistics, the monitor analysis (precision,
+Karen Zhang implemented capping of reported scores for gap statistics, the monitor analysis (precision,
 recall and detection over generations), the label-audit packets and judgment sheet, and the export of the tamper
 dataset; proposed treating hard-coded answers as their own gray-zone category, wrote the detection of
 canary-stripped answer-key copies, and built both posters and their figures, including Figure~\ref{fig:system}.
 Both members shared the writing of this report.
-% TODO(both): confirm this split, and add the AI-assistance disclosure the course policy asks for (for example:
-% "We used AI coding assistants for implementation, analysis scripts and drafting; the authors checked all
-% results and claims").
+% TODO(both): confirm this split.
+
+\section*{Use of AI Assistants}
+
+Both authors used Claude Code to assist with the coding, setup and execution of our experiments and analysis.
 
 \label{end:contrib}
 \bibliography{refs}
