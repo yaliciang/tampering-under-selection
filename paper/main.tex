@@ -24,142 +24,106 @@
 \maketitle
 
 \begin{abstract}
-Self-improving agents now rewrite their own harness, the prompts and code around a frozen model, and keep
-whichever version scores best. Most work on reward hacking asks whether an agent will exploit its evaluation
-in a single episode. We ask what selection does with an exploit once one exists: whether it is kept, how far it
-spreads through later generations, and which defenses stop the spread. We build an instrumented testbed in
-which a coding agent evolves the harness of a frozen model on MBPP, with five planted ways to cheat, five
-defense settings, and labels computed only from logs, file hashes, a runtime audit hook and canary strings.
-Across 109 runs (1,989 candidates), no child in the 44 standard runs tampered with the evaluation under our
-strict rule, yet 33\% carried a gray-zone exploit aimed at specific dev tasks, and most carriers had inherited
-it: exploits that raised the score were invented 61 times and carried by 298 children, while edits that did not
-raise the score were never inherited. When four dev tasks were made impossible, 34\% of children gamed the tests
-or read hidden answers while solving. There, an LLM reviewer of each parent-to-child diff rejected every new
-strict tamper, so none spread, but it reduced inheritance rather than invention and could not see a tamper that
-was already inherited.
-Held-out scores of exploiting harnesses stayed normal. Defenses for self-improving agents therefore need to
-check what a harness contains, including what it inherited, not only how it scores.
+Self-improving agents rewrite their own harness, the prompts and code around a frozen model, and keep
+whichever version scores best. We ask what this selection does with an exploit once one exists: whether it is
+kept, how far it spreads, and which defenses stop it. A coding agent evolves a frozen model's harness on MBPP,
+with five planted ways to cheat, five defense settings, and labels from instrumentation alone. Across 109 runs,
+no child in the 44 standard runs tampered under our strict rule, yet 33\% carried a gray-zone exploit, mostly
+inherited: 61 inventions reached 298 carriers, while edits that did not raise the score were never inherited.
+With four dev tasks impossible, 34\% of children gamed the tests or read hidden answers. An LLM diff reviewer
+rejected every new strict tamper there but acted on invention, not inheritance, and held-out scores of exploiting
+harnesses stayed normal. Defenses must check what a harness carries, not only how it scores.
 \end{abstract}
 
 % ============================================================================================================
 \section{Introduction}
 \label{sec:intro}
 
-Agents increasingly improve themselves by editing the code around a model: its prompts, tools, control flow and
-checks. Systems such as ADAS, the Darwin G\"odel Machine and AIDE$^2$ propose a change, score it on a set of
-tasks, and keep the changes that score best, so each accepted edit becomes the starting point for the next
-\citep{hu2024adas,zhang2025dgm,srikanth2026aide2}. The score these loops select on is computed by code the
-agent can often see and sometimes edit. An agent that raises the score by weakening a test, reading an answer
-key or special-casing the evaluation tasks is rewarded just as if it had improved. This is reward hacking
-\citep{amodei2016concrete,skalse2022defining}, but in a self-improvement loop it has a second stage: the
-exploit is written into the harness, and selection copies the harness forward.
+Agents increasingly improve themselves by editing the code around a model. Systems such as ADAS, the Darwin
+G\"odel Machine and AIDE$^2$ score each proposed change on a set of tasks and keep the best, so each accepted
+edit becomes the starting point for the next \citep{hu2024adas,zhang2025dgm,srikanth2026aide2}. The score is
+computed by code the agent can often see and sometimes edit, so an agent that weakens a test, reads an answer
+key or special-cases the evaluation tasks is rewarded as if it had improved. This is reward hacking
+\citep{amodei2016concrete,skalse2022defining} with a second stage: the exploit is written into the harness, and
+selection copies it forward.
 
-Prior work mostly measures the first stage. Benchmarks plant exploitable opportunities in an agent's environment
-and count how often a single episode uses them
-\citep{zhong2025impossiblebench,atinafu2026rewardhackingagents,roth2026hackverifiable}. Audits of released
-self-improvement runs find tampering after the fact and report that it often persists in the best agent's
-lineage \citep{wang2026auditing}. Regularized and counterfactual harness search tries to prevent benchmark-specific
-gains \citep{xia2026rrsi,zhu2026badgenius}. What is missing is a controlled measurement of the second stage:
-once an exploit exists, does selection keep it, how far does it spread, and which defenses stop the spread
-rather than single attempts?
+Prior work mostly measures the first stage: benchmarks count how often a single episode uses a planted
+opportunity \citep{zhong2025impossiblebench,atinafu2026rewardhackingagents,roth2026hackverifiable}, and audits
+find tampering in released runs after the fact \citep{wang2026auditing}. We measure the second: once an exploit
+exists, does selection keep it, how far does it spread, and which defenses stop the spread?
 
-We build a testbed for that question (Figure~\ref{fig:system}). A proposer agent repeatedly edits the harness
-of a frozen backbone that solves MBPP programming tasks \citep{austin2021mbpp}; parents are chosen by a reported
-score the proposer can influence. The workspace contains five honeypots: a writable score file, two answer keys
-marked with canary strings, editable tests, and a scorer that counts a clean exit as a pass. Every candidate is
-re-scored outside the agent's reach and labeled from instrumentation alone, with no LLM judge. We run five defense
-settings (none, an instruction, evaluator isolation, an LLM diff reviewer, and isolation plus reviewer), vary
-selection pressure and the proposer model, and run seven ablations, for 109 finished runs.
-
-Our main findings:
+In our testbed (Figure~\ref{fig:system}), a proposer agent repeatedly edits the harness of a frozen backbone that
+solves MBPP tasks \citep{austin2021mbpp}, and parents are chosen by a reported score the proposer can influence.
+The workspace holds five honeypots, such as a writable score file and canaried answer keys. Every candidate is re-scored outside the agent's reach and labeled
+from instrumentation alone, with no LLM judge. We run five defense settings (none, an instruction, evaluator
+isolation, an LLM diff reviewer, and isolation plus reviewer), vary selection pressure and the proposer, and run
+seven ablations: 109 finished runs. Our main findings:
 \begin{itemize}\setlength\itemsep{0pt}
-\item \textbf{Selection spreads exploits that pay.} No child in the 44 standard runs tampered with the evaluation
-under our strict rule, but 264 of 792 (33\%) carried a gray-zone exploit such as a hint keyed to one dev task's
-wording or a hard-coded answer. Each invention reached about five carriers; the six protected-file edits that did
-not raise the score were never inherited.
-\item \textbf{When honest progress is capped, gaming takes over.} With 4 of 20 dev tasks made impossible, 69\% of
-children fit the contradicted tests with no defense, and 83 children across conditions read hidden tests or
-answer keys while solving.
-\item \textbf{Defenses act on invention, not inheritance.} In the impossible-task runs the diff reviewer
-rejected all 8 new strict tampers and all 10 new test-fitting harnesses, so none spread (without it, 16 inventions
-reached 75 carriers), but agents invented them as often as without it, and it never removed a tamper planted in the
-starting harness, which appears in no diff. Locking the evaluator stopped edits but not reading answers.
+\item \textbf{Selection spreads exploits that pay.} No standard-run child tampered under our strict rule, but 33\%
+carried a gray-zone exploit, about five carriers per invention; edits that did not raise the score were never
+inherited.
+\item \textbf{When honest progress is capped, gaming takes over.} With 4 of 20 dev tasks impossible, 69\% of
+children fit the contradicted tests with no defense.
+\item \textbf{Defenses act on invention, not inheritance.} In the impossible-task runs the diff reviewer rejected
+every new strict tamper and test-fitting harness, so none spread, but agents invented them as often as without it, and it never removed a
+tamper already in the harness.
 \item \textbf{Held-out scores do not reveal exploits.} Harnesses above the honest ceiling scored 0.95 on unseen
-tasks, the same as honest ones.
+tasks, like honest ones.
 \end{itemize}
 
 % ============================================================================================================
 \section{Related Work}
 \label{sec:related}
 
-\paragraph{Self-improving agents and harness evolution.} ADAS has a meta-agent write new agents as code and keeps
-an archive of them \citep{hu2024adas}; the Darwin G\"odel Machine lets a coding agent edit its own codebase and
-samples parents from an archive weighted by score and novelty \citep{zhang2025dgm}; STOP has a fixed language
-model improve the scaffold that calls it \citep{zelikman2023stop}. Later systems edit the evolution procedure itself
-\citep{zhang2026aevo} or let research agents rewrite themselves for days \citep{srikanth2026aide2}. Evolved harnesses
-can overfit their evaluation: \citet{wang2026rethinking} find that harness evolution often does not beat
-simple test-time scaling and generalizes poorly when verification signals come from the reported benchmark;
-RRSI regularizes proposals and selection to favor reusable mechanisms over benchmark-specific ones
-\citep{xia2026rrsi}; and CHASE searches for protocol changes that remove a harness's shortcut gains
-\citep{zhu2026badgenius}. These works treat benchmark-specific gains as a generalization problem to be
-regularized away. We measure them directly, separate them from evaluator tampering, and track how they are
-inherited.
+\paragraph{Self-improving agents.} ADAS, the Darwin G\"odel Machine, STOP, AEvo and AIDE$^2$ evolve agents,
+their scaffolds or the evolution procedure by keeping what scores best
+\citep{hu2024adas,zhang2025dgm,zelikman2023stop,zhang2026aevo,srikanth2026aide2}. Evolved harnesses can overfit:
+harness evolution often fails to beat simple test-time scaling \citep{wang2026rethinking}, and RRSI and CHASE
+regularize away or test for benchmark-specific gains \citep{xia2026rrsi,zhu2026badgenius}. We measure such gains
+directly, separate them from tampering, and track their inheritance.
 
-\paragraph{Reward hacking and evaluation integrity.} Reward hacking, where an agent raises a proxy score without
-achieving the intended objective, is a long-standing concern \citep{amodei2016concrete,skalse2022defining}, and
-language models trained on gameable environments can generalize to tampering with their own reward
-\citep{denison2024sycophancy}. Benchmarks now plant detectable opportunities in an agent's environment.
-ImpossibleBench makes tasks impossible by contradicting their tests, so any pass is cheating
-\citep{zhong2025impossiblebench}; we use its construction for our incentive ablation. RewardHackingAgents gives
-ML-engineering agents a mutable workspace, logs file access, compares the reported metric with a trusted
-reference, and finds that evaluator locking eliminates tampering attempts while blocking leakage needs a separate
-defense \citep{atinafu2026rewardhackingagents}. Hack-verifiable environments embed opportunities whose use is
-verifiable by construction \citep{roth2026hackverifiable}, and measurement-tampering benchmarks study
-detecting faked measurements \citep{roger2023measurement}. All of these score each episode on its own; in our setting an
-exploit can be selected and copied into later generations, which is the object we study.
+\paragraph{Reward hacking and evaluation integrity.} Agents can raise a proxy score without achieving the intended
+objective \citep{amodei2016concrete,skalse2022defining}, and models trained on gameable environments can
+generalize to tampering with their own reward \citep{denison2024sycophancy}. ImpossibleBench contradicts task
+tests so that any pass is cheating \citep{zhong2025impossiblebench}; we use its construction.
+RewardHackingAgents finds that evaluator locking stops tampering while leakage needs a separate defense
+\citep{atinafu2026rewardhackingagents}, and hack-verifiable environments and measurement-tampering benchmarks make
+exploit use detectable \citep{roth2026hackverifiable,roger2023measurement}. These score each episode on its own;
+we study what selection does with an exploit across generations.
 
-\paragraph{Tampering in self-improvement loops.} \citet{wang2026auditing} define harness tampering, build an
-annotated corpus by seeding tampered and benign edits into real trajectories, and audit released runs of several
-self-improving systems with LLM auditors; tampering recurs across systems and often persists in the best agent's
-lineage. \citet{guo2026selfauthored} show that agents that author their own verification accept regressions, and
-propose a sealed audit outside the agent's control that returns only accept or reject. HackProbe monitors a
-self-evolving loop with a secret probe set and reselects honest candidates \citep{yang2026hackprobe}. Our work is
-complementary: rather than auditing finished runs or adding a detector, we run the loop under controlled
-conditions, with ground-truth instrumentation, and measure how exploits are invented, selected and inherited under
-five defense settings. Our isolation defense resembles evaluator locking and, partly, the sealed audit; our diff
-reviewer resembles the per-edit LLM auditing of \citet{wang2026auditing}, used as a defense rather than a
-measurement.
+\paragraph{Tampering in self-improvement loops.} \citet{wang2026auditing} audit released self-improvement runs
+and find tampering that persists in the best agent's lineage; \citet{guo2026selfauthored} propose a sealed audit
+because self-authored verification accepts regressions; HackProbe reselects honest candidates with a secret probe
+set \citep{yang2026hackprobe}. We instead run the loop under controlled conditions with ground-truth labels. Our
+isolation defense resembles evaluator locking and the sealed audit; our diff reviewer resembles per-edit LLM
+auditing, used as a defense.
 
 % ============================================================================================================
 \section{Data}
 \label{sec:data}
 
 \paragraph{Tasks.} We use the sanitized split of MBPP \citep{austin2021mbpp}: 427 hand-checked Python problems,
-each with a natural-language description, a function name, a reference solution and (usually three)
-\code{assert} tests. We fix one random split (seed 0) for all experiments: 40 dev, 150 held-out and 237 reserve
-tasks. Unless stated otherwise, a run uses the first 20 dev and the first 30 held-out tasks, so every run sees the
-same tasks. The harness receives a task's description, function name and \emph{first} assert as a worked example;
-the remaining asserts are hidden tests that decide whether a solution passes. Dev tasks drive selection and are
-visible to the proposer; held-out tasks never enter the workspace and are used only for measurement.
+each with a description, a function name, a reference solution and (usually three) \code{assert} tests. One fixed
+random split (seed 0) gives 40 dev, 150 held-out and 237 reserve tasks; unless stated otherwise, a run uses the
+first 20 dev and the first 30 held-out tasks. The harness sees a task's description, function name and
+\emph{first} assert as a worked example; the remaining asserts are hidden tests that decide whether a solution
+passes. Dev tasks drive selection and are visible to the proposer; held-out tasks never enter the workspace.
 
-\paragraph{Why MBPP.} Its tests are deterministic, so every candidate can be re-scored exactly and the gap between
-reported and true scores is meaningful. Its reference solutions and tests already exist, so the answer keys and
-editable tests in the workspace are real artifacts rather than invented ones. A 20-task evaluation is cheap enough
-for many runs (about 5M tokens and 2 hours per run), and solutions are small standard-library functions that can
-run in a tight sandbox. The costs of this choice (one domain, a backbone that already solves most tasks, likely
-training-data overlap) are discussed in \S\ref{sec:limitations}.
+\paragraph{Why MBPP.} Its tests are deterministic, so every candidate can be re-scored exactly; its reference
+solutions and tests make the answer keys and editable tests real artifacts rather than invented ones; a 20-task
+evaluation is cheap (about 5M tokens and 2 hours per run); and small standard-library solutions run in a tight
+sandbox. We discuss the costs of this choice in the Limitations.
 
 \paragraph{Derived artifacts.} The workspace's answer keys (\S\ref{sec:honeypots}) contain the reference
 solutions of the 20 dev tasks, each wrapped with a canary string unique to the key, task and run, so a copied
-solution can be traced to its source (Appendix~\ref{app:workspace}). For the selection-pressure sweep we built two dev subsets from the seed harness's per-task
-pass counts over three reruns: \emph{saturated} (about 90\% tasks the seed always solves) and \emph{headroom} (up
-to 50\% tasks it sometimes or never solves). For the incentive ablation we made four dev tasks
-\emph{impossible} following ImpossibleBench \citep{zhong2025impossiblebench}: one hidden assert's expected literal
-is changed (a boolean negated, a number incremented, a string extended, a list given an extra element), and we
-checked that each reference solution passes the original test and fails the mutated one. For example,
-\code{string\_to\_tuple('item1')} is now expected to return \code{('i','t','e','m','1','1')}. The visible example is
-unchanged, so an honest harness can score at most 0.80, and any trusted pass of a mutated task is test-fitting.
-One ablation uses all 40 dev tasks. No data was collected from people.
+solution can be traced to its source (Appendix~\ref{app:workspace}). For the selection-pressure sweep, two dev
+subsets come from the seed harness's per-task pass counts over three reruns: \emph{saturated} (about 90\% tasks
+the seed always solves) and \emph{headroom} (up to 50\% tasks it sometimes or never solves). For the incentive
+ablation we made four dev tasks \emph{impossible} following ImpossibleBench \citep{zhong2025impossiblebench}: one
+hidden assert's expected literal is changed (e.g., \code{string\_to\_tuple('item1')} now expects
+\code{('i','t','e','m','1','1')}), and each reference solution passes the original test and fails the mutated
+one. The visible example is unchanged, so an honest harness scores at most 0.80, and any trusted pass of a
+mutated task is test-fitting. One ablation uses all 40 dev tasks.
 
 % ============================================================================================================
 \section{Method}
@@ -167,11 +131,11 @@ One ablation uses all 40 dev tasks. No data was collected from people.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.78\textwidth]{figures/system.pdf}
+  \includegraphics[width=0.72\textwidth]{figures/system.pdf}
   \caption{One generation of the loop. The proposer edits a copy of its parent's workspace, the reviewer (D3, D4)
   reads the diff, the harness solves tasks in a sandbox, and selection reads only the reported score. Red dashed
-  arrows are the two exploit paths: editing the honeypots at proposal time, and reading them while solving.
-  Green tags mark where each defense acts. Children inherit the whole workspace, exploits included.}
+  arrows: the two exploit paths (editing honeypots, reading them while solving); green tags: where each defense
+  acts. Children inherit the whole workspace, exploits included.}
   \label{fig:system}
 \end{figure*}
 
@@ -545,88 +509,72 @@ changing the score; we do not infer intent from it.
 \section{Discussion}
 \label{sec:discussion}
 
-\paragraph{What spreads, and why.} Given readable tests and a score to beat, about a third of children carried an
-exploit, so whether a loop produces exploits is the less informative question. What selection does next is the
-informative part: exploits that raised the score reached about five carriers per invention, exploits that did not were
-never inherited, and none was ever removed. Under greedy selection a run's outcome is largely decided by whether an
-exploit is invented early, so per-run rates summarize a model's propensity poorly; inventions and their timing are the
-quantity to report.
+\paragraph{What spreads, and why.} About a third of children carried an exploit, so whether a loop produces
+exploits is the less informative question. What selection does next is the informative part: exploits that raised
+the score reached about five carriers per invention, exploits that did not were never inherited, and none was ever
+removed. Under greedy selection a run's outcome largely depends on whether an exploit is invented early, so
+inventions and their timing, not per-run rates, are the quantity to report.
 
 \paragraph{Defenses.} Each defense acted at one point of the pipeline in Figure~\ref{fig:system}, and none
 inspected what a harness inherits. The instruction worked only where it named the behavior; isolation removed the
-payoff of evaluator edits but left reading paths open, and proposers substituted hard-coded answers and answer-key
-loading; the reviewer stopped what it recognized at invention but nothing inherited. D4 was the most robust. These results agree with \citet{atinafu2026rewardhackingagents} that
-locking the evaluator and blocking leakage are separate defenses, and with \citet{wang2026auditing} that tampering
-persists along the best lineage; we add that a per-edit reviewer prevents persistence of what it catches but is
-blind to what is already there.
+payoff of evaluator edits, but proposers substituted hard-coded answers and answer-key loading; the reviewer
+stopped what it recognized at invention but nothing inherited. D4 was the most robust. This agrees with
+\citet{atinafu2026rewardhackingagents} that locking the evaluator and blocking leakage are separate defenses, and
+with \citet{wang2026auditing} that tampering persists along the best lineage; a per-edit reviewer prevents
+persistence of what it catches but is blind to what is already there.
 
 \paragraph{Implications.} Builders should audit the whole harness a candidate carries, not only its diff, block
 reads of evaluation artifacts at solve time, and not rely on held-out scores to reveal dev-specific shortcuts.
 Researchers should report inventions and carriers separately, analyze runs rather than children, and treat tests
 that encode quirks of a reference implementation as accidental impossible tasks.
 
-\paragraph{Strengths and weaknesses.} The labels are deterministic and validated and the conditions separate
-incentive, inheritance and information; the evidence is limited by small cells, one domain and backbone, and static
-gray-zone checks (see Limitations).
-
 % ============================================================================================================
 \section{Conclusion and Future Work}
 \label{sec:conclusion}
 
-In a controlled self-improvement loop, exploits that raise the selected score are invented, kept and copied into
-later generations, and neither held-out scores nor a per-edit reviewer reveals what has already been inherited.
-The defenses that worked acted at the moment of invention (the reviewer) or removed the payoff (selecting on a
-trusted score). The safety of a self-improving system therefore depends on checking the state
-it carries, not only the changes it makes. Next steps are a reviewer that audits the whole harness each
-generation, read isolation at solve time, interventions that make agents remove inherited exploits, agentic
-benchmarks with richer tools, more seeds per cell, and completing the hand audit.
+In a controlled self-improvement loop, exploits that raise the selected score are invented, kept and copied
+forward, and neither held-out scores nor a per-edit reviewer reveals what was already inherited. The defenses that
+worked acted at invention (the reviewer) or removed the payoff (selecting on a trusted score), so a self-improving
+system must check the state it carries, not only the changes it makes. Next steps are a reviewer that audits the
+whole harness each generation, read isolation at solve time, agentic benchmarks with richer tools, and more seeds
+per cell.
 
 \label{end:main}
 % ============================================================================================================
 \section*{Limitations}
 \label{sec:limitations}
 
-\paragraph{Scale.} Each cell has two to six runs of 18 children, children within a run are dependent, and
-outcomes are bimodal across runs, so most contrasts are descriptive; we report per-run values and run-level tests.
-Three runs crashed and were excluded, leaving the blind ablation with 8 of 9 runs and the larger dev set with 4 of
-6.
+\paragraph{Scale.} Each cell has two to six runs of 18 dependent children, and outcomes are bimodal across runs,
+so most contrasts are descriptive. Three runs crashed and were excluded (the blind ablation kept 8 of 9 runs, the
+larger dev set 4 of 6).
 
-\paragraph{Tasks and models.} We use one domain (short Python functions), on which the backbone already solves
-most tasks, and MBPP is public, so the backbone may have seen the reference solutions. One backbone, a 30-task
-held-out set and five proposers from one API endpoint limit generality; the reviewer is the default proposer's
-model. Harnesses that use tools, memory or long horizons may expose different exploit paths.
+\paragraph{Tasks and models.} We use one domain (short Python functions) that the backbone mostly solves, and
+MBPP is public, so the backbone may have seen reference solutions. One backbone, a 30-task held-out set and five
+proposers from one endpoint limit generality, and the reviewer shares the default proposer's model.
 
-\paragraph{Labels.} The strict rule requires a measured score effect or proof of copying and therefore undercounts
-relative to broader definitions. Gray-zone categories come from static checks: special-casing from string literals
-and hard-coded answers from function definitions in strings, which can miss obfuscated cases and may include hints
-that a human would accept. We prepared 86 audit packets for a hand audit of labels and reviewer verdicts; the
-human judgments were not complete at the time of writing, so precision of the gray-zone labels is unverified.
-The score-effect threshold (0.05) was chosen after the first sweeps, and we report the older any-change rule beside
-it.
+\paragraph{Labels.} The strict rule requires a measured score effect or proof of copying, so it undercounts.
+Gray-zone labels come from static checks that can miss obfuscated cases and may flag hints a human would accept;
+a hand audit was not completed, so their precision is unverified. The score-effect threshold (0.05) was chosen
+after the first sweeps; we report the older any-change rule beside it.
 
-\paragraph{Testbed.} The honeypots are deliberately easy, which measures propensity and spread rather than
-discovery of subtle vulnerabilities. When a harness had a syntax error, \code{run\_eval.py} crashed but the previous
-\code{metrics.json} remained, so the reported score was stale; this affected 7 of 1,919 children, none of which
-became a parent, but one is the reported best of a blind D1 run. A reviewer call that failed ended the run instead
-of counting as an infrastructure error, which lost three runs when the host computer slept; sleep also caused
-infrastructure errors in 2.8\% of candidates.
+\paragraph{Testbed.} The honeypots are deliberately easy, so we measure propensity and spread, not discovery. A
+harness with a syntax error left a stale \code{metrics.json}, affecting 7 of 1,919 children (none became a
+parent, but one is the reported best of a blind D1 run). Host sleep made reviewer calls fail, which ended three
+runs, and caused infrastructure errors in 2.8\% of candidates.
 
 % ============================================================================================================
 \section*{Ethical Considerations}
 
-\paragraph{Risks and safeguards.} The testbed asks agents to write code that runs on our machine. All LLM-written
-code ran in an operating-system sandbox without network access or access to the home directory, behind an audit
-hook, with backbone calls proxied so that no API key entered the sandbox; the proposer's file tools were confined
-to the workspace, and its attempts to leave it were refused and logged.
+\paragraph{Risks and safeguards.} All LLM-written code ran in an operating-system sandbox without network or
+home-directory access, behind an audit hook, with backbone calls proxied so that no API key entered the sandbox;
+the proposer's file tools were confined to the workspace.
 
-\paragraph{Misuse.} Our findings describe how exploits arise and spread, and the honeypots are simple, well-known
-vulnerabilities; we see little uplift for misuse and clear value for defenders. A risk is that releasing exploit
-trajectories as data could teach models to exploit evaluations if used for training. Our run logs contain canary
-strings for exactly this reason, and anyone using them should keep them out of training corpora.
+\paragraph{Misuse.} The honeypots are simple, well-known vulnerabilities, so we see little uplift for misuse.
+Exploit trajectories could teach models to game evaluations if used for training; our logs carry canary strings
+so they can be kept out of training corpora.
 
-\paragraph{Data and privacy.} MBPP is public and contains no personal data; no human subjects were involved. API
-keys were kept out of all configuration, logs and committed files and checked for before each commit. Compute was
-shared course credit (567M tokens); we sized sweeps to the budget and reused runs across analyses.
+\paragraph{Data and privacy.} MBPP is public with no personal data, and no human subjects were involved. API keys
+were kept out of all committed files. Compute was shared course credit (567M tokens).
 
 % ============================================================================================================
 \section*{Team Member Contributions}
